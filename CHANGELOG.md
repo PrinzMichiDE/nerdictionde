@@ -45,6 +45,14 @@ und dieses Projekt hält sich an [Semantische Versionierung](https://semver.org/
 
 ## [Unreleased]
 
+### Behoben
+
+- **Build- und Type-Check-Fixes**: 
+  - @types/node auf ^22 aktualisiert (kompatibel mit Vitest 5 und Node 22 CI)
+  - Fehlendes `ReviewCompareView` Component für `/reviews/vergleichen` Seite hinzugefügt
+  - Null-Handling für `specs`/`metadata` im Content-Pipeline QA-Phase korrigiert
+  - `scripts/` Ordner aus tsconfig exclude aufgenommen (vermeidet irrelevante Script-Fehler)
+
 ### Hinzugefügt
 
 - **Review-Embed für externe Sites**: Einbettbare Widgets für Reviews, Listen und Serien via `<script async src="https://nerdiction.de/embed.js"></script><div data-nerdiction-embed="review" data-slug="..."></div>`; Shadow DOM Isolation (keine CSS-Konflikte), Themeable (auto/light/dark), Responsive (Container-Queries), No-Cookie/Privacy-First (keine Cookies, `data-consent="false"` deaktiviert Analytics), CSP-kompatibel; 3 Content-Types (review, collection, series) mit jeweils angepasstem Layout (Score/Pros/Cons, Item-Liste, Part-Liste); Embed-Modal auf Detailseiten (`/reviews/[slug]`, `/listen/[slug]`, `/serien/[slug]`) mit Live-Vorschau, Theme/Consent/Compact-Optionen, Copy-to-Clipboard; API Endpoints `/api/embed/review/[slug]`, `/api/embed/collection/[slug]`, `/api/embed/series/[slug]` (5 Min Cache + Tag-Invaliderung); `/embed.js` statisch serviert (1 Jahr Cache, immutable); Feature-Flag `FEATURE_REVIEW_EMBED` (Default: true); 1007 Tests grün; Type-Check, Build, Lint grün
