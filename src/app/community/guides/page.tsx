@@ -4,7 +4,6 @@ import { BookOpen, Gamepad2, Monitor, Film, Tv, HelpCircle, ArrowRight, Search }
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { generateBreadcrumbSchema, getSiteUrl, SITE_NAME } from "@/lib/seo";
-import prisma from "@/lib/prisma";
 import { GuideSyncTrigger } from "@/components/guides/GuideSyncTrigger";
 
 export const dynamic = "force-dynamic";
@@ -199,34 +198,28 @@ export default function GuidesPage() {
           </div>
 
           <div className="grid gap-4">
-            {popularGuides.length > 0 ? (
-              popularGuides.map((guide) => (
-                <Link key={guide.id} href={`/community/guides/${guide.slug}`}>
-                  <Card className="transition-colors hover:border-primary/40">
-                    <CardContent className="p-6">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex-1">
-                          <span className="text-xs font-semibold text-primary">
-                            {guide.category === "gaming" ? "Gaming Guides" : guide.category === "hardware" ? "Hardware Guides" : guide.category === "film-serie" ? "Film & Serie" : "Streaming & Content"}
-                          </span>
-                          <h3 className="font-serif text-lg font-semibold mt-1 mb-2 group-hover:text-primary transition-colors">
-                            {guide.title}
-                          </h3>
-                          <p className="text-sm text-muted-foreground">
-                            {guide.excerpt}
-                          </p>
-                        </div>
-                        <ArrowRight className="size-5 text-muted-foreground shrink-0" />
+            {popularGuides.map((guide) => (
+              <Link key={guide.href} href={guide.href}>
+                <Card className="transition-colors hover:border-primary/40">
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex-1">
+                        <span className="text-xs font-semibold text-primary">
+                          {guide.category}
+                        </span>
+                        <h3 className="font-serif text-lg font-semibold mt-1 mb-2 transition-colors">
+                          {guide.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                          {guide.description}
+                        </p>
                       </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))
-            ) : (
-              <div className="text-center py-8 text-muted-foreground">
-                Noch keine Guides vorhanden. Führe den Sync aus.
-              </div>
-            )}
+                      <ArrowRight className="size-5 text-muted-foreground shrink-0" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
           </div>
         </section>
 

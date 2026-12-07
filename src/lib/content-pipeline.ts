@@ -531,8 +531,8 @@ export async function phase5QaAndPublish(
           metaDescription: draft.metaDescription ?? null,
           metaKeywords: draft.metaKeywords ?? null,
           status: "published",
-          specs: null,
-          metadata: null,
+          specs: undefined,
+          metadata: undefined,
           releaseDate: new Date(),
         },
       });
