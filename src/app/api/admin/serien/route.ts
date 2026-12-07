@@ -40,6 +40,8 @@ export async function POST(request: NextRequest) {
  * Admin: Alle Serien auflisten (für Admin-UI)
  */
 
+import { getSeriesListForAdmin } from "@/lib/review-series";
+
 export async function GET(request: NextRequest) {
   const authError = requireAdminAuth(request);
   if (authError) return authError;
@@ -49,9 +51,20 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    // Für Admin: alle Serien inkl. gelöschte, mit Pagination
-    // TODO: Implementierung falls benötigt
-    return NextResponse.json({ series: [] });
+    const { searchParams } = new URL(request.url);
+    const query = {
+      cursor: searchParams.get("cursor") || undefined,
+      limit: parseInt(searchParams.get("limit") || "20", 10),
+      q: searchParams.get("q") || undefined,
+      sort: (searchParams.get("sort") as "title" | "createdAt" | "partCount" | "followersCount") || "createdAt",
+      order: (searchParams.get("order") as "asc" | "desc") || "desc",
+      type: (searchParams.get("type") as "ADMIN" | "USER" | undefined) || undefined,
+      visibility: (searchParams.get("visibility") as "PUBLIC" | "PRIVATE" | undefined) || undefined,
+      ownerId: searchParams.get("ownerId") || undefined,
+    };
+
+    const result = await getSeriesListForAdmin(query);
+    return NextResponse.json(result);
   } catch (error) {
     console.error("[ADMIN API] GET /api/admin/serien error:", error);
     return NextResponse.json({ error: "Interner Serverfehler" }, { status: 500 });

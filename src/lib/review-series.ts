@@ -29,6 +29,7 @@ export const SERIES_CACHE_TAGS = {
     `series:list:${type || "all"}:${visibility || "all"}:${ownerId || "all"}`,
   detail: (slug: string) => `series:${slug}`,
   review: (reviewId: string) => `review:${reviewId}`,
+  adminList: "series:admin:list",
 } as const;
 
 // Helper für revalidateTag mit korrekter Signatur
@@ -170,6 +171,70 @@ export const getSeriesList = unstable_cache(
   },
   ["series-list"],
   { tags: [SERIES_CACHE_TAGS.list], revalidate: 60 }
+);
+
+// Admin List - includes deleted series, no visibility filter
+export const getSeriesListForAdmin = unstable_cache(
+  async (query: SeriesListQuery): Promise<SeriesListResponse> => {
+    const { cursor, limit, q, sort, order, type, visibility, ownerId } = query;
+
+    const where: Record<string, unknown> = {};
+
+    if (q) {
+      where.OR = [
+        { title: { contains: q, mode: "insensitive" } },
+        { description: { contains: q, mode: "insensitive" } },
+      ];
+    }
+
+    if (type) {
+      where.type = type;
+    }
+
+    // Admin can filter by visibility if provided
+    if (visibility) {
+      where.visibility = visibility;
+    }
+
+    if (ownerId) {
+      where.ownerId = ownerId;
+    }
+
+    const orderBy: Record<string, "asc" | "desc"> = { [sort]: order };
+
+    const series = await prisma.reviewSeries.findMany({
+      where,
+      orderBy,
+      take: limit + 1,
+      cursor: cursor ? { slug: cursor } : undefined,
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        description: true,
+        coverImage: true,
+        partCount: true,
+        aggregateScore: true,
+        followersCount: true,
+        createdAt: true,
+        updatedAt: true,
+        ownerId: true,
+        type: true,
+        visibility: true,
+        deletedAt: true,
+      },
+    });
+
+    let nextCursor: string | null = null;
+    if (series.length > limit) {
+      const next = series.pop()!;
+      nextCursor = next.slug;
+    }
+
+    return { series: series as unknown as PublicSeries[], nextCursor };
+  },
+  ["series-admin-list"],
+  { tags: [SERIES_CACHE_TAGS.adminList], revalidate: 30 }
 );
 
 // Cache key function for typed list queries
