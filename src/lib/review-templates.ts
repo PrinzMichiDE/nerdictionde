@@ -104,22 +104,9 @@ export function getDefaultTemplate(): ReviewTemplate | null {
 // Template Data Mapping (for Template Switching)
 // ============================================
 
-export function mapTemplateData(
-  sourceData: TemplateData,
-  sourceTemplate: ReviewTemplate,
-  targetTemplate: ReviewTemplate
-): TemplateData {
-  const result: TemplateData = {};
+export { mapTemplateData } from "./review-template-utils";
 
-  // Map fields by ID (exact match)
-  for (const targetField of targetTemplate.fields) {
-    if (sourceData[targetField.id] !== undefined) {
-      result[targetField.id] = sourceData[targetField.id];
-    }
-  }
 
-  return result;
-}
 
 // ============================================
 // Content Extraction for Legacy Reviews

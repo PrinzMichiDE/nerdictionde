@@ -57,6 +57,10 @@ und dieses Projekt hält sich an [Semantische Versionierung](https://semver.org/
 
 - **Admin API für Review-Serien vervollständigt**: GET `/api/admin/serien` listet nun alle Serien (inkl. gelöschte) mit Pagination, Suche, Sortierung und Filtern (Typ, Sichtbarkeit, Owner). Nutzt neue Server-Funktion `getSeriesListForAdmin` mit dediziertem Cache-Tag `series:admin:list` (30s TTL).
 
+### Behoben
+
+- **Review-Template-Editor: Template-Wechsel Migration**: Implementierung der `mapTemplateData` Funktion für automatisches Migrieren von Inhalten beim Template-Wechsel. Felder werden anhand der ID zwischen Quell- und Ziel-Template gemappt. Neue Utility-Datei `review-template-utils.ts` für client-seitige Nutzung (keine `fs` Abhängigkeit).
+
 ### Hinzugefügt
 
 - **Review-Embed für externe Sites**: Einbettbare Widgets für Reviews, Listen und Serien via `<script async src="https://nerdiction.de/embed.js"></script><div data-nerdiction-embed="review" data-slug="..."></div>`; Shadow DOM Isolation (keine CSS-Konflikte), Themeable (auto/light/dark), Responsive (Container-Queries), No-Cookie/Privacy-First (keine Cookies, `data-consent="false"` deaktiviert Analytics), CSP-kompatibel; 3 Content-Types (review, collection, series) mit jeweils angepasstem Layout (Score/Pros/Cons, Item-Liste, Part-Liste); Embed-Modal auf Detailseiten (`/reviews/[slug]`, `/listen/[slug]`, `/serien/[slug]`) mit Live-Vorschau, Theme/Consent/Compact-Optionen, Copy-to-Clipboard; API Endpoints `/api/embed/review/[slug]`, `/api/embed/collection/[slug]`, `/api/embed/series/[slug]` (5 Min Cache + Tag-Invaliderung); `/embed.js` statisch serviert (1 Jahr Cache, immutable); Feature-Flag `FEATURE_REVIEW_EMBED` (Default: true); 1007 Tests grün; Type-Check, Build, Lint grün

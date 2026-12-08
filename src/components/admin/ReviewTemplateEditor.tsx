@@ -13,6 +13,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle, Loader2, CheckCircle2, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ReviewTemplate, TemplateField, TemplateData, validateTemplateData } from "@/lib/review-templates-schema";
+import { mapTemplateData } from "@/lib/review-template-utils";
 import { useToast } from "@/hooks/use-toast";
 
 interface ReviewTemplateEditorProps {
@@ -358,16 +359,18 @@ export function ReviewTemplateEditor({
     async (newTemplate: ReviewTemplate) => {
       if (!template || newTemplate.id === template.id) return;
 
-      // Preview migration
-      // const migrated = templateData; // TODO: Use mapTemplateData from review-templates.ts
+      // Preview migration using mapTemplateData
+      const migrated = mapTemplateData(templateData, template!, newTemplate);
+      // Store preview for confirmation dialog (could be used to show diff)
       setShowMigrationWarning(true);
     },
-    [template]
+    [template, templateData]
   );
 
   const confirmTemplateSwitch = useCallback(
     (newTemplate: ReviewTemplate) => {
-      const migrated = templateData; // TODO: Use mapTemplateData
+      if (!template) return;
+      const migrated = mapTemplateData(templateData, template, newTemplate);
       onTemplateDataChange(migrated);
       onTemplateChange?.(newTemplate);
       setShowMigrationWarning(false);
@@ -376,7 +379,7 @@ export function ReviewTemplateEditor({
         description: `Inhalte wurden zu „${newTemplate.name}“ migriert.`,
       });
     },
-    [templateData, onTemplateDataChange, onTemplateChange, toast]
+    [template, templateData, onTemplateDataChange, onTemplateChange, toast]
   );
 
   const cancelTemplateSwitch = useCallback(() => {
