@@ -104,12 +104,22 @@ export async function requireTwitchAuth(
   return { userId: session.userId };
 }
 
+// Redirect URI von der aufgerufenen Domain ableiten, sonst schickt ein lokaler
+// Aufruf die Prod-URI (oder umgekehrt) und Twitch antwortet mit redirect_mismatch.
+function getRedirectUri(request?: NextRequest): string {
+  if (request) {
+    return `${new URL(request.url).origin}/api/auth/twitch/callback`;
+  }
+  const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+  return process.env.TWITCH_REDIRECT_URI || `${baseUrl}/api/auth/twitch/callback`;
+}
+
 /**
  * Initiate Twitch OAuth flow
  */
-export function initiateTwitchOAuth(): string {
+export function initiateTwitchOAuth(request?: NextRequest): string {
   const clientId = process.env.TWITCH_CLIENT_ID;
-  const redirectUri = process.env.TWITCH_REDIRECT_URI || `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/api/auth/twitch/callback`;
+  const redirectUri = getRedirectUri(request);
   const scopes = [
     "user:read:email",
     "channel:read:stream_key",
@@ -135,12 +145,13 @@ export function initiateTwitchOAuth(): string {
  */
 export async function handleTwitchCallback(
   code: string,
-  state: string
+  state: string,
+  request?: NextRequest
 ): Promise<{ userId: string; twitchId: string; username: string } | null> {
   try {
     const clientId = process.env.TWITCH_CLIENT_ID;
     const clientSecret = process.env.TWITCH_CLIENT_SECRET;
-    const redirectUri = process.env.TWITCH_REDIRECT_URI || `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/api/auth/twitch/callback`;
+    const redirectUri = getRedirectUri(request);
 
     // Exchange code for access token
     const tokenResponse = await fetch("https://id.twitch.tv/oauth2/token", {

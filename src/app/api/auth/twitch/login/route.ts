@@ -7,7 +7,7 @@ import { initiateTwitchOAuth } from "@/lib/auth-twitch";
  */
 export async function GET(req: NextRequest) {
   try {
-    const authUrl = initiateTwitchOAuth();
+    const authUrl = initiateTwitchOAuth(req);
     return NextResponse.redirect(authUrl);
   } catch (error) {
     console.error("Twitch login error:", error);

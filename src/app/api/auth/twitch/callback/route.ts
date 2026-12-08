@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const userData = await handleTwitchCallback(code, state || "");
+    const userData = await handleTwitchCallback(code, state || "", req);
 
     if (!userData) {
       return NextResponse.redirect(

@@ -28,7 +28,12 @@ NEXT_PUBLIC_BASE_URL=https://yourdomain.com
 
 1. Gehe zu https://dev.twitch.tv/console/apps
 2. Erstelle eine neue App
-3. Setze die Redirect URI auf: `https://yourdomain.com/api/auth/twitch/callback`
+3. Trage unter „OAuth Redirect URLs" beide URIs exakt ein (ohne trailing slash):
+   - `https://www.nerdiction.de/api/auth/twitch/callback`
+   - `http://localhost:3000/api/auth/twitch/callback`
+
+   Die App leitet die Redirect URI aus der aufgerufenen Domain ab. Fehlt eine der beiden URIs
+   in der Twitch-Konsole, antwortet Twitch mit `redirect_mismatch`.
 4. Kopiere Client ID und Client Secret in die `.env` Datei
 
 ## Database Migration
