@@ -5,6 +5,7 @@ import { ReviewCategory } from '@prisma/client';
 // Mock dependencies
 vi.mock('@/lib/auth-twitch', () => ({
   requireTwitchAuth: vi.fn(),
+  verifySession: vi.fn(),
 }));
 
 vi.mock('@/lib/prisma', () => ({
@@ -25,7 +26,7 @@ vi.mock('@/lib/feature-flags', () => ({
   FEATURE_CATEGORY_SUBSCRIPTIONS: true,
 }));
 
-import { requireTwitchAuth } from '@/lib/auth-twitch';
+import { requireTwitchAuth, verifySession } from '@/lib/auth-twitch';
 import prisma from '@/lib/prisma';
 import { invalidateCategorySubscriptionCache } from '@/lib/category-subscriptions';
 
@@ -35,6 +36,7 @@ import { DELETE as DELETE_CATEGORY } from '@/app/api/me/categories/subscriptions
 
 // Get typed mocks
 const mockRequireTwitchAuth = vi.mocked(requireTwitchAuth);
+const mockVerifySession = vi.mocked(verifySession);
 const mockFindMany = vi.mocked(prisma.categorySubscription.findMany);
 const mockUpsert = vi.mocked(prisma.categorySubscription.upsert);
 const mockDeleteMany = vi.mocked(prisma.categorySubscription.deleteMany);
@@ -46,19 +48,19 @@ describe('Category Subscriptions API', () => {
   });
 
   describe('GET /api/me/categories/subscriptions', () => {
-    it('returns 401 when not authenticated', async () => {
-      mockRequireTwitchAuth.mockResolvedValue(
-        NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-      );
-      
+    it('returns empty list when not authenticated', async () => {
+      mockVerifySession.mockResolvedValue(null);
+
       const req = new NextRequest('http://localhost/api/me/categories/subscriptions');
       const res = await GET(req);
-      
-      expect(res.status).toBe(401);
+
+      expect(res.status).toBe(200);
+      const data = await res.json();
+      expect(data.categories).toEqual([]);
     });
 
     it('returns subscribed categories', async () => {
-      mockRequireTwitchAuth.mockResolvedValue({ userId: 'user_1' });
+      mockVerifySession.mockResolvedValue({ userId: 'user_1', twitchId: 'tw_1', username: 'tester' });
       mockFindMany.mockResolvedValue([
         { id: 'sub_1', userId: 'user_1', category: ReviewCategory.GAMES, createdAt: new Date(), updatedAt: new Date() },
         { id: 'sub_2', userId: 'user_1', category: ReviewCategory.HARDWARE, createdAt: new Date(), updatedAt: new Date() },
@@ -73,7 +75,7 @@ describe('Category Subscriptions API', () => {
     });
 
     it('returns empty array when no subscriptions', async () => {
-      mockRequireTwitchAuth.mockResolvedValue({ userId: 'user_1' });
+      mockVerifySession.mockResolvedValue({ userId: 'user_1', twitchId: 'tw_1', username: 'tester' });
       mockFindMany.mockResolvedValue([]);
       
       const req = new NextRequest('http://localhost/api/me/categories/subscriptions');

@@ -55,8 +55,8 @@ export function GlobalSearch({ reviews: initialReviews = [] }: GlobalSearchProps
 
   useEffect(() => {
     if (reviews.length === 0) {
-      fetch("/api/reviews?all=true")
-        .then((res) => res.json())
+      fetch("/api/reviews?limit=100")
+        .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (Array.isArray(data)) {
             setReviews(data.slice(0, 100));

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireTwitchAuth } from '@/lib/auth-twitch';
+import { requireTwitchAuth, verifySession } from '@/lib/auth-twitch';
 import prisma from '@/lib/prisma';
 import { ReviewCategory } from '@prisma/client';
 import {
@@ -16,11 +16,17 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Feature nicht aktiviert' }, { status: 404 });
   }
 
-  const auth = await requireTwitchAuth(request);
-  if (auth instanceof NextResponse) return auth;
+  // Anonymous visitors get an empty list instead of a noisy 401 (this
+  // endpoint is probed on every page load).
+  const session = await verifySession(request);
+  if (!session) {
+    return NextResponse.json(
+      subscribedCategoriesResponseSchema.parse({ categories: [] })
+    );
+  }
 
   const categories = await prisma.categorySubscription.findMany({
-    where: { userId: auth.userId },
+    where: { userId: session.userId },
     select: { category: true },
   });
   return NextResponse.json(

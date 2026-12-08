@@ -108,13 +108,15 @@ describe('Recommendations API Routes', () => {
       expect(response.status).toBe(404);
     });
 
-    it('returns 401 when not authenticated', async () => {
+    it('returns empty recommendations when not authenticated', async () => {
       vi.mocked(getServerSession).mockResolvedValue(null);
 
       const request = new Request('http://localhost/api/recommendations');
       const response = await getHomeRecommendations(request);
 
-      expect(response.status).toBe(401);
+      expect(response.status).toBe(200);
+      const data = await response.json();
+      expect(data).toEqual({ recommendations: [], strategy: 'cold-start' });
     });
 
     it('returns 400 for invalid query params', async () => {

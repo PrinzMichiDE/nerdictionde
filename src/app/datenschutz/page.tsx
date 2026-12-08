@@ -150,19 +150,6 @@ export default function DatenschutzPage() {
                 .
               </p>
             </div>
-
-            <div>
-              <h3 className="text-xl font-semibold mb-2">3.3 Vercel Analytics</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Wir nutzen Vercel Analytics der Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. 
-                Vercel Analytics ist ein datenschutzfreundlicher Analysedienst, der ohne Cookies arbeitet und 
-                keine personenbezogenen Daten speichert.
-              </p>
-              <p className="text-muted-foreground leading-relaxed mt-2">
-                <strong className="text-foreground">Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO 
-                (berechtigtes Interesse an der Analyse und Verbesserung unserer Website).
-              </p>
-            </div>
           </div>
 
           <p className="text-muted-foreground leading-relaxed mt-4">

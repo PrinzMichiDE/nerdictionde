@@ -12,7 +12,7 @@ export function ProfileLink() {
     fetch("/api/auth/twitch/me")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data?.user) setUser(data.user);
+        if (data?.data) setUser(data.data);
       })
       .catch(() => {})
       .finally(() => setLoading(false));

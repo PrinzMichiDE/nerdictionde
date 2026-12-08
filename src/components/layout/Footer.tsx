@@ -77,7 +77,7 @@ export function Footer() {
             <h3 className="magazine-footer-column-title">Community</h3>
             <Link href="/forum" className="magazine-footer-link">Forum</Link>
             <Link href="/community/guides" className="magazine-footer-link">Guides & Wiki</Link>
-            <Link href="/community/lists" className="magazine-footer-link">Listen</Link>
+            <Link href="/listen" className="magazine-footer-link">Listen</Link>
             <Link href="/empfehlungen" className="magazine-footer-link">Empfehlungen</Link>
           </nav>
 

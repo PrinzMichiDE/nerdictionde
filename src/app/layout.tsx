@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Public_Sans, Libre_Bodoni } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SiteFrame } from "@/components/layout/SiteFrame";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
@@ -123,7 +122,6 @@ export default function RootLayout({
           <SiteFrame>{children}</SiteFrame>
         </ThemeProvider>
         <ServiceWorkerRegister />
-        <Analytics />
         <GoogleAnalytics />
         <CookieConsent />
       </body>

@@ -10,7 +10,9 @@ export async function GET(req: NextRequest) {
     const session = await verifySession(req);
 
     if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      // Session probe called on every page for anonymous visitors — answer
+      // 200 with an empty user instead of spamming the console with 401s.
+      return NextResponse.json({ success: false, data: null });
     }
 
     const user = await getTwitchUser(session.userId);

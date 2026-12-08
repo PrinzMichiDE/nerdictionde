@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.vercel-storage.com" },
       { protocol: "https", hostname: "img.youtube.com" },
       { protocol: "https", hostname: "image.tmdb.org" },
+      { protocol: "https", hostname: "images.igdb.com" },
     ],
   },
   experimental: {

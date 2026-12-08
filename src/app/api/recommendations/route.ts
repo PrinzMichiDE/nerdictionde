@@ -15,10 +15,11 @@ export async function GET(request: Request) {
     return errorResponse('Feature not enabled', 404);
   }
 
-  // Authentication
+  // Authentication — anonymous visitors get an empty result instead of a
+  // noisy 401 (this endpoint is probed on every homepage load).
   const session = await getServerSession();
   if (!session?.userId) {
-    return errorResponse('Nicht authentifiziert', 401);
+    return successResponse({ recommendations: [], strategy: 'cold-start' });
   }
 
   // Rate limiting
