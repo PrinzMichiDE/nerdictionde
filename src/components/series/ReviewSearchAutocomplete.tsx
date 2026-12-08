@@ -229,7 +229,7 @@ export function ReviewSearchAutocomplete({
                         {review.category}
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="text-yellow-500">★</span>
+                        <span className="text-warning">★</span>
                         <span>{review.score}</span>
                       </span>
                       {review.releaseDate && (

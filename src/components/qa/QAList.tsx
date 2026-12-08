@@ -56,7 +56,7 @@ export function QAList({ reviewSlug, initialData, className }: QAListProps) {
     <section className={`space-y-4 ${className || ''}`} aria-labelledby="qa-heading">
       <header className="flex items-center justify-between">
         <h2 id="qa-heading" className="text-xl font-semibold">
-          Fragen & Antworten <span className="text-muted-foreground text-sm font-normal">({totalCount})</span>
+          Fragen &amp; Antworten <span className="text-muted-foreground text-sm font-normal">({totalCount})</span>
         </h2>
         <Button
           size="sm"
@@ -88,7 +88,7 @@ export function QAList({ reviewSlug, initialData, className }: QAListProps) {
         <QAEmptyState onAskQuestion={() => setShowForm(true)} />
       ) : (
         <>
-          <ul className="space-y-3" role="list" aria-label="Fragen & Antworten">
+          <ul className="space-y-3" role="list" aria-label="Fragen &amp; Antworten">
             {questions.map((question) => (
               <li key={question.id}>
                 <QAQuestion
@@ -144,7 +144,7 @@ function QAQuestionForm({
     <form onSubmit={handleSubmit} className="space-y-4 p-4 border rounded-lg bg-card">
       <div>
         <label htmlFor="qa-title" className="block text-sm font-medium mb-1">
-          Titel der Frage <span className="text-red-500">*</span>
+          Titel der Frage <span className="text-destructive" aria-hidden="true">*</span>
         </label>
         <input
           id="qa-title"

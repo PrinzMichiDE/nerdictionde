@@ -74,8 +74,8 @@ export function ReleaseCalendarAutoSync() {
       )}
       {state.status === "done" && (
         <>
-          <CheckCircle2 className="h-4 w-4 text-green-600" />
-          <span className="text-green-700">
+          <CheckCircle2 className="h-4 w-4 text-success" />
+          <span className="text-success">
             Kalender aktualisiert
             {state.created > 0
               ? ` – ${state.created} neue Releases hinzugefügt`
@@ -85,8 +85,8 @@ export function ReleaseCalendarAutoSync() {
       )}
       {state.status === "error" && (
         <>
-          <XCircle className="h-4 w-4 text-red-600" />
-          <span className="text-red-600">{state.message}</span>
+          <XCircle className="h-4 w-4 text-destructive" />
+          <span className="text-destructive">{state.message}</span>
         </>
       )}
     </div>

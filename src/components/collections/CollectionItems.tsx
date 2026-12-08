@@ -204,7 +204,7 @@ export function CollectionItems({
                 )}
               </div>
               <div className="flex items-center gap-1 text-sm">
-                <span className="text-yellow-500">★</span>
+                <span className="text-warning">★</span>
                 <span className="font-medium">{item.review.score}</span>
               </div>
             </Link>

@@ -81,7 +81,7 @@ function Autocomplete({ label, name, value, onChange, options, placeholder, requ
   return (
     <div className="relative w-full">
       <Label htmlFor={name} className="mb-1.5 block text-sm font-medium">
-        {label} {required && <span className="text-red-500" aria-hidden="true">*</span>}
+        {label} {required && <span className="text-destructive" aria-hidden="true">*</span>}
       </Label>
       <div className="relative">
         <Input
@@ -236,9 +236,9 @@ export function HardwareProfileForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-      <Card className="border-blue-200 bg-blue-50 dark:border-blue-900/30 dark:bg-blue-950/20">
+      <Card className="border-info/30 bg-info/5 dark:border-info/20 dark:bg-info/5">
         <CardContent className="flex gap-3 p-4">
-          <Info className="h-4 w-4 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
+          <Info className="h-4 w-4 text-info dark:text-info mt-0.5 flex-shrink-0" />
           <p className="text-sm">
             Hinterlege deine PC-Specs, um auf Hardware-Reviews automatisch Kompatibilitäts-Checks und FPS-Schätzungen zu sehen.
             Deine Daten werden nur lokal für den Abgleich verwendet und nicht an Dritte weitergegeben.
@@ -249,7 +249,7 @@ export function HardwareProfileForm() {
       <Card>
         <CardHeader>
           <CardTitle className="text-lg">Pflichtangaben</CardTitle>
-          <CardDescription>Diese Felder sind f\u00fcr den Kompatibilit\u00e4ts-Check erforderlich.</CardDescription>
+          <CardDescription>Diese Felder sind für den Kompatibilitäts-Check erforderlich.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
           <Autocomplete
@@ -274,7 +274,7 @@ export function HardwareProfileForm() {
           />
           <div className="md:col-span-2">
             <Label htmlFor="ram" className="mb-1.5 block text-sm font-medium">
-              Arbeitsspeicher (RAM) <span className="text-red-500" aria-hidden="true">*</span>
+              Arbeitsspeicher (RAM) <span className="text-destructive" aria-hidden="true">*</span>
             </Label>
             <Input
               id="ram"
@@ -287,7 +287,7 @@ export function HardwareProfileForm() {
               aria-describedby="ram-help"
             />
             <p id="ram-help" className="mt-1 text-xs text-muted-foreground">
-              Format: \u201e32GB DDR4-3200\u201c oder \u201e16GB DDR5-5600\u201c
+              Format: "32GB DDR4-3200" oder "16GB DDR5-5600"
             </p>
           </div>
         </CardContent>
@@ -296,7 +296,7 @@ export function HardwareProfileForm() {
       <Card>
         <CardHeader>
           <CardTitle className="text-lg">Zusatzinformationen (optional)</CardTitle>
-          <CardDescription>Helfen bei pr\u00e4ziseren FPS-Sch\u00e4tzungen und Netzteil-Pr\u00fcfung.</CardDescription>
+          <CardDescription>Helfen bei präziseren FPS-Schätzungen und Netzteil-Prüfung.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
           <Input
@@ -344,15 +344,15 @@ export function HardwareProfileForm() {
         </CardContent>
       </Card>
 
-      <Card className="border-yellow-200 bg-yellow-50 dark:border-yellow-900/30 dark:bg-yellow-950/20">
+      <Card className="border-warning/30 bg-warning/5 dark:border-warning/20 dark:bg-warning/5">
         <CardContent className="pt-6">
           <div className="flex items-center justify-between">
             <div>
               <Label htmlFor="enabled" className="font-medium text-base">
-                Hardware-Kompatibilit\u00e4ts-Checks aktivieren
+                Hardware-Kompatibilitäts-Checks aktivieren
               </Label>
               <p className="text-sm text-muted-foreground mt-0.5">
-                Zeigt Badges und FPS-Sch\u00e4tzungen auf Hardware-Reviews basierend auf deinem Profil.
+                Zeigt Badges und FPS-Schätzungen auf Hardware-Reviews basierend auf deinem Profil.
               </p>
             </div>
             <Switch
@@ -366,7 +366,7 @@ export function HardwareProfileForm() {
           <p id="enabled-help" className="mt-2 text-xs text-muted-foreground">
             {requiredFieldsFilled
               ? 'Toggle aktiviert die Anzeige auf Hardware-Reviews.'
-              : 'F\u00fclle zuerst CPU, GPU und RAM aus, um die Checks zu aktivieren.'}
+              : 'Fülle zuerst CPU, GPU und RAM aus, um die Checks zu aktivieren.'}
           </p>
         </CardContent>
       </Card>
@@ -400,7 +400,7 @@ export function HardwareProfileForm() {
               className="text-destructive border-destructive hover:bg-destructive hover:text-destructive-foreground"
             >
               <Trash2 className="h-4 w-4 mr-1" />
-              Profil l\u00f6schen
+              Profil löschen
             </Button>
           </>
         )}
@@ -432,10 +432,10 @@ export function HardwareProfileForm() {
       )}
 
       {profileData?.profile && (
-        <Card className="border-green-200 bg-green-50 dark:border-green-900/30 dark:bg-green-950/20">
+        <Card className="border-success/30 bg-success/5 dark:border-success/20 dark:bg-success/5">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400" />
+              <CheckCircle2 className="h-5 w-5 text-success dark:text-success" />
               Aktuelles Profil
             </CardTitle>
           </CardHeader>
@@ -446,7 +446,7 @@ export function HardwareProfileForm() {
               <div><dt className="font-medium text-muted-foreground">RAM</dt><dd>{formData.ram}</dd></div>
               {formData.monitor && <div><dt className="font-medium text-muted-foreground">Monitor</dt><dd>{formData.monitor}</dd></div>}
               {formData.psu && <div><dt className="font-medium text-muted-foreground">Netzteil</dt><dd>{formData.psu}</dd></div>}
-              {formData.resolution && <div><dt className="font-medium text-muted-foreground">Ziel-Aufl\u00f6sung</dt><dd>{formData.resolution}</dd></div>}
+              {formData.resolution && <div><dt className="font-medium text-muted-foreground">Ziel-Auflösung</dt><dd>{formData.resolution}</dd></div>}
               {formData.refreshRate && <div><dt className="font-medium text-muted-foreground">Refresh Rate</dt><dd>{formData.refreshRate} Hz</dd></div>}
               <div><dt className="font-medium text-muted-foreground">Checks aktiv</dt><dd>{formData.enabled ? 'Ja' : 'Nein'}</dd></div>
               <div><dt className="font-medium text-muted-foreground">Version</dt><dd>{profileData.version}</dd></div>

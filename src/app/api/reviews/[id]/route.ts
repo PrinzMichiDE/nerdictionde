@@ -13,7 +13,7 @@ export async function GET(
   const result = await getReviewService(id);
 
   if (!result.success) {
-    return NextResponse.json({ error: result.error }, { status: result.status ?? 500 });
+    return NextResponse.json({ error: result.error, details: result.details }, { status: result.status ?? 500 });
   }
 
   return NextResponse.json(result.review);
@@ -27,7 +27,7 @@ export async function PUT(
   const result = await updateReviewService(req, id);
 
   if (!result.success) {
-    return NextResponse.json({ error: result.error }, { status: result.status ?? 500 });
+    return NextResponse.json({ error: result.error, details: result.details }, { status: result.status ?? 500 });
   }
 
   return NextResponse.json(result.review);

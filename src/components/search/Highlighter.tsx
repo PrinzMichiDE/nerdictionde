@@ -41,7 +41,7 @@ export function Highlighter({
         part.highlight ? (
           <mark
             key={index}
-            className="bg-yellow-200 dark:bg-yellow-800 text-foreground rounded px-0.5"
+            className="bg-warning/30 dark:bg-warning/30 text-foreground rounded px-0.5"
             aria-hidden="true"
           >
             {part.text}

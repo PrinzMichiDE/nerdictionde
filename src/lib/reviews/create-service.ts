@@ -7,9 +7,11 @@
 
 import prisma from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
+import { FEATURE_REVIEW_TEMPLATES } from "@/lib/feature-flags";
 import { generateAndSaveCommentsForReview } from "@/lib/comment-generation";
 import { generateAndSaveQAForReview } from "@/lib/qa-generation";
 import { validateCreateReviewBody } from "./create-validation";
+import { validateTemplateDataForTemplate } from "@/lib/review-templates";
 import type { CreateReviewInput } from "./create-validation";
 
 /**
@@ -20,6 +22,7 @@ export interface CreateReviewResult {
   review?: Awaited<ReturnType<typeof prisma.review.create>>;
   error?: string;
   status?: number;
+  details?: Record<string, string>;
 }
 
 /**
@@ -76,7 +79,20 @@ export async function createReviewService(
     };
   }
 
-  // 2. Generate and ensure unique slug (deterministic, no Math.random)
+  // 2. Validate template data if templateId provided and feature enabled
+  if (FEATURE_REVIEW_TEMPLATES && input.templateId && input.templateData) {
+    const validation = validateTemplateDataForTemplate(input.templateData as Record<string, string>, input.templateId);
+    if (!validation.valid) {
+      return {
+        success: false,
+        error: "Template-Validierung fehlgeschlagen",
+        status: 400,
+        details: validation.errors,
+      };
+    }
+  }
+
+  // 3. Generate and ensure unique slug (deterministic, no Math.random)
   const baseSlug = input.slug || generateSlug(input.title);
   const slug = await ensureUniqueSlug(baseSlug);
 

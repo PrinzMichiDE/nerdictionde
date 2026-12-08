@@ -22,7 +22,7 @@ export function ReviewCompareScoreCompare({ scores, labels, average, diffs }: Re
             <p className="text-sm font-medium text-muted-foreground truncate">{labels[i]}</p>
             <p className="text-lg font-semibold tabular-nums">{score}/100</p>
             {average !== null && (
-              <p className={`text-xs font-medium ${diffs[i] >= 0 ? "text-green-600" : "text-red-600"}`}>
+              <p className={`text-xs font-medium ${diffs[i] >= 0 ? "text-success" : "text-destructive"}`}>
                 {diffs[i] >= 0 ? "+" : ""}{diffs[i]} vs. Ø
               </p>
             )}

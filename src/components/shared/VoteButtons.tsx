@@ -51,7 +51,7 @@ export function VoteButtons({
         disabled={loading}
         className={cn(
           "p-1 rounded transition-colors hover:bg-muted",
-          userVote === 1 ? "text-orange-500" : "text-muted-foreground"
+          userVote === 1 ? "text-success" : "text-muted-foreground"
         )}
         aria-label="Upvote"
       >
@@ -65,7 +65,7 @@ export function VoteButtons({
         disabled={loading}
         className={cn(
           "p-1 rounded transition-colors hover:bg-muted",
-          userVote === -1 ? "text-blue-500" : "text-muted-foreground"
+          userVote === -1 ? "text-destructive" : "text-muted-foreground"
         )}
         aria-label="Downvote"
       >

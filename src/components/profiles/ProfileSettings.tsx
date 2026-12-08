@@ -86,7 +86,7 @@ export function ProfileSettings({ initialData }: ProfileSettingsProps) {
             />
             <div className="flex justify-between text-sm text-muted-foreground">
               <span>{charCount}/500</span>
-              {charCount > 450 && <span className="text-amber-500">Fast am Limit</span>}
+              {charCount > 450 && <span className="text-warning">Fast am Limit</span>}
             </div>
           </div>
 

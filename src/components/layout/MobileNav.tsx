@@ -42,7 +42,7 @@ export function MobileNav() {
         ref={triggerRef}
         variant="ghost"
         size="icon"
-        className="size-10"
+        className="size-11"
         aria-label={open ? "Menü schließen" : "Menü öffnen"}
         aria-expanded={open}
         aria-controls="mobile-menu-overlay"
@@ -83,7 +83,7 @@ export function MobileNav() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-9"
+                className="size-11"
                 aria-label="Menü schließen"
                 onClick={handleClose}
               >

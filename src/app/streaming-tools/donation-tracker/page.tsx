@@ -98,8 +98,8 @@ export default function DonationTrackerTool() {
       </div>
 
       {overlayUrl && (
-        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4">
-          <p className="mb-1 text-xs font-semibold text-emerald-400">OBS-Browser-Quelle:</p>
+        <div className="rounded-lg border border-success/30 bg-success/10 p-4">
+          <p className="mb-1 text-xs font-semibold text-success">OBS-Browser-Quelle:</p>
           <div className="flex items-center gap-2">
             <code className="flex-1 truncate rounded bg-background px-2 py-1.5 text-xs">
               {overlayUrl}

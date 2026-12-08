@@ -135,7 +135,7 @@ export function ReviewComparePriceChart({ priceHistory, deals }: ReviewComparePr
                     {deal.originalPrice && deal.discount && (
                       <>
                         <span className="line-through">{deal.originalPrice.toFixed(2)} {deal.currency}</span>
-                        <span className="text-green-600 dark:text-green-400 font-semibold">
+                        <span className="text-success dark:text-success font-semibold">
                           -{deal.discount.toFixed(0)}%
                         </span>
                       </>

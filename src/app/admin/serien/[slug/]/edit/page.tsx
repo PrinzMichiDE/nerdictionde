@@ -193,7 +193,7 @@ export default function EditSeriesPage({
             {success && (
               <div className={cn(
                 "p-4 rounded-lg border text-sm",
-                "bg-green-100 border-green-500 text-green-800 dark:bg-green-900 dark:text-green-200"
+                "bg-success/10 border-success text-success dark:bg-success/20"
               )}>
                 {success}
               </div>
@@ -458,9 +458,9 @@ function DragDropList({ items, onReorder, onRemove, disabled }: DragDropListProp
 
           <span className={cn(
             "inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-medium text-xs",
-            item.review.score >= 80 ? "bg-green-100 text-green-800" :
-            item.review.score >= 60 ? "bg-yellow-100 text-yellow-800" :
-            "bg-red-100 text-red-800"
+            item.review.score >= 80 ? "bg-success/10 text-success" :
+            item.review.score >= 60 ? "bg-warning/10 text-warning" :
+            "bg-destructive/10 text-destructive"
           )}>
             {item.review.score}
           </span>

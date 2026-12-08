@@ -9,9 +9,10 @@
 import prisma from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { requireAdminAuth } from "@/lib/auth";
-import { FEATURE_CATEGORY_SUBSCRIPTIONS } from "@/lib/feature-flags";
+import { FEATURE_CATEGORY_SUBSCRIPTIONS, FEATURE_REVIEW_TEMPLATES } from "@/lib/feature-flags";
 import { createCategoryNotifications } from "@/lib/category-subscriptions";
 import { mapReviewCategoryToEnum } from "@/lib/category-mapping";
+import { validateTemplateDataForTemplate } from "@/lib/review-templates";
 import {
   validateUpdateReviewBody,
   type UpdateReviewInput,
@@ -27,6 +28,7 @@ export interface ReviewServiceResult {
   review?: Awaited<ReturnType<typeof prisma.review.findUnique>>;
   error?: string;
   status?: number;
+  details?: Record<string, string>;
 }
 
 /**
@@ -81,6 +83,19 @@ export async function updateReviewService(
   }
 
   body = normalizeArrays(body);
+
+  // 2b. Validate template data if templateId/templateData provided and feature enabled
+  if (FEATURE_REVIEW_TEMPLATES && body.templateId && body.templateData) {
+    const validation = validateTemplateDataForTemplate(body.templateData as Record<string, string>, body.templateId);
+    if (!validation.valid) {
+      return {
+        success: false,
+        error: "Template-Validierung fehlgeschlagen",
+        status: 400,
+        details: validation.errors,
+      };
+    }
+  }
 
   // 3. Fetch current review state
   const currentReview = await prisma.review.findUnique({

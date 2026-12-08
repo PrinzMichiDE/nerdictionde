@@ -1,10 +1,20 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   slugify,
   generateUniqueSlug,
   computeAggregateScore,
   validateOrder,
 } from "@/lib/review-series";
+import prisma from "@/lib/prisma";
+
+// Mock Prisma to avoid database calls
+vi.mock("@/lib/prisma", () => ({
+  default: {
+    reviewSeries: {
+      findUnique: vi.fn().mockResolvedValue(null), // No existing slugs
+    },
+  },
+}));
 import { createSeriesSchema, updateSeriesSchema, reorderSeriesSchema, addSeriesItemSchema } from "@/lib/review-series-schema";
 
 describe("review-series: slugify", () => {

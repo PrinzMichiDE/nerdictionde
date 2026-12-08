@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
   const result = await createReviewService(await req.json());
 
   if (!result.success) {
-    return NextResponse.json({ error: result.error }, { status: result.status ?? 500 });
+    return NextResponse.json({ error: result.error, details: result.details }, { status: result.status ?? 500 });
   }
 
   return NextResponse.json(result.review);

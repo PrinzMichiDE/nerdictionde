@@ -28,6 +28,12 @@ interface UserSeriesPartsDnDProps {
   className?: string;
 }
 
+function getScoreColorClass(score: number): string {
+  if (score >= 80) return "bg-success/10 text-success dark:bg-success/20";
+  if (score >= 60) return "bg-warning/10 text-warning dark:bg-warning/20";
+  return "bg-destructive/10 text-destructive dark:bg-destructive/20";
+}
+
 export function UserSeriesPartsDnD({
   initialParts,
   isOwner,
@@ -168,7 +174,7 @@ export function UserSeriesPartsDnD({
                   loading="lazy"
                 />
               ) : (
-                <span className="text-3xl flex h-full w-full items-center justify-center">🎮</span>
+                <span className="text-3xl flex h-full w-full items-center justify-center" aria-hidden="true">🎮</span>
               )}
               <div className="absolute top-1 left-1">
                 <span className={cn(
@@ -199,11 +205,9 @@ export function UserSeriesPartsDnD({
               <div className="flex items-center gap-1 text-sm mt-1">
                 <span className={cn(
                   "inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-medium",
-                  part.review.score >= 80 ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200" :
-                  part.review.score >= 60 ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200" :
-                  "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
+                  getScoreColorClass(part.review.score)
                 )}>
-                  <span className="text-yellow-500">★</span>
+                  <span className="text-warning" aria-hidden="true">★</span>
                   {part.review.score}
                 </span>
               </div>

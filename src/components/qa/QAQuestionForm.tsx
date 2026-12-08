@@ -41,7 +41,7 @@ export function QAQuestionForm({
       </div>
       <div>
         <label htmlFor="qa-title" className="block text-sm font-medium mb-1">
-          Titel <span className="text-red-500">*</span>
+          Titel <span className="text-destructive">*</span>
         </label>
         <input
           id="qa-title"

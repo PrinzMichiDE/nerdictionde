@@ -154,7 +154,7 @@ export function PushNotificationManager() {
           </button>
         )}
         {subscribed && (
-          <span className="inline-flex items-center gap-1 text-sm text-emerald-500">
+          <span className="inline-flex items-center gap-1 text-sm text-success">
             <Check className="size-4" /> Aktiv
           </span>
         )}

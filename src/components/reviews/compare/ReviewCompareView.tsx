@@ -155,11 +155,11 @@ export function ReviewCompareView({
               <h3 className="mb-4 font-serif text-lg font-semibold">{review.title}</h3>
               <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Stärken</p>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-success dark:text-success">Stärken</p>
                   <ul className="space-y-1.5 text-sm">
                     {(review.pros?.length ? review.pros : ["Keine Angaben"]).map((p, i) => (
                       <li key={i} className="flex gap-2">
-                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
                         <span>{p}</span>
                       </li>
                     ))}

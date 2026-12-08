@@ -322,16 +322,17 @@ export function estimateFps(
 
 /**
  * Get compatibility badge color class for UI
+ * Uses design system tokens: success, warning, destructive, muted, primary
  */
 export function getBadgeColorClass(status: CompatibilityStatus): string {
   switch (status) {
-    case 'COMPATIBLE': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400';
-    case 'BOTTLENECK_WARNING': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400';
-    case 'INCOMPATIBLE': return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400';
-    case 'NO_DATA': return 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300';
-    case 'PROFILE_INCOMPLETE': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400';
-    case 'NOT_HARDWARE_REVIEW': return 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400';
-    default: return 'bg-gray-100 text-gray-800';
+    case 'COMPATIBLE': return 'bg-success/10 text-success dark:bg-success/20';
+    case 'BOTTLENECK_WARNING': return 'bg-warning/10 text-warning dark:bg-warning/20';
+    case 'INCOMPATIBLE': return 'bg-destructive/10 text-destructive dark:bg-destructive/20';
+    case 'NO_DATA': return 'bg-muted/50 text-muted-foreground dark:bg-muted/30';
+    case 'PROFILE_INCOMPLETE': return 'bg-primary/10 text-primary dark:bg-primary/20';
+    case 'NOT_HARDWARE_REVIEW': return 'bg-muted/50 text-muted-foreground dark:bg-muted/30';
+    default: return 'bg-muted/50 text-muted-foreground';
   }
 }
 

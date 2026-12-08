@@ -25,20 +25,20 @@ interface HardwareCompatibilityBadgeProps {
 
 const statusLabels: Record<CompatibilityStatus, string> = {
   COMPATIBLE: 'Kompatibel',
-  BOTTLENECK_WARNING: 'Flaschenhals m\u00f6glich',
+  BOTTLENECK_WARNING: 'Flaschenhals möglich',
   INCOMPATIBLE: 'Nicht kompatibel',
   NO_DATA: 'Keine Daten',
-  PROFILE_INCOMPLETE: 'Profil unvollst\u00e4ndig',
+  PROFILE_INCOMPLETE: 'Profil unvollständig',
   NOT_HARDWARE_REVIEW: 'Kein Hardware-Review',
 };
 
 const statusDescriptions: Record<CompatibilityStatus, string> = {
-  COMPATIBLE: 'Deine Hardware erf\u00fcllt die Anforderungen dieses Reviews.',
-  BOTTLENECK_WARNING: 'Ein Komponenten-Flaschenhals k\u00f6nnte die Leistung limitieren.',
+  COMPATIBLE: 'Deine Hardware erfüllt die Anforderungen dieses Reviews.',
+  BOTTLENECK_WARNING: 'Ein Komponenten-Flaschenhals könnte die Leistung limitieren.',
   INCOMPATIBLE: 'Deine Hardware entspricht nicht den Mindestanforderungen.',
   NO_DATA: 'Dieser Review hat keine Mindestanforderungen hinterlegt.',
-  PROFILE_INCOMPLETE: 'Vervollst\u00e4ndige dein Hardware-Profil in den Einstellungen.',
-  NOT_HARDWARE_REVIEW: 'Kompatibilit\u00e4ts-Checks sind nur f\u00fcr Hardware-Reviews verf\u00fcgbar.',
+  PROFILE_INCOMPLETE: 'Vervollständige dein Hardware-Profil in den Einstellungen.',
+  NOT_HARDWARE_REVIEW: 'Kompatibilitäts-Checks sind nur für Hardware-Reviews verfügbar.',
 };
 
 export function HardwareCompatibilityBadge({ data, isLoading, reviewSlug }: HardwareCompatibilityBadgeProps) {
@@ -90,13 +90,13 @@ export function HardwareCompatibilityBadge({ data, isLoading, reviewSlug }: Hard
                   <p className="text-sm">{badgeDetails}</p>
                 )}
                 {limitingComponent && (
-                  <p className="text-sm text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                  <p className="text-sm text-warning dark:text-warning flex items-center gap-1">
                     <AlertTriangle className="h-3 w-3" />
                     Limitierende Komponente: {limitingComponent.toUpperCase()}
                   </p>
                 )}
                 {recommendation && (
-                  <p className="text-sm text-blue-600 dark:text-blue-400 flex items-center gap-1">
+                  <p className="text-sm text-info dark:text-info flex items-center gap-1">
                     <Info className="h-3 w-3" />
                     {recommendation}
                   </p>
@@ -114,7 +114,7 @@ export function HardwareCompatibilityBadge({ data, isLoading, reviewSlug }: Hard
               className="gap-1 whitespace-nowrap"
             >
               <ExternalLink className="h-3.5 w-3.5" />
-              FPS-Sch\u00e4tzungen {showFpsDetails ? 'ausblenden' : 'anzeigen'}
+              FPS-Schätzungen {showFpsDetails ? 'ausblenden' : 'anzeigen'}
             </Button>
           )}
 
@@ -122,7 +122,7 @@ export function HardwareCompatibilityBadge({ data, isLoading, reviewSlug }: Hard
           {status === 'PROFILE_INCOMPLETE' && reviewSlug && (
             <Link href="/einstellungen/hardware" className="ml-auto">
               <Button size="sm" variant="default">
-                Profil vervollst\u00e4ndigen
+                Profil vervollständigen
               </Button>
             </Link>
           )}
@@ -131,23 +131,23 @@ export function HardwareCompatibilityBadge({ data, isLoading, reviewSlug }: Hard
         {/* FPS Estimates Expandable Section */}
         {showFpsDetails && fpsEstimates.length > 0 && (
           <div className="mt-4 animate-in slide-in-from-top-2 fade-in duration-200">
-            <Card className="border-amber-200 bg-amber-50 dark:border-amber-900/30 dark:bg-amber-950/20">
+            <Card className="border-warning/30 bg-warning/10 dark:border-warning/20 dark:bg-warning/10">
               <CardContent className="pt-4">
                 <div className="flex items-center gap-2 mb-3">
-                  <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-                  <span className="font-medium text-amber-800 dark:text-amber-200">
-                    Gesch\u00e4tzte FPS (basierend auf Review-Benchmarks \u00d7 dein Profil)
+                  <AlertTriangle className="h-5 w-5 text-warning dark:text-warning" />
+                  <span className="font-medium text-warning-foreground dark:text-warning-foreground">
+                    Geschätzte FPS (basierend auf Review-Benchmarks × dein Profil)
                   </span>
                 </div>
-                <p className="text-xs text-amber-700 dark:text-amber-300 mb-4">
-                  \u26a0\ufe0f Sch\u00e4tzung! Reale Werte h\u00e4ngen von Spiel, Settings, Treibern, K\u00fhlung und weiteren Faktoren ab.
-                  CPU-Flaschenhals-Faktor und RAM-Geschwindigkeit wurden ber\u00fccksichtigt.
+                <p className="text-xs text-warning-foreground/80 dark:text-warning-foreground/80 mb-4">
+                  ⚠ Schätzung! Reale Werte hängen von Spiel, Settings, Treibern, Kühlung und weiteren Faktoren ab.
+                  CPU-Flaschenhals-Faktor und RAM-Geschwindigkeit wurden berücksichtigt.
                 </p>
                 <ScrollArea className="rounded-border -mx-4 px-4">
                   <table className="w-full text-sm" role="table">
                     <thead>
-                      <tr className="border-b border-amber-300 dark:border-amber-800">
-                        <th className="text-left py-2 px-3 font-medium">Aufl\u00f6sung</th>
+                      <tr className="border-b border-warning/30 dark:border-warning/20">
+                        <th className="text-left py-2 px-3 font-medium">Auflösung</th>
                         <th className="text-left py-2 px-3 font-medium">Preset</th>
                         <th className="text-right py-2 px-3 font-medium">Min FPS</th>
                         <th className="text-right py-2 px-3 font-medium">Avg FPS</th>
@@ -156,12 +156,12 @@ export function HardwareCompatibilityBadge({ data, isLoading, reviewSlug }: Hard
                     </thead>
                     <tbody>
                       {fpsEstimates.map((est: FpsEstimate, idx: number) => (
-                        <tr key={`${est.resolution}-${est.preset}-${idx}`} className={idx % 2 === 0 ? 'bg-amber-100/50 dark:bg-amber-900/20' : ''}>
+                        <tr key={`${est.resolution}-${est.preset}-${idx}`} className={idx % 2 === 0 ? 'bg-warning/5 dark:bg-warning/5' : ''}>
                           <td className="py-2 px-3 font-mono">{est.resolution}</td>
                           <td className="py-2 px-3">{est.preset}</td>
-                          <td className="py-2 px-3 text-right font-mono text-red-600 dark:text-red-400">{est.min}</td>
+                          <td className="py-2 px-3 text-right font-mono text-destructive dark:text-destructive">{est.min}</td>
                           <td className="py-2 px-3 text-right font-mono font-medium">{est.avg}</td>
-                          <td className="py-2 px-3 text-right font-mono text-green-600 dark:text-green-400">{est.max}</td>
+                          <td className="py-2 px-3 text-right font-mono text-success dark:text-success">{est.max}</td>
                         </tr>
                       ))}
                     </tbody>

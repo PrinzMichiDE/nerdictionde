@@ -57,7 +57,10 @@ export function ScrollReveal({
     const el = ref.current;
     if (!el || visible) return;
 
-    if (!("IntersectionObserver" in window)) {
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       const tid = globalThis.setTimeout(() => setVisible(true), 0);
       return () => globalThis.clearTimeout(tid);
     }

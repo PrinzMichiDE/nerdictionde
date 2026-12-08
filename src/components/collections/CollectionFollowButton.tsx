@@ -79,13 +79,13 @@ export function CollectionFollowButton({
         aria-busy="true"
         className={`
           inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium
-          bg-gray-100 text-gray-400 border border-gray-200 animate-pulse cursor-not-allowed
+          bg-muted text-muted-foreground border border-border animate-pulse cursor-not-allowed
           ${className}
         `}
       >
         <Heart className="h-4 w-4" aria-hidden="true" />
         <span>Lädt…</span>
-        <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-mono bg-gray-100 text-gray-400">
+        <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-mono bg-muted text-muted-foreground">
           {initialCount}
         </span>
       </button>
@@ -110,8 +110,8 @@ export function CollectionFollowButton({
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
           disabled:opacity-50 disabled:cursor-not-allowed
           ${isFollowing
-            ? 'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800'
-            : 'bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700'
+            ? 'bg-destructive/10 text-destructive border border-destructive/30 hover:bg-destructive/20 dark:bg-destructive/20 dark:text-destructive dark:border-destructive/30'
+            : 'bg-secondary text-secondary-foreground border border-border hover:bg-accent dark:bg-secondary dark:text-secondary-foreground dark:border-border'
           }
         `}
       >
@@ -131,8 +131,8 @@ export function CollectionFollowButton({
           className={`
             inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-mono
             ${isFollowing
-              ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
-              : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'
+              ? 'bg-destructive/10 text-destructive dark:bg-destructive/20'
+              : 'bg-secondary text-secondary-foreground dark:bg-secondary'
             }
           `}
         >

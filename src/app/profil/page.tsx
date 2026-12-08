@@ -55,11 +55,12 @@ export default async function ProfilePage() {
 
   if (!user) redirect("/login");
 
+  // Design.md Chart-Tokens: game → chart-3, movie → chart-2, series → chart-5, hardware → chart-1
   const categoryColors: Record<string, string> = {
-    game: "text-purple-500",
-    movie: "text-amber-500",
-    series: "text-sky-500",
-    hardware: "text-emerald-500",
+    game: "text-chart-3",
+    movie: "text-chart-2",
+    series: "text-chart-5",
+    hardware: "text-chart-1",
   };
 
   return (
@@ -132,7 +133,7 @@ export default async function ProfilePage() {
       {/* My Ratings */}
       <section className="space-y-4">
         <h2 className="font-serif text-xl font-semibold tracking-tight flex items-center gap-2">
-          <Star className="size-5 text-yellow-500" />
+          <Star className="size-5 text-warning" />
           Meine Bewertungen
         </h2>
         {ratings.length > 0 ? (

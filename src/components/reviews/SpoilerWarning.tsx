@@ -16,7 +16,7 @@ export function SpoilerWarning({
     <div
       role="alert"
       className={cn(
-        "flex items-start gap-3 rounded-md border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200",
+        "flex items-start gap-3 rounded-md border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-warning-foreground dark:text-warning-foreground",
         className
       )}
     >

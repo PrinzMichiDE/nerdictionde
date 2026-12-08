@@ -206,8 +206,8 @@ export function SimpleOverlayTool({
           </div>
 
           {savedUrl && (
-            <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 p-3">
-              <p className="mb-1 text-xs font-semibold text-emerald-400">OBS-URL:</p>
+            <div className="rounded-md border border-success/30 bg-success/10 p-3">
+              <p className="mb-1 text-xs font-semibold text-success">OBS-URL:</p>
               <div className="flex items-center gap-2">
                 <code className="flex-1 truncate rounded bg-background px-2 py-1.5 text-xs">
                   {savedUrl}

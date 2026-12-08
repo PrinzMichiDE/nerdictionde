@@ -64,12 +64,12 @@ export function QAQuestion({
   };
 
   const statusBadge = question.status === 'RESOLVED' ? (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-green-700 bg-green-100 rounded-full">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-success bg-success/10 rounded-full">
       <CheckCircle className="h-3 w-3" />
       Gelöst
     </span>
   ) : question.status === 'CLOSED' ? (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-gray-700 bg-gray-100 rounded-full">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-muted-foreground bg-muted rounded-full">
       Geschlossen
     </span>
   ) : null;
@@ -95,11 +95,11 @@ export function QAQuestion({
             </div>
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
-                <span>👤</span>
+                <span aria-hidden="true">👤</span>
                 {question.author.displayName || question.author.username}
               </span>
               <span className="flex items-center gap-1">
-                <span>🕐</span>
+                <span aria-hidden="true">🕐</span>
                 {formatDistanceToNow(new Date(question.createdAt), { addSuffix: true, locale: de })}
               </span>
               <QAVoteButtons
@@ -112,7 +112,7 @@ export function QAQuestion({
               />
               {question.answerCount > 0 && (
                 <span className="flex items-center gap-1">
-                  <span>💬</span>
+                  <span aria-hidden="true">💬</span>
                   {question.answerCount} Antwort{question.answerCount > 1 ? 'en' : ''}
                 </span>
               )}
@@ -144,7 +144,7 @@ export function QAQuestion({
                     variant="ghost"
                     size="sm"
                     onClick={handleDelete}
-                    className="gap-1 text-red-600 hover:text-red-700"
+                    className="gap-1 text-destructive hover:text-destructive/80"
                   >
                     <Trash2 className="h-4 w-4" />
                     Löschen

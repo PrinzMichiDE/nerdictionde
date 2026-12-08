@@ -44,7 +44,7 @@ export function FeedPage({ initialFeed, userId }: FeedPageProps) {
   const getIcon = (type: FeedItem["type"]) => {
     switch (type) {
       case "rating":
-        return <Star className="h-5 w-5 text-yellow-500" />;
+        return <Star className="h-5 w-5 text-warning" />;
       case "bookmark":
         return <Bookmark className="h-5 w-5 text-primary" />;
       default:

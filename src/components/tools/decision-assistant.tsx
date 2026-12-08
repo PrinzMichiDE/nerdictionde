@@ -142,13 +142,13 @@ export function DecisionAssistant({ review, className }: DecisionAssistantProps)
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-green-600 dark:text-green-400 font-semibold">✓</span>
+              <span className="text-success dark:text-success font-semibold">✓</span>
               <span className="font-semibold">Pro</span>
             </div>
             <ul className="space-y-1 text-sm">
               {review.pros.map((pro, i) => (
                 <li key={i} className="flex items-start gap-2 text-foreground/90">
-                  <span className="text-green-500 mt-0.5">▸</span>
+                  <span className="text-success mt-0.5">▸</span>
                   {pro}
                 </li>
               ))}

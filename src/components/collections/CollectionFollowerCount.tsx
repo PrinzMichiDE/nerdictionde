@@ -67,16 +67,16 @@ export function CollectionFollowerCount({
   if (!mounted) {
     return (
       <span className={`inline-flex items-center gap-1 ${className}`} aria-busy="true">
-        <Heart className="h-4 w-4 text-gray-300 animate-pulse" aria-hidden="true" />
-        <span className="text-sm font-medium text-gray-300">—</span>
-        {showLabel && <span className="text-xs text-gray-400">Follower</span>}
+        <Heart className="h-4 w-4 text-muted-foreground/30 animate-pulse" aria-hidden="true" />
+        <span className="text-sm font-medium text-muted-foreground/30">—</span>
+        {showLabel && <span className="text-xs text-muted-foreground/30">Follower</span>}
       </span>
     );
   }
 
   return (
     <span className={`inline-flex items-center gap-1 ${className}`}>
-      <Heart className="h-4 w-4 text-red-500 fill-current" aria-hidden="true" />
+      <Heart className="h-4 w-4 text-destructive fill-current" aria-hidden="true" />
       <span className="text-sm font-medium tabular-nums">{count}</span>
       {showLabel && <span className="text-xs text-muted-foreground">Follower</span>}
     </span>

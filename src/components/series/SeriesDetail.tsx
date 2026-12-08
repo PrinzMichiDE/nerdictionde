@@ -25,6 +25,13 @@ interface SeriesDetailProps {
   };
 }
 
+function getScoreColorClass(score: number | null): string {
+  if (score === null) return "bg-muted text-muted-foreground";
+  if (score >= 80) return "bg-success/10 text-success dark:bg-success/20";
+  if (score >= 60) return "bg-warning/10 text-warning dark:bg-warning/20";
+  return "bg-destructive/10 text-destructive dark:bg-destructive/20";
+}
+
 export function SeriesDetail({ series }: SeriesDetailProps) {
   const [activeTab, setActiveTab] = useState<"all" | "reviews">("all");
   const isUserSeries = series.type === "USER";
@@ -132,9 +139,7 @@ export function SeriesDetail({ series }: SeriesDetailProps) {
             {series.aggregateScore !== null && (
               <span className={cn(
                 "inline-flex items-center gap-1 px-3 py-1 rounded-full font-medium text-sm",
-                series.aggregateScore >= 80 ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200" :
-                series.aggregateScore >= 60 ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200" :
-                "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
+                getScoreColorClass(series.aggregateScore)
               )}>
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -334,9 +339,7 @@ function SeriesPartCard({ part, index, total }: SeriesPartCardProps) {
         <div className="flex items-center gap-3 mb-3">
           <span className={cn(
             "inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-medium text-sm",
-            part.score >= 80 ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200" :
-            part.score >= 60 ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200" :
-            "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
+            getScoreColorClass(part.score)
           )}>
             <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />

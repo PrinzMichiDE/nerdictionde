@@ -106,7 +106,7 @@ export function ReadingHistoryCard({
             {progress}% {isEn ? 'read' : 'gelesen'}
           </span>
           {progress === 100 && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400 rounded-full">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-success/10 text-success dark:text-success rounded-full">
               {isEn ? 'Completed' : 'Abgeschlossen'}
             </span>
           )}

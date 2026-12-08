@@ -46,11 +46,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       message:
-        "Danke! Bitte bestaetige deine Anmeldung ueber den Bestätigungs-Link, den du erhalten hast.",
+        "Danke! Bitte bestätige deine Anmeldung über den Bestätigungs-Link, den du erhalten hast.",
       data: {
         id: subscription.id,
         email: subscription.email,
-        // MVP ohne E-Mail-Versand: Token sichtbar machen, damit bestaetigt werden kann.
+        // MVP ohne E-Mail-Versand: Token sichtbar machen, damit bestätigt werden kann.
         confirmationToken,
       },
     });

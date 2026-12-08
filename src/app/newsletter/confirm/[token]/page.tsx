@@ -10,7 +10,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { token } = await params;
   return {
-    title: `Newsletter-Anmeldung bestaetigen · Nerdiction`,
+    title: `Newsletter-Anmeldung bestätigen · Nerdiction`,
   };
 }
 
@@ -33,10 +33,10 @@ export default async function ConfirmPage({
     return (
       <div className="max-w-md mx-auto py-12 px-4 text-center">
         <h1 className="font-serif text-2xl md:text-3xl font-semibold tracking-tight">
-          Bereits bestaetigt
+          Bereits bestätigt
         </h1>
         <p className="mt-3 text-muted-foreground">
-          Dein Newsletter-Abonnement war bereits bestaetigt. Du erhaeltst
+          Dein Newsletter-Abonnement war bereits bestätigt. Du erhältst
           weiterhin Neuigkeiten von Nerdiction.
         </p>
         <Link
@@ -57,10 +57,10 @@ export default async function ConfirmPage({
   return (
     <div className="max-w-md mx-auto py-12 px-4 text-center">
       <h1 className="font-serif text-2xl md:text-3xl font-semibold tracking-tight">
-        Danke! Dein Abonnement ist bestaetigt.
+        Danke! Dein Abonnement ist bestätigt.
       </h1>
       <p className="mt-3 text-muted-foreground">
-        Du erhaeltst ab jetzt Neuigkeiten von Nerdiction.
+        Du erhältst ab jetzt Neuigkeiten von Nerdiction.
       </p>
       <Link
         href="/"

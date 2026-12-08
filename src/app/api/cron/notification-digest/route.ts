@@ -161,7 +161,7 @@ export async function GET(req: NextRequest) {
           // Send Push Digest
           if (pushPrefs.length > 0) {
             const pushPayload = {
-              title: `${digestType === "weekly" ? "Woechentliche" : "Taegliche"} Zusammenfassung`,
+              title: `${digestType === "weekly" ? "Wöchentliche" : "Tägliche"} Zusammenfassung`,
               body: `${notifications.length} neue Benachrichtigung${notifications.length !== 1 ? "en" : ""}`,
               url: "/benachrichtigungen",
               data: { digestType, count: notifications.length },
@@ -240,17 +240,17 @@ async function sendDigestEmail(
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>${digestType === "weekly" ? "Woechentliche" : "Taegliche"} Zusammenfassung - Nerdiction</title>
+          <title>${digestType === "weekly" ? "Wöchentliche" : "Tägliche"} Zusammenfassung - Nerdiction</title>
         </head>
         <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a1a; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="background: #fafafa; border-radius: 12px; padding: 24px;">
             <header style="text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e5e5e5;">
-              <h1 style="margin: 0; font-size: 24px; color: #1a1a1a;">${digestType === "weekly" ? "Woechentliche" : "Taegliche"} Zusammenfassung</h1>
+              <h1 style="margin: 0; font-size: 24px; color: #1a1a1a;">${digestType === "weekly" ? "Wöchentliche" : "Tägliche"} Zusammenfassung</h1>
               <p style="margin: 8px 0 0; color: #666; font-size: 14px;">Hallo ${user.displayName || user.username},</p>
             </header>
 
             <p style="margin-bottom: 24px; color: #444;">
-              Hier ist deine ${digestType === "weekly" ? "woechentliche" : "taegliche"} Uebersicht neuer Benachrichtigungen auf Nerdiction.
+              Hier ist deine ${digestType === "weekly" ? "wöchentliche" : "tägliche"} Übersicht neuer Benachrichtigungen auf Nerdiction.
             </p>
 
             ${Array.from(grouped.entries()).map(([type, items]) => `
@@ -273,7 +273,7 @@ async function sendDigestEmail(
             <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 24px 0;">
 
             <footer style="text-align: center; font-size: 12px; color: #999;">
-              <p>Du erhaelst diese E-Mail, weil du in deinen <a href="${unsubscribeUrl}" style="color: #2563eb;">Benachrichtigungseinstellungen</a> ${digestType === "weekly" ? "woechentliche" : "taegliche"} Digests aktiviert hast.</p>
+              <p>Du erhältst diese E-Mail, weil du in deinen <a href="${unsubscribeUrl}" style="color: #2563eb;">Benachrichtigungseinstellungen</a> ${digestType === "weekly" ? "wöchentliche" : "tägliche"} Digests aktiviert hast.</p>
               <p>Nerdiction &middot; <a href="${siteUrl}" style="color: #2563eb;">nerdiction.de</a></p>
             </footer>
           </div>
@@ -284,7 +284,7 @@ async function sendDigestEmail(
     await transporter.sendMail({
       from: process.env.SMTP_FROM || `"Nerdiction" <noreply@nerdiction.de>`,
       to: user.email,
-      subject: `${digestType === "weekly" ? "Woechentliche" : "Taegliche"} Zusammenfassung - ${notifications.length} neue Benachrichtigung${notifications.length !== 1 ? "en" : ""}`,
+      subject: `${digestType === "weekly" ? "Wöchentliche" : "Tägliche"} Zusammenfassung - ${notifications.length} neue Benachrichtigung${notifications.length !== 1 ? "en" : ""}`,
       html,
     });
 
@@ -302,22 +302,22 @@ function getNotificationTypeLabel(type: NotificationType): string {
     category_new_review: "Neue Reviews in abonnierten Kategorien",
     qa_new_question: "Neue Fragen zu meinen Reviews",
     qa_answer_added: "Antworten auf meine Fragen",
-    qa_answer_accepted: "Meine Antwort wurde als Loesung markiert",
+    qa_answer_accepted: "Meine Antwort wurde als Lösung markiert",
     user_series_update: "Updates zu gefolgten Serien",
     user_series_invite: "Einladungen zur Serien-Kollaboration",
     review_comment: "Kommentare zu meinen Reviews",
     review_reaction: "Reaktionen auf meine Reviews",
-    review_published: "Neue Reviews veroeffentlichen",
-    mention: "Erwaehnungen",
+    review_published: "Neue Reviews veröffentlichen",
+    mention: "Erwähnungen",
   };
   return labels[type] || type;
 }
 
 function escapeHtml(text: string): string {
   return text
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, "\"")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 }

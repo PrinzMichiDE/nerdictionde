@@ -24,7 +24,7 @@ export function SpoilerSection({
   return (
     <div
       className={cn(
-        "rounded-md border border-amber-500/40 overflow-hidden",
+        "rounded-md border border-warning/40 overflow-hidden",
         className
       )}
     >
@@ -33,7 +33,7 @@ export function SpoilerSection({
           type="button"
           onClick={() => setRevealed(true)}
           aria-expanded={revealed}
-          className="w-full flex items-center gap-2 px-4 py-3 text-left text-sm font-medium text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="w-full flex items-center gap-2 px-4 py-3 text-left text-sm font-medium text-warning-foreground dark:text-warning-foreground hover:bg-warning/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
           {buttonLabel}

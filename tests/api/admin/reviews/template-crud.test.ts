@@ -10,11 +10,43 @@ import prisma from "@/lib/prisma";
 vi.mock("@/lib/prisma", () => ({
   default: {
     review: {
-      create: vi.fn(),
+      create: vi.fn().mockImplementation(async (args: { data: any }) => {
+        const data = args.data;
+        return {
+          id: "test-review-id",
+          title: data.title,
+          slug: data.slug,
+          category: data.category,
+          score: data.score,
+          templateId: data.templateId ?? null,
+          templateData: data.templateData ?? {},
+          templateVersion: data.templateVersion ?? (data.templateId ? 1 : null),
+        };
+      }),
       findUnique: vi.fn(),
       update: vi.fn(),
       delete: vi.fn(),
     },
+    $transaction: vi.fn().mockImplementation(async (fn: (tx: any) => any) => fn({
+      review: {
+        create: vi.fn().mockImplementation(async (args: { data: any }) => {
+          const data = args.data;
+          return {
+            id: "test-review-id",
+            title: data.title,
+            slug: data.slug,
+            category: data.category,
+            score: data.score,
+            templateId: data.templateId ?? null,
+            templateData: data.templateData ?? {},
+            templateVersion: data.templateVersion ?? (data.templateId ? 1 : null),
+          };
+        }),
+        findUnique: vi.fn(),
+        update: vi.fn(),
+        delete: vi.fn(),
+      },
+    })),
   },
 }));
 
@@ -46,6 +78,8 @@ vi.mock("@/lib/feature-flags", () => ({
     reviewTemplates: true,
     categorySubscriptions: false, // Disable to avoid notification logic in tests
   },
+  FEATURE_CATEGORY_SUBSCRIPTIONS: false,
+  FEATURE_REVIEW_TEMPLATES: true,
 }));
 
 import { requireAdminAuth } from "@/lib/auth";

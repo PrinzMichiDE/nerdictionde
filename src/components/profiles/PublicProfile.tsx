@@ -60,9 +60,9 @@ interface PublicProfileProps {
 
 // Helper function for score badge className
 function getScoreBadgeClassName(score: number): string {
-  if (score >= 80) return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200";
-  if (score >= 60) return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200";
-  return "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200";
+  if (score >= 80) return "bg-success/10 text-success dark:bg-success/20";
+  if (score >= 60) return "bg-warning/10 text-warning dark:bg-warning/20";
+  return "bg-destructive/10 text-destructive dark:bg-destructive/20";
 }
 
 // User Series Tab Component
@@ -290,7 +290,7 @@ export function PublicProfile({ profile, username, subscribedCategories }: Publi
           <StatCard
             label="Bewertungen"
             value={userProfile?.showRatings ? "..." : "Privat"}
-            icon={<Star className="h-5 w-5 text-yellow-500" />}
+            icon={<Star className="h-5 w-5 text-warning" />}
             href={`/u/${username}?tab=ratings`}
             showLink={userProfile?.showRatings}
           />
@@ -304,7 +304,7 @@ export function PublicProfile({ profile, username, subscribedCategories }: Publi
           <StatCard
             label="Ø Bewertung"
             value="—"
-            icon={<Star className="h-5 w-5 text-amber-500" />}
+            icon={<Star className="h-5 w-5 text-warning" />}
           />
         </div>
 

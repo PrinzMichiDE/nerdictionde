@@ -35,7 +35,10 @@ export function ScoreRing({
     const el = ref.current;
     if (!el) return;
 
-    if (!("IntersectionObserver" in window)) {
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       const id = globalThis.setTimeout(() => setInView(true), 0);
       return () => globalThis.clearTimeout(id);
     }
@@ -56,6 +59,11 @@ export function ScoreRing({
 
   useEffect(() => {
     if (!inView) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplay(safeScore);
+      return;
+    }
 
     let frame: number;
     const duration = 1500;
