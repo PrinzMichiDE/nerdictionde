@@ -40,7 +40,7 @@ describe("POST /api/newsletter/subscribe", () => {
     expect(res.status).toBe(200);
     expect(data.success).toBe(true);
     expect(data.data.confirmationToken).toBeDefined();
-    expect(data.message).toContain("bestaetige");
+    expect(data.message).toContain("bestätige");
     expect(mockUpsert).toHaveBeenCalledWith({
       where: { email: "test@example.com" },
       create: expect.objectContaining({ isActive: false }),

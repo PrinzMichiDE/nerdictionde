@@ -52,6 +52,14 @@ und dieses Projekt hält sich an [Semantische Versionierung](https://semver.org/
   - Fehlendes `ReviewCompareView` Component für `/reviews/vergleichen` Seite hinzugefügt
   - Null-Handling für `specs`/`metadata` im Content-Pipeline QA-Phase korrigiert
   - `scripts/` Ordner aus tsconfig exclude aufgenommen (vermeidet irrelevante Script-Fehler)
+- **Lighthouse CI Integration**: Workflow (`.github/workflows/lighthouse.yml`) mit Desktop/Mobile Performance Budgets, Konfiguration (`lighthouserc.json`, `lighthouserc.mobile.json`), npm-Scripts (`lighthouse`, `lighthouse:desktop`, `lighthouse:mobile`), `verify.sh` mit optionalem Lighthouse-Run
+- **Dark Mode System Sync**: Inline-Script in `<head>` (`ThemeInitScript`) für flash-freie Initialisierung, System-Preference-Listener in `ThemeProvider` für Live-Umschaltung ohne Reload
+- **Error Boundaries & Loading States**: Globale `global-error.tsx`, seiten-spezifische `error.tsx` (Reviews, Vergleich, Serien, Suche), `loading.tsx` Skeletons für Review-Vergleich & Serien-Übersicht
+- **Template-Validierung**: `create-service.ts` & `review-service.ts` validieren `templateData` gegen Template-Schema, API gibt Validierungsdetails im Fehler zurück
+- **Template Data Migration**: Client-sicheres Utility `review-template-utils.ts` mit `mapTemplateData`, `ReviewTemplateEditor` nutzt es für Template-Wechsel mit Content-Migration
+- **Admin Series API**: `GET /api/admin/serien` mit Pagination, Suche, Sortierung, Filtern (Type, Visibility, OwnerId), Cache-Tags (30s TTL)
+- **E2E Tests für Embed-Feature**: `tests/embed.e2e.ts` testet `/embed.js`, Embed-APIs (Review/Collection/Series) und Embed-Buttons auf Detail-Seiten
+- **Type-Safety**: `getMuteTargetTypeIcon` in `notification-mutes.ts` wiederhergestellt, `tests/` aus `tsconfig.json` exkludiert
 
 ### Hinzugefügt
 
