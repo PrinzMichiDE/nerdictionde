@@ -14,6 +14,9 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:apply-tmdb-migration": "tsx scripts/apply-tmdb-migration.ts",
     "type-check": "tsc --noEmit",
+    "lighthouse": "lhci autorun",
+    "lighthouse:desktop": "lhci autorun --config=lighthouserc.json",
+    "lighthouse:mobile": "lhci autorun --config=lighthouserc.mobile.json",
     "generate:icons": "node scripts/generate-favicons.mjs",
     "create-game-reviews": "tsx scripts/create-200-game-reviews.ts",
     "create-500-game-reviews": "tsx scripts/create-500-game-reviews.ts",
@@ -89,7 +92,9 @@
     "zod": "^4.3.4"
   },
   "devDependencies": {
+    "@axe-core/react": "^4.14.1",
     "@e2e-dev/web": "^0.15.2",
+    "@lhci/cli": "^0.16.1",
     "@next/bundle-analyzer": "^16.1.1",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.2",
@@ -99,6 +104,7 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "ai": "^7.0.0",
+    "axe-core": "^4.14.1",
     "dotenv": "^17.2.3",
     "e2e": "^0.21.2",
     "eslint": "^9.39.2",

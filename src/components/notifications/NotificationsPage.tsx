@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Bell, Loader2, X, Check, Filter, ChevronRight, ExternalLink } from "lucide-react";
+import { Bell, Loader2, X, Check, Filter, ChevronRight, ExternalLink, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -98,7 +98,7 @@ export function NotificationsPage({ initialNotifications, userId }: Notification
   const getNotificationIcon = (type: string) => {
     switch (type) {
       case "follow":
-        return <span className="text-primary">👤</span>;
+        return <User className="h-5 w-5 text-primary" aria-hidden="true" />;
       default:
         return <Bell className="h-5 w-5 text-muted-foreground" />;
     }
@@ -224,7 +224,7 @@ export function NotificationsPage({ initialNotifications, userId }: Notification
 function getNotificationIcon(type: string) {
   switch (type) {
     case "follow":
-      return <span className="text-primary">👤</span>;
+      return <User className="h-5 w-5 text-primary" aria-hidden="true" />;
     default:
       return <Bell className="h-5 w-5 text-muted-foreground" />;
   }
@@ -253,61 +253,77 @@ function NotificationCard({
   const link = getLink(notification);
   const isUnread = !notification.readAt;
 
-  const handleClick = (e: React.MouseEvent) => {
-    if (isUnread) {
-      onMarkAsRead([notification.id]);
-    }
-    if (link) {
-      e.preventDefault();
-      window.location.href = link;
-    }
+  const handleMarkAsRead = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onMarkAsRead([notification.id]);
   };
 
-  return (
-    <article
-      className={`p-4 rounded-lg border border-border bg-card transition-colors ${
-        isUnread ? "bg-accent/30 border-primary/20" : "hover:border-muted-foreground/30"
-      }`}
-      onClick={handleClick}
-      style={{ cursor: link ? "pointer" : "default" }}
-    >
-      <div className="flex items-start gap-3">
-        <div className="p-2 rounded-full bg-muted">
-          {getNotificationIcon(notification.type)}
+  const cardContent = (
+    <div className="flex items-start gap-3">
+      <div className="p-2 rounded-full bg-muted" aria-hidden="true">
+        {getNotificationIcon(notification.type)}
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2">
+          <p className={`font-medium text-sm ${isUnread ? "font-semibold" : ""}`}>
+            {notification.title}
+          </p>
+          <span className="text-xs text-muted-foreground">
+            {formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true, locale: de })}
+          </span>
+          {isUnread && <span className="h-2 w-2 rounded-full bg-primary" aria-label="Ungelesen" />}
         </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <p className={`font-medium text-sm ${isUnread ? "font-semibold" : ""}`}>
-              {notification.title}
-            </p>
-            <span className="text-xs text-muted-foreground">
-              {formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true, locale: de })}
-            </span>
-            {isUnread && <span className="h-2 w-2 rounded-full bg-primary" />}
-          </div>
-          <p className="text-sm text-muted-foreground mt-1">{notification.message}</p>
-          {link && (
-            <p className="text-xs text-primary mt-2 flex items-center gap-1">
-              Zum Profil
-              <span className="h-3 w-3">→</span>
-            </p>
-          )}
-        </div>
-        {isUnread && (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onMarkAsRead([notification.id]);
-            }}
-          >
-            <X className="h-4 w-4" />
-          </Button>
+        <p className="text-sm text-muted-foreground mt-1">{notification.message}</p>
+        {link && (
+          <p className="text-xs text-primary mt-2 flex items-center gap-1">
+            Zum Profil
+            <span className="h-3 w-3" aria-hidden="true">→</span>
+          </p>
         )}
       </div>
+      {isUnread && (
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive"
+          onClick={handleMarkAsRead}
+          aria-label="Als gelesen markieren"
+        >
+          <X className="h-4 w-4" />
+        </Button>
+      )}
+    </div>
+  );
+
+  if (link) {
+    return (
+      <article className={`p-4 rounded-lg border border-border bg-card transition-colors ${
+        isUnread ? "bg-accent/30 border-primary/20" : "hover:border-muted-foreground/30"
+      }`}>
+        <Link
+          href={link}
+          onClick={(e) => {
+            if (isUnread) {
+              e.preventDefault();
+              onMarkAsRead([notification.id]);
+              // Navigate after marking as read
+              window.location.href = link;
+            }
+          }}
+          className="block w-full"
+        >
+          {cardContent}
+        </Link>
+      </article>
+    );
+  }
+
+  return (
+    <article className={`p-4 rounded-lg border border-border bg-card transition-colors ${
+      isUnread ? "bg-accent/30 border-primary/20" : ""
+    }`}>
+      {cardContent}
     </article>
   );
 }
