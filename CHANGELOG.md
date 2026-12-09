@@ -60,8 +60,12 @@ und dieses Projekt hält sich an [Semantische Versionierung](https://semver.org/
 - **Admin Series API**: `GET /api/admin/serien` mit Pagination, Suche, Sortierung, Filtern (Type, Visibility, OwnerId), Cache-Tags (30s TTL)
 - **E2E Tests für Embed-Feature**: `tests/embed.e2e.ts` testet `/embed.js`, Embed-APIs (Review/Collection/Series) und Embed-Buttons auf Detail-Seiten
 - **Type-Safety**: `getMuteTargetTypeIcon` in `notification-mutes.ts` wiederhergestellt, `tests/` aus `tsconfig.json` exkludiert
+- **Accessibility**: `NotificationCard` in `NotificationsPage.tsx` - article mit onClick durch semantisch korrekte Link/Button-Struktur ersetzt (WCAG 2.1 AA)
+- **Newsletter Test**: Umlaut-Erwartung im Test korrigiert (`bestaetige` → `bestätige`)
 
 ### Hinzugefügt
+
+- **Accessibility Audit Foundation**: axe-core Integration für automatisierte Accessibility-Tests, E2E-Test-Suite (`tests/accessibility.e2e.ts`) für WCAG 2.1 AA Compliance auf Kernseiten (Home, Reviews, Serien, Suche, Vergleich), Unit-Test für axe-core Setup (`tests/accessibility/a11y.test.tsx`)
 
 - **Admin API für Review-Serien vervollständigt**: GET `/api/admin/serien` listet nun alle Serien (inkl. gelöschte) mit Pagination, Suche, Sortierung und Filtern (Typ, Sichtbarkeit, Owner). Nutzt neue Server-Funktion `getSeriesListForAdmin` mit dediziertem Cache-Tag `series:admin:list` (30s TTL).
 
