@@ -42,8 +42,10 @@ async function searchWithBrave(
       throw new Error(`Brave search failed: ${response.status}`);
     }
     
-    const data = await response.json() as any;
-    const results = (data.web?.results || []).map((r: any, i: number) => ({
+    const data = await response.json() as {
+      web?: { results?: Array<{ title?: string; url?: string; description?: string; age?: string }> };
+    };
+    const results = (data.web?.results || []).map((r, i: number) => ({
       title: r.title || "",
       url: r.url || "",
       content: r.description || "",
@@ -70,8 +72,7 @@ async function searchWithBrave(
  */
 async function searchWithDuckDuckGo(
   query: string,
-  maxResults = 8,
-  includeImages = false
+  maxResults = 8
 ): Promise<TavilySearchResponse> {
   try {
     const searchUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
@@ -89,7 +90,7 @@ async function searchWithDuckDuckGo(
     
     const html = await response.text();
     const $ = cheerio.load(html);
-    const results: any[] = [];
+    const results: Array<{ title: string; url: string; content: string; score: number; publishedDate: string }> = [];
     
     $(".result").each((i, el) => {
       if (i >= maxResults) return false;
@@ -134,18 +135,29 @@ async function searchWithDuckDuckGo(
   }
 }
 
+interface SearchOptions {
+  max_results?: number;
+  maxResults?: number;
+  include_images?: boolean;
+  includeImages?: boolean;
+  search_depth?: string;
+  include_answer?: boolean;
+  include_raw_content?: boolean;
+  include_domains?: string[];
+}
+
 /**
  * Try Tavily first, fallback to free alternatives if it fails
  */
 export async function searchWithFallback(
   query: string,
-  options: any = {}
+  options: SearchOptions = {}
 ): Promise<TavilySearchResponse> {
   try {
     const client = getTavilyClient();
     return await client.search(query, options);
-  } catch (error: any) {
-    const errorMsg = error?.message || String(error);
+  } catch (error) {
+    const errorMsg = error instanceof Error ? error.message : String(error);
     // If quota exceeded or no API key, try free alternatives
     if (
       errorMsg.includes("usage limit") ||
@@ -156,20 +168,19 @@ export async function searchWithFallback(
       console.log("⚠️  Tavily nicht verfügbar, verwende kostenlose Alternative");
       
       const maxResults = options.max_results || options.maxResults || 8;
-      const includeImages = options.include_images || options.includeImages || false;
       
       // Try Brave first if API key available
       if (process.env.BRAVE_SEARCH_API_KEY) {
         try {
           return await searchWithBrave(query, maxResults);
-        } catch (braveError) {
+        } catch {
           console.log("Brave fehlgeschlagen, versuche DuckDuckGo...");
         }
       }
       
       // Fallback to DuckDuckGo
       try {
-        return await searchWithDuckDuckGo(query, maxResults, includeImages);
+        return await searchWithDuckDuckGo(query, maxResults);
       } catch (fallbackError) {
         console.error("Alle Suchalternativen fehlgeschlagen:", fallbackError);
         throw fallbackError;

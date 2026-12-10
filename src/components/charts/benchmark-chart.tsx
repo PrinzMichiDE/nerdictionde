@@ -7,7 +7,6 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Activity, Cpu, Monitor, Smartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface BenchmarkItem {
@@ -24,8 +23,6 @@ interface BenchmarkChartProps {
   className?: string;
 }
 
-const ICONS: Record<string, any> = { Activity, Cpu, Monitor, Smartphone };
-
 export function BenchmarkChart({ productName, benchmarks, categoryAvg, className }: BenchmarkChartProps) {
   if (benchmarks.length === 0) {
     return (
@@ -37,8 +34,6 @@ export function BenchmarkChart({ productName, benchmarks, categoryAvg, className
       </Card>
     );
   }
-
-  const maxVal = Math.max(...benchmarks.map((b) => b.max), 100);
 
   return (
     <Card className={className}>

@@ -9,6 +9,9 @@ const shareTrackSchema = z.object({
   platform: z.enum(["TWITTER", "BLUESKY", "MASTODON", "REDDIT", "DISCORD", "COPY_LINK"]),
 });
 
+type ContentType = z.infer<typeof shareTrackSchema>["contentType"];
+type Platform = z.infer<typeof shareTrackSchema>["platform"];
+
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
 const RATE_LIMIT_MAX = 30; // 30 requests per minute
@@ -37,52 +40,88 @@ function getClientIp(request: NextRequest): string {
 }
 
 async function incrementShareCount(
-  contentType: string,
+  contentType: ContentType,
   contentId: string,
-  platform: string
+  platform: Platform
 ): Promise<void> {
   const platformKey = platform.toLowerCase();
-  const modelMap: Record<string, { model: any; idField: string }> = {
-    REVIEW: { model: prisma.review, idField: "id" },
-    COLLECTION: { model: prisma.reviewCollection, idField: "id" },
-    SERIES: { model: prisma.reviewSeries, idField: "id" },
-    PROFILE: { model: prisma.twitchUser, idField: "id" },
-  };
-
-  const config = modelMap[contentType];
-  if (!config) return;
 
   try {
-    await config.model.update({
-      where: { [config.idField]: contentId },
-      data: {
-        shareCounts: {
-          set: {
-            [platformKey]: { increment: 1 } as any,
+    switch (contentType) {
+      case "REVIEW": {
+        await prisma.review.update({
+          where: { id: contentId },
+          data: {
+            shareCounts: {
+              set: { [platformKey]: { increment: 1 } },
+            },
           },
-        },
-      },
-    });
-  } catch (error) {
+        });
+        break;
+      }
+      case "COLLECTION": {
+        await prisma.reviewCollection.update({
+          where: { id: contentId },
+          data: {
+            shareCounts: {
+              set: { [platformKey]: { increment: 1 } },
+            },
+          },
+        });
+        break;
+      }
+      case "SERIES": {
+        await prisma.reviewSeries.update({
+          where: { id: contentId },
+          data: {
+            shareCounts: {
+              set: { [platformKey]: { increment: 1 } },
+            },
+          },
+        });
+        break;
+      }
+      case "PROFILE": {
+        await prisma.twitchUser.update({
+          where: { id: contentId },
+          data: {
+            shareCounts: {
+              set: { [platformKey]: { increment: 1 } },
+            },
+          },
+        });
+        break;
+      }
+    }
+  } catch {
     // If JSON field doesn't support increment, try raw query
+    const tableNameMap: Record<ContentType, string> = {
+      REVIEW: "Review",
+      COLLECTION: "ReviewCollection",
+      SERIES: "ReviewSeries",
+      PROFILE: "TwitchUser",
+    };
+    const tableName = tableNameMap[contentType];
     try {
       await prisma.$executeRawUnsafe(
-        `UPDATE "${contentType.toLowerCase() === "review" ? "Review" : contentType.toLowerCase() === "collection" ? "ReviewCollection" : contentType.toLowerCase() === "series" ? "ReviewSeries" : "TwitchUser"}" SET "share_counts" = jsonb_set(COALESCE("share_counts", '{}'), '{${platformKey}}', COALESCE(("share_counts"->>'${platformKey}')::int, 0) + 1) WHERE "id" = $1`,
+        `UPDATE "${tableName}" SET "share_counts" = jsonb_set(COALESCE("share_counts", '{}'), '{${platformKey}}', COALESCE(("share_counts"->>'${platformKey}')::int, 0) + 1) WHERE "id" = $1`,
         contentId
       );
-    } catch (e) {
-      console.error("Failed to increment share count:", e);
+    } catch {
+      console.error("Failed to increment share count");
     }
   }
 }
 
-const batchQueue: Array<{
-  contentType: string;
+interface QueuedShareEvent {
+  contentType: ContentType;
   contentId: string;
-  platform: string;
+  platform: Platform;
   userId?: string;
-}> = [];
-let batchTimeout: NodeJS.Timeout | null = null;
+}
+
+const batchQueue: QueuedShareEvent[] = [];
+let batchTimeout: ReturnType<typeof setTimeout> | null = null;
 
 function scheduleBatchInsert(): void {
   if (batchTimeout) return;
@@ -96,9 +135,9 @@ function scheduleBatchInsert(): void {
     try {
       await prisma.shareEvent.createMany({
         data: events.map((e) => ({
-          contentType: e.contentType as any,
+          contentType: e.contentType,
           contentId: e.contentId,
-          platform: e.platform as any,
+          platform: e.platform,
           userId: e.userId,
         })),
         skipDuplicates: false,
@@ -108,8 +147,8 @@ function scheduleBatchInsert(): void {
       await Promise.all(
         events.map((e) => incrementShareCount(e.contentType, e.contentId, e.platform))
       );
-    } catch (error) {
-      console.error("Batch insert failed:", error);
+    } catch {
+      console.error("Batch insert failed");
       // Re-queue failed events
       batchQueue.unshift(...events);
     }
@@ -132,7 +171,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   let body: z.infer<typeof shareTrackSchema>;
   try {
     body = shareTrackSchema.parse(await request.json());
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 

@@ -1,6 +1,8 @@
 export async function generateReviewImages(): Promise<string[]> {
   return [];
 }
+import type { TavilySearchResponse } from "@/lib/tavily";
+
 export interface ImageGenerationOptions {
   productName: string;
   productType?: string;
@@ -8,5 +10,5 @@ export interface ImageGenerationOptions {
   style?: string;
   aspectRatio?: string;
   count?: number;
-  tavilySearchResults?: any;
+  tavilySearchResults?: TavilySearchResponse;
 }

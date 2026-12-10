@@ -62,6 +62,7 @@ und dieses Projekt hält sich an [Semantische Versionierung](https://semver.org/
 - **Type-Safety**: `getMuteTargetTypeIcon` in `notification-mutes.ts` wiederhergestellt, `tests/` aus `tsconfig.json` exkludiert
 - **Accessibility**: `NotificationCard` in `NotificationsPage.tsx` - article mit onClick durch semantisch korrekte Link/Button-Struktur ersetzt (WCAG 2.1 AA)
 - **Newsletter Test**: Umlaut-Erwartung im Test korrigiert (`bestaetige` → `bestätige`)
+- **TypeScript no-explicit-any Bereinigung**: 7 Source-Files bereinigt (`src/app/api/share/track/route.ts`, `src/components/charts/benchmark-chart.tsx`, `src/components/profiles/PublicProfile.tsx`, `src/components/reviews/adaptive-summary.tsx`, `src/lib/forum-generation.ts`, `src/lib/image-generation.ts`, `src/lib/share-meta.ts`, `src/lib/tavily.ts`) – alle `any`-Typen durch konkrete Interfaces/Types ersetzt; `tsc --noEmit` grün
 
 ### Hinzugefügt
 

@@ -13,36 +13,37 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BookOpen, GraduationCap, Clock } from "lucide-react";
-import { cn } from "@/lib/utils";
+
+interface ReviewSummaryData {
+  title: string;
+  score: number;
+  pros: string[];
+  cons: string[];
+  content: string;
+  category?: string;
+}
 
 interface AdaptiveSummaryProps {
-  review: {
-    title: string;
-    score: number;
-    pros: string[];
-    cons: string[];
-    content: string;
-    category?: string;
-  };
+  review: ReviewSummaryData;
   className?: string;
 }
 
 const EXPERT_SUMMARY = {
   title: "Fazit für Profis",
   icon: GraduationCap,
-  text: (r: any) => `Mit einem Score von ${r.score}/100 positioniert sich ${r.title} im ${r.pros.length > r.cons.length ? "oberen" : "mittleren"} Segment. Entscheidende Stärken: ${r.pros.slice(0, 3).join(", ")}. Kritische Punkte: ${r.cons.slice(0, 3).join(", ")}. Die technischen Spezifikationen und Benchmark-Ergebnisse bestätigen die Einordnung in die Kategorie "${r.category}".`,
+  text: (r: ReviewSummaryData) => `Mit einem Score von ${r.score}/100 positioniert sich ${r.title} im ${r.pros.length > r.cons.length ? "oberen" : "mittleren"} Segment. Entscheidende Stärken: ${r.pros.slice(0, 3).join(", ")}. Kritische Punkte: ${r.cons.slice(0, 3).join(", ")}. Die technischen Spezifikationen und Benchmark-Ergebnisse bestätigen die Einordnung in die Kategorie "${r.category}".`,
 };
 
 const BEGINNER_SUMMARY = {
   title: "Fazit für Einsteiger",
   icon: BookOpen,
-  text: (r: any) => `${r.title} ist eine solide Wahl mit ${r.score} von 100 Punkten. Besonders gut: ${r.pros.slice(0, 2).join(" und ")}. Worauf du achten solltest: ${r.cons.slice(0, 2).join(" und ")}.`,
+  text: (r: ReviewSummaryData) => `${r.title} ist eine solide Wahl mit ${r.score} von 100 Punkten. Besonders gut: ${r.pros.slice(0, 2).join(" und ")}. Worauf du achten solltest: ${r.cons.slice(0, 2).join(" und ")}.`,
 };
 
 const TLDR = {
   title: "TL;DR – Die 3-Sekunden-Zusammenfassung",
   icon: Clock,
-  text: (r: any) => `${r.title}: ${r.score}/100. ${r.pros.length > 0 ? "Top: " + r.pros[0] + ". " : ""}${r.cons.length > 0 ? "Flop: " + r.cons[0] + "." : ""}`,
+  text: (r: ReviewSummaryData) => `${r.title}: ${r.score}/100. ${r.pros.length > 0 ? "Top: " + r.pros[0] + ". " : ""}${r.cons.length > 0 ? "Flop: " + r.cons[0] + "." : ""}`,
 };
 
 export function AdaptiveSummary({ review, className }: AdaptiveSummaryProps) {

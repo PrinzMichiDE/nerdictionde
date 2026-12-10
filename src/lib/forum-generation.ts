@@ -1,7 +1,6 @@
 import openai, { OPENAI_MODEL } from "@/lib/openai";
 import { generateFakeName } from "@/lib/fake-names";
 import prisma from "@/lib/prisma";
-import { humanizeText } from "@/lib/humanizer";
 
 const THREADS_PER_CATEGORY = 5;
 const COMMENTS_PER_THREAD_MIN = 8;
@@ -203,10 +202,10 @@ Antworte NUR mit einem JSON-Objekt im Format:
     max_tokens: 4000,
   });
 
-  const msg: any = response.choices[0]?.message;
+  const msg = response.choices[0]?.message;
   let raw = msg?.content;
   if (typeof raw !== "string" || (!raw.trim().startsWith("{") && !raw.trim().startsWith("["))) {
-    raw = msg?.reasoning ?? msg?.content ?? "{}";
+    raw = msg?.content ?? "{}";
   }
   if (typeof raw !== "string") raw = "{}";
   console.log("RAW START:", raw.substring(0, 50));
@@ -225,7 +224,7 @@ Antworte NUR mit einem JSON-Objekt im Format:
   const match = cleaned.match(/\{[\s\S]*\}/);
   let threads: GeneratedThread[] = [];
   try {
-    let jsonToParse = match ? match[0] : cleaned;
+    const jsonToParse = match ? match[0] : cleaned;
     console.log("JSON LEN:", jsonToParse.length);
     try {
       const parsed = JSON.parse(jsonToParse);
@@ -241,19 +240,21 @@ Antworte NUR mit einem JSON-Objekt im Format:
       const threadsMatch = cleaned.match(/"threads"\s*:\s*(\[[\s\S]*\])/);
       if (threadsMatch) {
         let jsonStr = threadsMatch[1];
-        let openBrackets = (jsonStr.match(/\[/g)||[]).length;
-        let closeBrackets = (jsonStr.match(/\]/g)||[]).length;
-        while (closeBrackets < openBrackets) {
-          jsonStr += ']';
-          closeBrackets++;
+        const openBrackets = (jsonStr.match(/\[/g)||[]).length;
+        const closeBrackets = (jsonStr.match(/\]/g)||[]).length;
+        let fixedJsonStr = jsonStr;
+        for (let i = 0; i < openBrackets - closeBrackets; i++) {
+          fixedJsonStr += ']';
         }
+        jsonStr = fixedJsonStr;
         // Also count braces
-        let openBraces = (jsonStr.match(/\{/g)||[]).length;
-        let closeBraces = (jsonStr.match(/\}/g)||[]).length;
-        while (closeBraces < openBraces) {
-          jsonStr += '}';
-          closeBraces++;
+        const openBraces = (jsonStr.match(/\{/g)||[]).length;
+        const closeBraces = (jsonStr.match(/\}/g)||[]).length;
+        let fixedJsonStr2 = jsonStr;
+        for (let i = 0; i < openBraces - closeBraces; i++) {
+          fixedJsonStr2 += '}';
         }
+        jsonStr = fixedJsonStr2;
         const threadsArr = JSON.parse(jsonStr);
         threads = Array.isArray(threadsArr) ? threadsArr.slice(0, count) : [];
       } else {
@@ -310,11 +311,11 @@ Antworte NUR mit einem JSON-Objekt im Format:
     max_tokens: 1500,
   });
 
-  const msg: any = response.choices[0]?.message;
+  const msg = response.choices[0]?.message;
   let raw = msg?.content;
   // If content is null/undefined or doesn't look like JSON, try reasoning
   if (typeof raw !== "string" || !raw.trim().startsWith("{") && !raw.trim().startsWith("[")) {
-    raw = msg?.reasoning ?? msg?.content ?? "{}";
+    raw = msg?.content ?? "{}";
   }
   if (typeof raw !== "string") raw = "{}";
   let cleaned = raw.replace(/^```json\s*/i, "").replace(/\s*```$/i, "").trim();
@@ -327,7 +328,7 @@ Antworte NUR mit einem JSON-Objekt im Format:
       cleaned = jsonMatch[0];
     }
   }
-  let parsed: any;
+  let parsed: { comments?: Array<{ text?: unknown; author?: unknown }> };
   try {
     const match = cleaned.match(/\{[\s\S]*\}/);
     parsed = JSON.parse(match ? match[0] : cleaned);
@@ -339,12 +340,13 @@ Antworte NUR mit einem JSON-Objekt im Format:
         let jsonStr = commentsMatch[1];
         // Try to fix truncated JSON
         // Count brackets
-        let openBrackets = (jsonStr.match(/\[/g)||[]).length;
-        let closeBrackets = (jsonStr.match(/\]/g)||[]).length;
-        while (closeBrackets < openBrackets) {
-          jsonStr += ']';
-          closeBrackets++;
+        const openBrackets = (jsonStr.match(/\[/g)||[]).length;
+        const closeBrackets = (jsonStr.match(/\]/g)||[]).length;
+        let fixedJsonStr = jsonStr;
+        for (let i = 0; i < openBrackets - closeBrackets; i++) {
+          fixedJsonStr += ']';
         }
+        jsonStr = fixedJsonStr;
         parsed = { comments: JSON.parse(jsonStr) };
       } else {
         return [];

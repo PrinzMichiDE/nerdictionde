@@ -122,7 +122,7 @@ function UserSeriesTab({ userId }: { userId: string }) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {createdSeries.map((series: any) => (
+      {createdSeries.map((series: PublicSeries) => (
         <Link key={series.id} href={`/serien/${series.slug}`} className="group">
           <article className="group relative flex flex-col h-full bg-card border rounded-xl overflow-hidden transition-shadow hover:shadow-lg">
             {series.coverImage && (

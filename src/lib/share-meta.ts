@@ -41,7 +41,6 @@ function createCacheTags(params: ShareMetadataParams): string[] {
   return [`share-meta:${params.contentType}:${params.contentId}`];
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getCachedShareMetadata = unstable_cache(
   async (params: ShareMetadataParams): Promise<Metadata> => {
     return generateShareMetadata(params);
@@ -49,7 +48,6 @@ export const getCachedShareMetadata = unstable_cache(
   ["share-meta"],
   {
     revalidate: 300,
-    tags: createCacheTags as any,
   }
 );
 
@@ -98,7 +96,6 @@ function baseTwitter(params: {
 export function generateShareMetadata(params: ShareMetadataParams): Metadata {
   const {
     contentType,
-    contentId,
     title,
     description,
     image,
@@ -218,7 +215,7 @@ export function generateShareMetadata(params: ShareMetadataParams): Metadata {
             firstName: author || "Nutzer",
             username: author || "nerdiction_user",
           },
-        } as any,
+        } as unknown as Metadata["openGraph"],
         twitter: {
           ...twitter,
           card: "summary",
