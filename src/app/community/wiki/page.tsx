@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: {
     absolute: `Wiki | ${SITE_NAME}`,
   },
-  description: "Nerdiction Wiki - Nachschlagewerk für Gaming, Technik und mehr.",
+  description: "Nerdiction Wiki – Nachschlagewerk zu Gaming und Technik.",
   alternates: {
     canonical: "/community/wiki",
   },
@@ -132,7 +132,7 @@ export default async function WikiPage() {
         )}
 
         {wikiEntries.length === 0 && (
-          <Card className="bg-gradient-to-br from-primary/5 to-transparent border-primary/30">
+          <Card className="bg-primary/5 border-primary/30">
             <CardContent className="p-8 text-center">
               <BookMarked className="size-10 text-primary mx-auto mb-4" />
               <h2 className="font-serif text-xl font-semibold mb-2">Wiki wird aufgebaut</h2>

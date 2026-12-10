@@ -23,6 +23,7 @@ Standardverhalten, wenn beide dasselbe regeln.
 | `ponytail-debt` | DietrichGebert/ponytail | `shortcut:`-Kommentare als Debt-Ledger |
 | `humanizer` | blader/humanizer | Jede Prosa, die Nutzer zu sehen bekommen |
 | `hallmark` | nutlope/hallmark | Neue Seiten/Designs, `redesign`/`audit` nur auf Zuruf |
+| `antislop` (+ `antislop-ui`, `-copywriting`, `-human`, `-layoutmobile`, `-code`, `-pixel`) | miqdadbadjuber/anti-slop | Anti-AI-Slop-Filter für UI, Copy und Code-Kommentare; Design.md liefert die Richtung, antislop filtert nur |
 | `e2e` | tester-army/e2e | Browser-/E2E-Tests und UI-Verifikation |
 | `migrate-to-e2e` | tester-army/e2e | Bestehende Playwright/Cypress-Suite portieren |
 | `create-verification-skill` | tester-army/e2e | Projektlokalen `verify-<app>`-Skill erzeugen |

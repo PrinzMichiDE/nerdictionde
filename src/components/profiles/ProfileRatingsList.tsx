@@ -6,7 +6,6 @@ import Image from "next/image";
 import { Star, Loader2, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getCategoryColor } from "@/lib/utils";
 
 interface ProfileRatingsListProps {
   userId: string;
@@ -117,7 +116,7 @@ export function ProfileRatingsList({ userId, username }: ProfileRatingsListProps
               {rating.review.title}
             </h3>
             <div className="flex items-center gap-2 mt-1">
-              <span className={`text-xs font-medium ${getCategoryColor(rating.review.category)}`}>
+              <span className="text-xs font-medium text-muted-foreground">
                 {rating.review.category}
               </span>
               <span className="text-xs text-muted-foreground">Editor: {rating.review.score}/100</span>

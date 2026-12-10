@@ -39,9 +39,9 @@ export async function generateMetadata({
 }
 
 const categoryConfig = {
-  gaming: { label: "Gaming", icon: Gamepad2, color: "var(--chart-1)" },
-  movies: { label: "Filme", icon: Film, color: "var(--chart-3)" },
-  series: { label: "Serien", icon: Tv, color: "var(--chart-5)" },
+  gaming: { label: "Gaming", icon: Gamepad2 },
+  movies: { label: "Filme", icon: Film },
+  series: { label: "Serien", icon: Tv },
 } as const;
 
 function timeAgo(date: Date | string): string {

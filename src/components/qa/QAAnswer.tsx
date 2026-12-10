@@ -6,7 +6,7 @@ import { de } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
 import { QAVoteButtons } from './QAVoteButtons';
 import { QAAnswerForm } from './QAAnswerForm';
-import { CheckCircle, Edit, Trash2 } from 'lucide-react';
+import { CheckCircle, Edit, Trash2, User } from 'lucide-react';
 import type { QAAnswerWithUserVote } from '@/types/qa';
 
 interface QAAnswerProps {
@@ -88,7 +88,7 @@ export function QAAnswer({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 mb-2">
             <div className="flex items-center gap-1 text-sm text-muted-foreground">
-              <span aria-hidden="true">👤</span>
+              <User className="h-4 w-4" aria-hidden="true" />
               <span className="font-medium">{answer.author.displayName || answer.author.username}</span>
             </div>
             <span className="text-sm text-muted-foreground">

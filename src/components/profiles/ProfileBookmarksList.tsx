@@ -6,7 +6,6 @@ import Image from "next/image";
 import { Bookmark, Loader2, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getCategoryColor } from "@/lib/utils";
 
 interface ProfileBookmarksListProps {
   userId: string;
@@ -115,7 +114,7 @@ export function ProfileBookmarksList({ userId, username }: ProfileBookmarksListP
               {bookmark.review.title}
             </h3>
             <div className="flex items-center gap-2 mt-1">
-              <span className={`text-xs font-medium ${getCategoryColor(bookmark.review.category)}`}>
+              <span className="text-xs font-medium text-muted-foreground">
                 {bookmark.review.category}
               </span>
             </div>

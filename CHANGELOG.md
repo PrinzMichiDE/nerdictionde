@@ -66,6 +66,7 @@ und dieses Projekt hält sich an [Semantische Versionierung](https://semver.org/
 ### Hinzugefügt
 
 - **Accessibility Audit Foundation**: axe-core Integration für automatisierte Accessibility-Tests, E2E-Test-Suite (`tests/accessibility.e2e.ts`) für WCAG 2.1 AA Compliance auf Kernseiten (Home, Reviews, Serien, Suche, Vergleich), Unit-Test für axe-core Setup (`tests/accessibility/a11y.test.tsx`)
+- **Kooperationen-Seite komplett überarbeitet** (`/kooperationen`): Neues Business-fokussiertes Design mit Hero (Stats, Trust-Badges, Dual-CTA), 4 Service-Karten (Game Reviews, Hardware Tests, Sponsored Content, Launch Support), 6-Schritt-Prozess mit Details-Accordion, 3 Testimonials, 4 Prinzipien-Karten (Unabhängigkeit, Transparenz, Ehrlichkeit, Kommunikation), FAQ-Accordion (6 Fragen), Final-CTA mit direktem Mailto-Links zu Fachredaktionen. Schema.org Service/Organization Markup für SEO. Vollständig responsive, WCAG 2.1 AA konform.
 
 - **Admin API für Review-Serien vervollständigt**: GET `/api/admin/serien` listet nun alle Serien (inkl. gelöschte) mit Pagination, Suche, Sortierung und Filtern (Typ, Sichtbarkeit, Owner). Nutzt neue Server-Funktion `getSeriesListForAdmin` mit dediziertem Cache-Tag `series:admin:list` (30s TTL).
 

@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { GripVertical, Trash2, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import { GripVertical, Trash2, Loader2, ChevronLeft, ChevronRight, Gamepad2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { PublicSeriesPart } from "@/lib/review-series-schema";
@@ -174,7 +174,7 @@ export function UserSeriesPartsDnD({
                   loading="lazy"
                 />
               ) : (
-                <span className="text-3xl flex h-full w-full items-center justify-center" aria-hidden="true">🎮</span>
+                <Gamepad2 className="size-8 text-muted-foreground" aria-hidden="true" />
               )}
               <div className="absolute top-1 left-1">
                 <span className={cn(

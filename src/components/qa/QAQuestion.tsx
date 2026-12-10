@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { de } from 'date-fns/locale';
-import { ChevronDown, Edit, Trash2, CheckCircle } from 'lucide-react';
+import { ChevronDown, Edit, Trash2, CheckCircle, User, Clock, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { QAVoteButtons } from './QAVoteButtons';
 import { QAAnswers } from './QAAnswers';
@@ -95,11 +95,11 @@ export function QAQuestion({
             </div>
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
-                <span aria-hidden="true">👤</span>
+                <User className="h-4 w-4" aria-hidden="true" />
                 {question.author.displayName || question.author.username}
               </span>
               <span className="flex items-center gap-1">
-                <span aria-hidden="true">🕐</span>
+                <Clock className="h-4 w-4" aria-hidden="true" />
                 {formatDistanceToNow(new Date(question.createdAt), { addSuffix: true, locale: de })}
               </span>
               <QAVoteButtons
@@ -112,7 +112,7 @@ export function QAQuestion({
               />
               {question.answerCount > 0 && (
                 <span className="flex items-center gap-1">
-                  <span aria-hidden="true">💬</span>
+                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
                   {question.answerCount} Antwort{question.answerCount > 1 ? 'en' : ''}
                 </span>
               )}

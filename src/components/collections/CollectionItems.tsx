@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Loader2, ChevronLeft, ChevronRight, Trash2, GripVertical } from "lucide-react";
+import { Loader2, ChevronLeft, ChevronRight, Trash2, GripVertical, Gamepad2 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { de } from "date-fns/locale";
 import { cn } from "@/lib/utils";
@@ -189,7 +189,7 @@ export function CollectionItems({
                 </div>
               ) : (
                 <div className="relative aspect-video w-full rounded-lg overflow-hidden mb-3 bg-muted flex items-center justify-center">
-                  <span className="text-4xl">🎮</span>
+                  <Gamepad2 className="size-10 text-muted-foreground" aria-hidden="true" />
                 </div>
               )}
               <h3 className="font-semibold line-clamp-1 mb-1">{item.review.title}</h3>

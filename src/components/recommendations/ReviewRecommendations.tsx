@@ -40,11 +40,10 @@ export function ReviewRecommendations({ reviewSlug, limit = 5 }: ReviewRecommend
 
   if (!mounted) {
     return (
-      <section className="py-8" aria-labelledby="recs-loading-heading">
-        <h2 id="recs-loading-heading" className="sr-only">Empfehlungen laden</h2>
+      <section className="py-8" aria-labelledby="recs-loading-heading" aria-busy="true">
         <div className="container mx-auto px-4">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Auch interessant</h2>
-          <div className="overflow-x-auto pb-4 -mx-4 px-4" role="list" aria-label="Auch interessant (Skeletons)">
+          <h2 id="recs-loading-heading" className="text-xl font-bold text-foreground mb-4">Auch interessant</h2>
+          <div className="overflow-x-auto pb-4 -mx-4 px-4" role="group" aria-label="Empfehlungen werden geladen">
             <div className="flex gap-4 min-w-max" style={{ width: 'max-content' }}>
               {Array.from({ length: limit }).map((_, i) => (
                 <RecommendationSkeleton key={`skeleton-${i}`} />
@@ -59,17 +58,16 @@ export function ReviewRecommendations({ reviewSlug, limit = 5 }: ReviewRecommend
   if (error) {
     return (
       <section className="py-8" aria-labelledby="recs-error-heading">
-        <h2 id="recs-error-heading" className="sr-only">Empfehlungen - Fehler</h2>
         <div className="container mx-auto px-4">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Auch interessant</h2>
-          <div className="text-center py-8">
-            <svg className="mx-auto h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <h2 id="recs-error-heading" className="text-xl font-bold text-foreground mb-4">Auch interessant</h2>
+          <div className="text-center py-8" role="alert">
+            <svg className="mx-auto h-10 w-10 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Empfehlungen konnten nicht geladen werden</p>
+            <p className="mt-2 text-sm text-muted-foreground">Empfehlungen konnten nicht geladen werden</p>
             <button
               onClick={() => fetch(reviewSlug)}
-              className="mt-4 px-4 py-2 text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline"
+              className="mt-4 px-4 py-2 text-sm font-medium text-primary hover:underline"
             >
               Erneut versuchen
             </button>
@@ -85,13 +83,9 @@ export function ReviewRecommendations({ reviewSlug, limit = 5 }: ReviewRecommend
 
   return (
     <section className="py-8" aria-labelledby="recs-heading">
-      <h2 id="recs-heading" className="sr-only">Auch interessant</h2>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">Auch interessant</h2>
-          <span className="text-xs text-gray-500 dark:text-gray-400 font-mono">
-            Strategie: {data?.strategy}
-          </span>
+          <h2 id="recs-heading" className="text-xl font-bold text-foreground">Auch interessant</h2>
         </div>
 
         <div className="relative">
@@ -101,15 +95,14 @@ export function ReviewRecommendations({ reviewSlug, limit = 5 }: ReviewRecommend
               'overflow-x-auto pb-4 -mx-4 px-4 scrollbar-hide',
               'snap-x snap-mandatory'
             )}
-            role="list"
+            role="group"
             aria-label="Auch interessant"
           >
             <div className="flex gap-4 min-w-max" style={{ width: 'max-content' }}>
-              {data.recommendations.map((item, index) => (
+              {data.recommendations.map((item) => (
                 <RecommendationCard
                   key={item.review.id}
                   item={item}
-                  onDismiss={() => {}} // No dismiss on detail page
                   variant="detail"
                 />
               ))}
@@ -120,19 +113,19 @@ export function ReviewRecommendations({ reviewSlug, limit = 5 }: ReviewRecommend
           {canScrollLeft && (
             <button
               onClick={scrollLeft}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10 p-2 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all opacity-0 group-hover:opacity-100"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10 p-2 rounded-full bg-card/90 shadow-md border border-border hover:bg-accent transition-all opacity-0 group-hover:opacity-100"
               aria-label="Nach links scrollen"
             >
-              <ChevronLeftIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+              <ChevronLeftIcon className="w-5 h-5 text-foreground" />
             </button>
           )}
           {canScrollRight && (
             <button
               onClick={scrollRight}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-10 p-2 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all opacity-0 group-hover:opacity-100"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-10 p-2 rounded-full bg-card/90 shadow-md border border-border hover:bg-accent transition-all opacity-0 group-hover:opacity-100"
               aria-label="Nach rechts scrollen"
             >
-              <ChevronRightIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+              <ChevronRightIcon className="w-5 h-5 text-foreground" />
             </button>
           )}
         </div>

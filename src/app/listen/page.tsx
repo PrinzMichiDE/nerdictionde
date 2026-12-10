@@ -5,11 +5,11 @@ import { CollectionsList } from "@/components/collections/CollectionsList";
 export const metadata: Metadata = {
   title: "Kuratierte Listen entdecken - Nerdiction",
   description:
-    "Entdecke thematisch kuratierte Listen von Reviews: Beste Spiele, Hidden Gems, Koop-Titel und mehr. Von der Community für die Community.",
+    "Thematisch kuratierte Listen: beste Spiele, Hidden Gems, Koop-Titel. Von der Community zusammengestellt.",
   openGraph: {
     title: "Kuratierte Listen entdecken - Nerdiction",
     description:
-      "Entdecke thematisch kuratierte Listen von Reviews: Beste Spiele, Hidden Gems, Koop-Titel und mehr.",
+      "Thematisch kuratierte Listen: beste Spiele, Hidden Gems, Koop-Titel.",
     type: "website",
   },
 };
@@ -40,7 +40,7 @@ export default async function ListenPage({ searchParams }: Props) {
           Kuratierte Listen entdecken
         </h1>
         <p className="mt-2 text-muted-foreground">
-          Von der Community zusammengestellte Sammlungen: Beste Spiele, Hidden Gems, Koop-Titel und mehr.
+          Von der Community zusammengestellte Sammlungen: beste Spiele, Hidden Gems, Koop-Titel.
         </p>
       </header>
 

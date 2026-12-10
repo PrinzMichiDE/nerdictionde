@@ -90,7 +90,7 @@ export default function DonationTrackerTool() {
 
       <div>
         <h1 className="font-serif text-3xl font-semibold tracking-tight flex items-center gap-2">
-          <Heart className="size-7 text-rose-500" /> Donation-Tracker
+          <Heart className="size-7 text-primary" /> Donation-Tracker
         </h1>
         <p className="text-sm text-muted-foreground">
           Spenden-Box für OBS, die sich alle 8 s live aktualisiert.
@@ -168,7 +168,7 @@ export default function DonationTrackerTool() {
           <div className="divide-y divide-border rounded-lg border border-border bg-card">
             {donations.map((d) => (
               <div key={d.id} className="flex items-center gap-3 p-3">
-                <span className="font-semibold text-rose-500">
+                <span className="font-semibold text-primary">
                   {d.amount.toFixed(2)} {d.currency}
                 </span>
                 <span className="flex-1 truncate text-sm text-muted-foreground">

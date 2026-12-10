@@ -166,11 +166,11 @@ export function ReviewCompareView({
                   </ul>
                 </div>
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-400">Schwächen</p>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-destructive">Schwächen</p>
                   <ul className="space-y-1.5 text-sm">
                     {(review.cons?.length ? review.cons : ["Keine Angaben"]).map((c, i) => (
                       <li key={i} className="flex gap-2">
-                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-rose-500" aria-hidden="true" />
+                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-destructive" aria-hidden="true" />
                         <span>{c}</span>
                       </li>
                     ))}

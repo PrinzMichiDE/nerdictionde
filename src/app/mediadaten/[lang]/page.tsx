@@ -96,10 +96,8 @@ export default async function MediadatenPage({ params }: MediadatenPageProps) {
     <div className="max-w-6xl mx-auto space-y-16 py-8">
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-background via-background to-primary/5 p-8 md:p-12">
-        <div className="absolute inset-0 bg-mesh opacity-60 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        <div className="relative z-10">
+      <section className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 md:p-12">
+          <div className="relative z-10">
           {/* Language Selector */}
           <div className="flex justify-end gap-1 mb-8">
             {supportedLanguages.map((l) => (
@@ -125,7 +123,7 @@ export default async function MediadatenPage({ params }: MediadatenPageProps) {
               </Link>
             </Button>
           </div>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight mb-4 text-gradient">
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight mb-4">
             {t.header.title}
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">

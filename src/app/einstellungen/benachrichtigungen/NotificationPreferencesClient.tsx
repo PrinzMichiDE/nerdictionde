@@ -19,6 +19,10 @@ import {
   Save,
   RotateCcw,
   TestTube,
+  FileText,
+  List,
+  BookOpen,
+  User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -133,11 +137,11 @@ const MUTE_TARGET_LABELS: Record<MuteTargetType, string> = {
   USER: "Nutzer",
 };
 
-const MUTE_TARGET_ICONS: Record<MuteTargetType, string> = {
-  REVIEW: "📝",
-  COLLECTION: "📋",
-  SERIES: "📚",
-  USER: "👤",
+const MUTE_TARGET_ICONS: Record<MuteTargetType, React.ReactNode> = {
+  REVIEW: <FileText className="size-5 text-muted-foreground" aria-hidden="true" />,
+  COLLECTION: <List className="size-5 text-muted-foreground" aria-hidden="true" />,
+  SERIES: <BookOpen className="size-5 text-muted-foreground" aria-hidden="true" />,
+  USER: <User className="size-5 text-muted-foreground" aria-hidden="true" />,
 };
 
 // ============================================
@@ -173,6 +177,11 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
   const [testLoading, setTestLoading] = useState<string | null>(null);
   const [hasChanges, setHasChanges] = useState(false);
   const [originalPrefs, setOriginalPrefs] = useState<NotificationPreference[]>([]);
+
+  const emailFrequency =
+    prefs[0]?.channels.find((c) => c.channel === "EMAIL")?.frequency ?? "IMMEDIATE";
+  const pushFrequency =
+    prefs[0]?.channels.find((c) => c.channel === "PUSH")?.frequency ?? "IMMEDIATE";
 
   // Load data
   const loadData = useCallback(async () => {
@@ -435,7 +444,7 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
                                           onValueChange={(v) => changeFrequency(nt.value, channel.value, v as NotificationFrequency)}
                                           disabled={saving || !pushEnabled && channel.value === "PUSH"}
                                         >
-                                          <SelectTrigger className="w-[140px] h-8 text-xs">
+                                          <SelectTrigger className="w-[140px] h-8 text-xs" aria-label={`Frequenz für ${nt.label}, Kanal ${channel.label}`}>
                                             <SelectValue placeholder="Frequenz" />
                                           </SelectTrigger>
                                           <SelectContent side="bottom" align="end">
@@ -444,6 +453,7 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
                                                 <div className="flex items-center gap-2">
                                                   {f.icon}
                                                   <span>{f.label}</span>
+                                                  <span className="text-xs text-muted-foreground">{f.description}</span>
                                                 </div>
                                               </SelectItem>
                                             ))}
@@ -500,20 +510,10 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
                     Eine Frequenz-Auswahl ist hier nicht nötig.
                   </p>
                   <div className="space-y-2">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="inapp-frequency"
-                        value="IMMEDIATE"
-                        checked
-                        disabled
-                        className="sr-only"
-                      />
-                      <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-muted">
-                        <Zap className="h-4 w-4 text-primary" />
-                        <span className="font-medium">Immer sofort</span>
-                      </div>
-                    </label>
+                    <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-muted w-fit">
+                      <Zap className="h-4 w-4 text-primary" aria-hidden="true" />
+                      <span className="font-medium">Immer sofort</span>
+                    </div>
                   </div>
                 </div>
 
@@ -532,13 +532,14 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
                         key={f.value}
                         className={cn(
                           "flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors cursor-pointer",
-                          "hover:bg-accent"
+                          "hover:bg-accent has-checked:border-primary has-checked:bg-primary/10 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-background"
                         )}
                       >
                         <input
                           type="radio"
                           name="email-frequency"
                           value={f.value}
+                          checked={emailFrequency === f.value}
                           onChange={(e) => {
                             // Apply to all email preferences
                             setPrefs((prev) =>
@@ -555,6 +556,7 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
                         <div className="flex items-center gap-2 flex-1">
                           {f.icon}
                           <span>{f.label}</span>
+<span className="text-xs text-muted-foreground">{f.description}</span>
                         </div>
                       </label>
                     ))}
@@ -579,13 +581,14 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
                           key={f.value}
                           className={cn(
                             "flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors cursor-pointer",
-                            "hover:bg-accent"
+                            "hover:bg-accent has-checked:border-primary has-checked:bg-primary/10 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-background"
                           )}
                         >
                           <input
                             type="radio"
                             name="push-frequency"
                             value={f.value}
+                            checked={pushFrequency === f.value}
                             onChange={(e) => {
                               setPrefs((prev) =>
                                 prev.map((p) => ({
@@ -601,6 +604,7 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
                           <div className="flex items-center gap-2 flex-1">
                             {f.icon}
                             <span>{f.label}</span>
+<span className="text-xs text-muted-foreground">{f.description}</span>
                           </div>
                         </label>
                       ))}
@@ -642,7 +646,7 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
                     >
                       <div className="flex-shrink-0">
                         <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-muted">
-                          <span className="text-lg">{MUTE_TARGET_ICONS[mute.targetType]}</span>
+                          <span className="flex items-center justify-center">{MUTE_TARGET_ICONS[mute.targetType]}</span>
                         </div>
                       </div>
                       <div className="flex-1 min-w-0">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Gamepad2, Twitch } from "lucide-react";
 
 export const metadata = {
@@ -14,11 +14,11 @@ export default function LoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
-            <Gamepad2 className="h-12 w-12 text-primary" />
+            <Gamepad2 className="h-12 w-12 text-primary" aria-hidden="true" />
           </div>
-          <CardTitle className="text-2xl font-bold">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight leading-none">
             Nerdiction Streaming Tools
-          </CardTitle>
+          </h1>
           <CardDescription>
             Melde dich mit deinem Twitch Account an, um auf alle Tools zuzugreifen
           </CardDescription>
@@ -36,6 +36,11 @@ export default function LoginPage() {
           </form>
           <p className="text-sm text-muted-foreground text-center">
             Durch die Anmeldung stimmst du zu, dass wir auf deine öffentlichen Twitch-Daten zugreifen.
+            Es gilt unsere{" "}
+            <Link href="/datenschutz" className="underline underline-offset-4 hover:text-foreground">
+              Datenschutzerklärung
+            </Link>
+            .
           </p>
           <div className="text-center">
             <Link

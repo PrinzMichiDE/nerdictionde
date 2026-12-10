@@ -48,7 +48,7 @@ export default async function SeriesPage({
       <header className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight">Review-Serien</h1>
         <p className="mt-2 text-muted-foreground">
-          Kuratierte Zusammenstellungen zu Franchises, DLC-Reihen, Staffeln und mehr.
+          Kuratierte Zusammenstellungen zu Franchises, DLC-Reihen und Staffeln.
           {series.length === 0 && " Noch keine Serien vorhanden."}
         </p>
       </header>

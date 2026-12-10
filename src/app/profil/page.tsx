@@ -4,7 +4,7 @@ import prisma from "@/lib/prisma";
 import Link from "next/link";
 import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/seo";
-import { Bookmark, Star, ArrowLeft, User } from "lucide-react";
+import { Bookmark, Star, ArrowLeft, ArrowRight, User } from "lucide-react";
 import Image from "next/image";
 
 export const metadata: Metadata = {
@@ -105,7 +105,7 @@ export default async function ProfilePage() {
           href="/einstellungen"
           className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
         >
-          <ArrowLeft className="size-4 rotate-180" />
+          <ArrowRight className="size-4" />
           Einstellungen & Push
         </Link>
       </div>
@@ -113,15 +113,15 @@ export default async function ProfilePage() {
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4">
         <div className="p-4 rounded-md border border-border bg-card text-center">
-          <p className="text-2xl font-bold">{ratings.length}</p>
+          <p className="text-2xl font-bold tabular-nums">{ratings.length}</p>
           <p className="text-xs text-muted-foreground mt-1">Bewertungen</p>
         </div>
         <div className="p-4 rounded-md border border-border bg-card text-center">
-          <p className="text-2xl font-bold">{bookmarks.length}</p>
+          <p className="text-2xl font-bold tabular-nums">{bookmarks.length}</p>
           <p className="text-xs text-muted-foreground mt-1">Gespeichert</p>
         </div>
         <div className="p-4 rounded-md border border-border bg-card text-center">
-          <p className="text-2xl font-bold">
+          <p className="text-2xl font-bold tabular-nums">
             {ratings.length > 0
               ? (ratings.reduce((sum, r) => sum + r.score, 0) / ratings.length).toFixed(1)
               : "—"}

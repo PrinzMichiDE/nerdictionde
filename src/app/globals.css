@@ -330,14 +330,6 @@
   .animate-fade-in {
     animation: fadeIn 0.5s ease-in-out;
   }
-  
-  .animate-slide-up {
-    animation: slideUp 0.5s ease-out;
-  }
-  
-  .animate-scale-in {
-    animation: scaleIn 0.3s ease-out;
-  }
 }
 
 @keyframes fadeIn {
@@ -349,50 +341,6 @@
   }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translateY(-20px) translateX(10px);
-    opacity: 0.6;
-  }
-}
-
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.5;
-    transform: scale(1.1);
-  }
-}
-
 @keyframes gradient {
   0%, 100% {
     background-position: 0% 50%;
@@ -400,97 +348,6 @@
   50% {
     background-position: 100% 50%;
   }
-}
-
-@keyframes scroll-indicator {
-  0% {
-    transform: translateY(0);
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(12px);
-    opacity: 0.5;
-  }
-}
-
-@keyframes slide-in-left {
-  from {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slide-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes zoom-in {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes rotate-in {
-  from {
-    opacity: 0;
-    transform: rotate(-10deg) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 4s ease-in-out infinite;
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient 3s ease infinite;
-}
-
-.animate-scroll-indicator {
-  animation: scroll-indicator 2s ease-in-out infinite;
-}
-
-.animate-slide-in-left {
-  animation: slide-in-left 0.6s ease-out;
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.6s ease-out;
-}
-
-.animate-zoom-in {
-  animation: zoom-in 0.5s ease-out;
-}
-
-.animate-rotate-in {
-  animation: rotate-in 0.6s ease-out;
 }
 
 @keyframes ripple {
@@ -510,21 +367,12 @@
   animation: ripple 0.6s ease-out;
 }
 
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
 /* ==========================================================================
    Performance: CSS Containment
    ========================================================================== */
 
 section, article {
   contain: layout style paint;
-}
-
-.marquee, .ticker {
-  contain: layout style;
 }
 
 /* ==========================================================================
@@ -548,43 +396,6 @@ section, article {
   syntax: "<percentage>";
   initial-value: 50%;
   inherits: true;
-}
-
-@keyframes border-rotate {
-  to {
-    --angle: 360deg;
-  }
-}
-
-.gradient-border {
-  position: relative;
-}
-
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--angle, 0deg),
-    transparent 0%,
-    color-mix(in oklab, var(--primary) 65%, transparent) 12%,
-    transparent 30%,
-    transparent 70%,
-    color-mix(in oklab, var(--primary) 65%, transparent) 88%,
-    transparent 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  animation: border-rotate 7s linear infinite;
 }
 
 /* --- Full-bleed Sektionen (ohne 100vw, Floor-konform) --- */
@@ -632,95 +443,8 @@ section, article {
   filter: blur(0);
 }
 
-/* --- Text-Effekte --- */
-.text-gradient {
-  background-image: linear-gradient(
-    100deg,
-    var(--foreground) 0%,
-    color-mix(in oklab, var(--primary) 85%, var(--foreground)) 45%,
-    var(--primary) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-gradient-animate {
-  background-image: linear-gradient(
-    100deg,
-    var(--primary) 0%,
-    color-mix(in oklab, var(--primary) 45%, var(--foreground)) 25%,
-    var(--primary) 50%,
-    color-mix(in oklab, var(--primary) 45%, var(--foreground)) 75%,
-    var(--primary) 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-pan 5s linear infinite;
-}
-
-.text-shimmer {
-  background-image: linear-gradient(
-    90deg,
-    var(--foreground) 25%,
-    var(--primary) 50%,
-    var(--foreground) 75%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 5s linear infinite;
-}
-
-/* --- Glassmorphism --- */
-.glass {
-  background: oklch(1 0 0 / 0.62);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  border: 1px solid oklch(0.45 0 0 / 0.12);
-  contain: layout style;
-}
-
-.dark .glass {
-  background: oklch(0.18 0.005 90 / 0.55);
-  border-color: oklch(1 0 0 / 0.1);
-}
-
-/* --- Hintergründe: Grid, Dots, Noise, Mesh --- */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, oklch(0.55 0 0 / 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.55 0 0 / 0.09) 1px, transparent 1px);
-  background-size: 46px 46px;
-}
-
-.dark .bg-grid {
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.05) 1px, transparent 1px);
-}
-
-.bg-dots {
-  background-image: radial-gradient(oklch(0.55 0 0 / 0.16) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-.dark .bg-dots {
-  background-image: radial-gradient(oklch(1 0 0 / 0.09) 1px, transparent 1px);
-}
-
 .noise {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.bg-mesh {
-  background-image:
-    radial-gradient(at 18% 18%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 52%),
-    radial-gradient(at 82% 6%, oklch(0.55 0.16 200 / 0.14), transparent 50%),
-    radial-gradient(at 65% 88%, oklch(0.55 0.16 300 / 0.12), transparent 55%);
 }
 
 /* --- Shine / Sheen Sweep --- */
@@ -750,37 +474,6 @@ section, article {
   transform: translateX(130%) skewX(-12deg);
 }
 
-/* --- Marquee --- */
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  align-items: center;
-  animation: marquee var(--marquee-speed, 32s) linear infinite;
-}
-
-.marquee-reverse {
-  animation-direction: reverse;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* --- Spotlight Card (Maus-Highlight + 3D Tilt) --- */
 .spotlight-card {
   position: relative;
@@ -808,19 +501,6 @@ section, article {
   opacity: 1;
 }
 
-.card-glow {
-  transition:
-    box-shadow 0.45s ease,
-    border-color 0.45s ease,
-    transform 0.45s ease;
-}
-
-.card-glow:hover {
-  box-shadow:
-    0 24px 70px -20px color-mix(in oklab, var(--primary) 45%, transparent),
-    0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent);
-}
-
 /* --- Keyframes (Landing) --- */
 @keyframes aurora {
   0%,
@@ -842,10 +522,6 @@ section, article {
   }
 }
 
-.animate-aurora {
-  animation: aurora 18s ease-in-out infinite;
-}
-
 @keyframes gradient-pan {
   0% {
     background-position: 0% 50%;
@@ -853,33 +529,6 @@ section, article {
   100% {
     background-position: 200% 50%;
   }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -200% center;
-  }
-}
-
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-18px);
-  }
-}
-
-.animate-float-y {
-  animation: float-y 6s ease-in-out infinite;
-}
-
-.animate-float-y-slow {
-  animation: float-y 9s ease-in-out infinite;
 }
 
 /* --- Aurora Drift (Hero) --- */
@@ -896,11 +545,6 @@ section, article {
   }
 }
 
-.animate-aurora {
-  animation: aurora 12s ease-in-out infinite;
-  will-change: transform;
-}
-
 /* --- Pulsierender Glow (Featured Ring) - use pseudo-element for composited animation --- */
 @keyframes pulse-glow {
   0%,
@@ -914,43 +558,10 @@ section, article {
   }
 }
 
-.animate-pulse-glow {
-  position: relative;
-  animation: pulse-glow 3.2s ease-in-out infinite;
-}
-
-@keyframes blob {
-  0%,
-  100% {
-    border-radius: 42% 58% 63% 37% / 45% 45% 55% 55%;
-  }
-  25% {
-    border-radius: 58% 42% 33% 67% / 63% 35% 65% 37%;
-  }
-  50% {
-    border-radius: 36% 64% 55% 45% / 38% 62% 38% 62%;
-  }
-  75% {
-    border-radius: 63% 37% 42% 58% / 55% 45% 55% 45%;
-  }
-}
-
-.animate-blob {
-  animation: blob 16s ease-in-out infinite;
-}
-
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
   }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 18s linear infinite;
-}
-
-.animate-spin-reverse {
-  animation: spin-slow 26s linear infinite reverse;
 }
 
 /* pulse-glow keyframes defined above - removed duplicate */
@@ -964,112 +575,6 @@ section, article {
     opacity: 1;
     transform: translateY(0) rotateX(0);
   }
-}
-
-.animate-word {
-  animation: word-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transform-origin: 50% 0%;
-  display: inline-block;
-}
-
-@keyframes scroll-dot {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(16px);
-    opacity: 0;
-  }
-}
-
-.animate-scroll-dot {
-  animation: scroll-dot 1.8s ease-in-out infinite;
-}
-
-@keyframes ring-spin {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-@keyframes ring-spin-reverse {
-  0% {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-}
-
-.animate-ring-spin {
-  animation: ring-spin 24s linear infinite;
-}
-
-.animate-ring-spin-reverse {
-  animation: ring-spin-reverse 32s linear infinite;
-}
-
-@keyframes bounce-soft {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-bounce-soft {
-  animation: bounce-soft 2.4s ease-in-out infinite;
-}
-
-/* --- Hero Vignette --- */
-.hero-vignette {
-  background:
-    radial-gradient(ellipse at 50% -20%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 55%),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--background) 82%, transparent),
-      var(--background) 96%
-    );
-}
-
-/* --- Rank/Medal Farben --- */
-.rank-gold {
-  background: linear-gradient(135deg, #f6d365, #fda085);
-  color: #4a2400;
-}
-
-.rank-silver {
-  background: linear-gradient(135deg, #e2e8f0, #94a3b8);
-  color: #1e293b;
-}
-
-.rank-bronze {
-  background: linear-gradient(135deg, #f5b182, #c9733d);
-  color: #3c1d05;
-}
-
-/* --- Skillbar / Progressleiste --- */
-.bar-stripes {
-  background-image: linear-gradient(
-    45deg,
-    oklch(1 0 0 / 0.16) 25%,
-    transparent 25%,
-    transparent 50%,
-    oklch(1 0 0 / 0.16) 50%,
-    oklch(1 0 0 / 0.16) 75%,
-    transparent 75%,
-    transparent
-  );
-  background-size: 22px 22px;
 }
 
 /* --- Animierte Leaderboard-Bar (wächst beim Reveal) --- */
@@ -1160,35 +665,6 @@ section, article {
   line-height: 1;
 }
 
-/* --- Skeleton-Shimmer (Reviews) --- */
-.skeleton-shimmer {
-  position: relative;
-  overflow: hidden;
-  background: color-mix(in oklab, var(--foreground) 7%, transparent);
-}
-
-.skeleton-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    100deg,
-    transparent 30%,
-    color-mix(in oklab, var(--foreground) 11%, transparent) 50%,
-    transparent 70%
-  );
-  animation: skeleton-shimmer 1.9s linear infinite;
-}
-
-@keyframes skeleton-shimmer {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-
 /* --- Editorial Review-Card --- */
 .review-card {
   position: relative;
@@ -1244,16 +720,6 @@ section, article {
   transform: scaleX(1);
 }
 
-.review-card-arrow {
-  transition:
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.3s ease;
-}
-
-.review-card:hover .review-card-arrow {
-  transform: translateX(5px);
-}
-
 /* --- Kategorie-Akzent (dot + underline) --- */
 .cat-bar {
   position: absolute;
@@ -1267,12 +733,6 @@ section, article {
 
 .review-card:hover .cat-bar {
   transform: scaleY(1);
-}
-
-.cat-underline {
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-  text-decoration-color: color-mix(in oklab, var(--cat, var(--primary)) 55%, transparent);
 }
 
 /* --- Filter-Tabs (Segmented, Editorial) --- */
@@ -1348,17 +808,6 @@ section, article {
   contain: layout style;
 }
 
-/* --- Hero Dekorationen --- */
-.ghost-num {
-  font-family: var(--font-libre-bodoni);
-  font-weight: 600;
-  line-height: 0.8;
-  color: color-mix(in oklab, var(--foreground) 7%, transparent);
-  user-select: none;
-  pointer-events: none;
-  letter-spacing: -0.02em;
-}
-
 .hero-rule {
   height: 1px;
   flex: 1;
@@ -1404,27 +853,6 @@ section, article {
   color: var(--foreground);
 }
 
-/* --- Verdict-Ticker --- */
-.ticker {
-  display: flex;
-  width: max-content;
-  align-items: center;
-  animation: ticker 42s linear infinite;
-}
-
-.ticker:hover {
-  animation-play-state: paused;
-}
-
-@keyframes ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* --- Spotlight (Featured) --- */
 .spotlight-img {
   transition:
@@ -1434,28 +862,6 @@ section, article {
 
 .spotlight:hover .spotlight-img {
   transform: scale(1.05);
-}
-
-.spotlight-corner {
-  position: absolute;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
-  pointer-events: none;
-}
-
-.spotlight-corner-tl {
-  top: 0.75rem;
-  left: 0.75rem;
-  border-top: 1px solid;
-  border-left: 1px solid;
-}
-
-.spotlight-corner-br {
-  bottom: 0.75rem;
-  right: 0.75rem;
-  border-bottom: 1px solid;
-  border-right: 1px solid;
 }
 
 /* --- Editorial Pagination --- */
@@ -1498,18 +904,6 @@ section, article {
 .stat-chip:hover {
   transform: translateY(-3px);
   border-color: color-mix(in oklab, var(--primary) 35%, transparent);
-}
-
-/* --- Hero Headline Zeichen-Animation --- */
-.hero-char {
-  display: inline-block;
-  animation: word-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* --- Subline-Wort-Animation --- */
-.hero-word {
-  display: inline-block;
-  animation: word-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* --- Card-Index-Nummer --- */
@@ -1707,54 +1101,6 @@ section, article {
   color: var(--foreground);
 }
 
-/* --- Outline-Text (Ghost-Wörter) --- */
-.text-stroke {
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--foreground) 18%, transparent);
-}
-
-.text-stroke-primary {
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--primary) 45%, transparent);
-}
-
-/* --- Animierte Unterstreichung (links → rechts) --- */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1.5px;
-  background-repeat: no-repeat;
-  background-position: 0 92%;
-  text-decoration: none;
-  padding-bottom: 2px;
-  transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.link-underline:hover {
-  background-size: 100% 1.5px;
-}
-
-/* --- Text-Glow --- */
-.text-glow {
-  text-shadow:
-    0 0 20px color-mix(in oklab, var(--primary) 45%, transparent),
-    0 0 60px color-mix(in oklab, var(--primary) 25%, transparent);
-}
-
-/* --- Ghost-Wort im Hintergrund (Editorial) --- */
-.ghost-word {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-libre-bodoni);
-  font-weight: 600;
-  line-height: 0.8;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: none;
-}
-
 /* --- Bild: Graustufen → Farbe (nur auf Hover-Geräten) --- */
 @media (hover: hover) {
   .img-bw {
@@ -1780,10 +1126,6 @@ section, article {
   }
 }
 
-.animate-ring-glow {
-  animation: ring-glow 3.4s ease-in-out infinite;
-}
-
 /* --- Hero Scroll-Exit (Scroll-Driven Animation, Progressive Enhancement) --- */
 @supports (animation-timeline: scroll()) {
   .hero-exit {
@@ -1801,12 +1143,6 @@ section, article {
   }
 }
 
-/* --- Vertikale Fade-Maske für Ticker am Seitenende --- */
-.fade-mask-x {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
 /* --- Ken-Burns (langsamer Cinematic-Zoom) --- */
 @keyframes ken-burns {
   0% {
@@ -1818,12 +1154,6 @@ section, article {
   100% {
     transform: scale(1.02) translate(0, 0);
   }
-}
-
-.ken-burns {
-  animation: ken-burns 26s ease-in-out infinite;
-  will-change: transform;
-  contain: layout style paint;
 }
 
 /* --- Kicker-Linie mit Shimmer --- */
@@ -1898,23 +1228,6 @@ section, article {
   }
 }
 
-/* --- Hero Scan-Line Sweep --- */
-.hero-scan {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -2%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 5%,
-    color-mix(in oklab, var(--primary) 55%, transparent) 50%,
-    transparent 95%
-  );
-  pointer-events: none;
-  animation: scan 9.5s ease-in-out 1.5s infinite;
-}
-
 @keyframes scan {
   0%   { top: -2%; opacity: 0; }
   6%   { opacity: 1; }
@@ -1948,72 +1261,6 @@ section, article {
 
 @keyframes progress-fill {
   to { transform: scaleX(1); }
-}
-
-/* --- Editorial Grid Watermark --- */
-.index-watermark {
-  position: absolute;
-  right: -2%;
-  top: -3rem;
-  font-family: var(--font-libre-bodoni);
-  font-size: clamp(5rem, 20vw, 16rem);
-  font-weight: 600;
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in oklab, var(--foreground) 7%, transparent);
-  text-transform: uppercase;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
-
-@supports (animation-timeline: scroll()) {
-  .index-watermark {
-    animation: wm-drift linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0% 90%;
-  }
-}
-
-@keyframes wm-drift {
-  from { transform: translateY(18px) rotate(-2deg); }
-  to   { transform: translateY(-22px) rotate(0deg); }
-}
-
-/* --- Review-Card CTA Pill (hover slide-in over image) --- */
-.review-card-cta {
-  position: absolute;
-  bottom: 0.625rem;
-  right: 0.625rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.3rem 0.625rem 0.3rem 0.5rem;
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-  background: var(--cat, var(--primary));
-  border-radius: var(--radius-sm);
-  z-index: 2;
-  transform: translateY(10px);
-  opacity: 0;
-  transition:
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.review-card:hover .review-card-cta {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.review-card-cta svg {
-  width: 0.625rem;
-  height: 0.625rem;
 }
 
 /* --- Score-Distribution: Ø-Average Marker --- */
@@ -2205,25 +1452,6 @@ section, article {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-}
-
-.magazine-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 60% 50% at 20% 0%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 85% 15%, color-mix(in oklab, var(--chart-2) 10%, transparent), transparent 55%),
-    radial-gradient(ellipse 40% 60% at 90% 90%, color-mix(in oklab, var(--chart-3) 8%, transparent), transparent 50%),
-    radial-gradient(ellipse 70% 70% at 50% 50%, color-mix(in oklab, var(--primary) 4%, transparent), transparent 70%);
-}
-
-.dark .magazine-bg::before {
-  background:
-    radial-gradient(ellipse 60% 50% at 20% 0%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 85% 15%, color-mix(in oklab, var(--chart-2) 14%, transparent), transparent 55%),
-    radial-gradient(ellipse 40% 60% at 90% 90%, color-mix(in oklab, var(--chart-3) 10%, transparent), transparent 50%),
-    radial-gradient(ellipse 70% 70% at 50% 50%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 70%);
 }
 
 .magazine-bg::after {

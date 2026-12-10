@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: {
     absolute: `Guides & Wiki | ${SITE_NAME}`,
   },
-  description: "Umfassende Guides, Tutorials und Wiki-Einträge zu Gaming, Hardware, Technik und mehr. Tipps, Tricks und Kaufberatungen für die Community.",
+  description: "Guides, Tutorials und Wiki-Einträge zu Gaming, Hardware und Technik. Tipps und Kaufberatungen für die Community.",
   alternates: {
     canonical: "/community/guides",
   },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     locale: "de_DE",
     url: `${getSiteUrl()}/community/guides`,
     title: `Guides & Wiki | ${SITE_NAME}`,
-    description: "Umfassende Guides, Tutorials und Wiki-Einträge zu Gaming, Hardware, Technik und mehr.",
+    description: "Guides, Tutorials und Wiki-Einträge zu Gaming, Hardware und Technik.",
     images: [
       {
         url: `${getSiteUrl()}/icon-512.png`,
@@ -132,7 +132,7 @@ export default function GuidesPage() {
               Guides & Wiki
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">
-              Umfassende Anleitungen, Tutorials und Wissensdatenbank für Gaming, Hardware und mehr. Von Einsteigern für die Community.
+              Anleitungen, Tutorials und eine Wissensdatenbank zu Gaming und Hardware, geschrieben von der Community.
             </p>
           </div>
         </header>
@@ -224,7 +224,7 @@ export default function GuidesPage() {
         </section>
 
         <section>
-          <Card className="bg-gradient-to-br from-primary/5 to-transparent border-primary/30">
+          <Card className="bg-primary/5 border-primary/30">
             <CardContent className="p-8 md:p-10 text-center">
               <BookOpen className="size-10 text-primary mx-auto mb-4" />
               <h2 className="font-serif text-2xl md:text-3xl font-semibold tracking-tight mb-3">

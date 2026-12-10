@@ -216,7 +216,7 @@ export function checkCompatibility(
   
   if (!cpuOk || !gpuOk || !ramOk) {
     status = 'INCOMPATIBLE';
-    badgeLabel = '❌ Nicht kompatibel';
+    badgeLabel = 'Nicht kompatibel';
     const issues: string[] = [];
     if (!cpuOk) issues.push(`CPU (Mindestens: ${minReq.cpu})`);
     if (!gpuOk) issues.push(`GPU (Mindestens: ${minReq.gpu})`);
@@ -230,19 +230,19 @@ export function checkCompatibility(
     
     if (bottleneckFactor < 0.85) {
       status = 'BOTTLENECK_WARNING';
-      badgeLabel = '⚠️ Flaschenhals möglich';
+      badgeLabel = 'Flaschenhals möglich';
       badgeDetails = `Deine ${userProfile.cpu} könnte die ${userProfile.gpu} limitieren (CPU-Faktor: ${(bottleneckFactor * 100).toFixed(0)}%)`;
       limitingComponent = 'cpu';
       recommendation = `Ein CPU-Upgrade (z. B. auf gleiche/höhere Tier) könnte ${Math.round((1 - bottleneckFactor) * 100)}% mehr Leistung freisetzen`;
     } else if (ramFactor < 0.95) {
       status = 'BOTTLENECK_WARNING';
-      badgeLabel = '⚠️ RAM limitiert';
+      badgeLabel = 'RAM limitiert';
       badgeDetails = `Dein Arbeitsspeicher (${userProfile.ram}) könnte 1% Lows limitieren`;
       limitingComponent = 'ram';
       recommendation = 'Upgrade auf 16GB+ DDR4-3200 oder 32GB DDR5 empfohlen';
     } else {
       status = 'COMPATIBLE';
-      badgeLabel = '✅ Läuft auf deinem System';
+      badgeLabel = 'Läuft auf deinem System';
       badgeDetails = `Deine Hardware (${userProfile.cpu}, ${userProfile.gpu}, ${userProfile.ram}) erfüllt die Anforderungen`;
     }
   }
@@ -333,20 +333,5 @@ export function getBadgeColorClass(status: CompatibilityStatus): string {
     case 'PROFILE_INCOMPLETE': return 'bg-primary/10 text-primary dark:bg-primary/20';
     case 'NOT_HARDWARE_REVIEW': return 'bg-muted/50 text-muted-foreground dark:bg-muted/30';
     default: return 'bg-muted/50 text-muted-foreground';
-  }
-}
-
-/**
- * Get badge icon for status
- */
-export function getBadgeIcon(status: CompatibilityStatus): string {
-  switch (status) {
-    case 'COMPATIBLE': return '✅';
-    case 'BOTTLENECK_WARNING': return '⚠️';
-    case 'INCOMPATIBLE': return '❌';
-    case 'NO_DATA': return '❓';
-    case 'PROFILE_INCOMPLETE': return 'ℹ️';
-    case 'NOT_HARDWARE_REVIEW': return '📋';
-    default: return '❓';
   }
 }

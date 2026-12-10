@@ -6,7 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getCategoryColor } from "@/lib/utils";
 import { FeedItem } from "@/lib/feed";
 
 interface FeedPageProps {
@@ -66,6 +65,7 @@ export function FeedPage({ initialFeed, userId }: FeedPageProps) {
   if (items.length === 0) {
     return (
       <div className="max-w-2xl mx-auto py-16 text-center">
+        <h1 className="font-serif text-3xl font-semibold tracking-tight mb-6 text-left">Aktivitäts-Feed</h1>
         <div className="mx-auto mb-4 p-4 rounded-full bg-muted">
           <Star className="h-10 w-10 text-muted-foreground/30 mx-auto" />
         </div>
@@ -75,9 +75,9 @@ export function FeedPage({ initialFeed, userId }: FeedPageProps) {
         <p className="text-muted-foreground mb-6 max-w-md mx-auto">
           Folge anderen Nutzern, um ihre Bewertungen und gespeicherten Reviews hier zu sehen.
         </p>
-        <Link href="/suche" className="inline-flex items-center gap-2 text-primary hover:underline">
-          Nutzer entdecken
-          <ExternalLink className="h-4 w-4" />
+        <Link href="/reviews" className="inline-flex items-center gap-2 text-primary hover:underline">
+          Reviews entdecken
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
     );
@@ -85,6 +85,7 @@ export function FeedPage({ initialFeed, userId }: FeedPageProps) {
 
   return (
     <div className="max-w-2xl mx-auto space-y-4">
+      <h1 className="font-serif text-3xl font-semibold tracking-tight">Aktivitäts-Feed</h1>
       {items.map((item) => (
         <FeedCard key={item.id} item={item} getIcon={getIcon} getActionText={getActionText} />
       ))}
@@ -136,7 +137,7 @@ function FeedCard({ item, getIcon, getActionText }: FeedCardProps) {
             </Link>
             <span className="text-muted-foreground">@{item.user.username}</span>
             <span className="text-muted-foreground">·</span>
-            <span className="text-sm text-muted-foreground">{timeAgo}</span>
+            <time dateTime={new Date(item.createdAt).toISOString()} className="text-sm text-muted-foreground">{timeAgo}</time>
           </div>
 
           <p className="text-sm text-foreground">

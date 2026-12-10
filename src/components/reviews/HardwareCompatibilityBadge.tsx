@@ -7,7 +7,7 @@
 
 import { useState } from 'react';
 import { CompatibilityResult, CompatibilityStatus, FpsEstimate } from '@/types/hardware';
-import { getBadgeColorClass, getBadgeIcon } from '@/lib/hardware-compatibility';
+import { getBadgeColorClass } from '@/lib/hardware-compatibility';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -41,6 +41,20 @@ const statusDescriptions: Record<CompatibilityStatus, string> = {
   NOT_HARDWARE_REVIEW: 'Kompatibilitäts-Checks sind nur für Hardware-Reviews verfügbar.',
 };
 
+function StatusIcon({ status, className }: { status: CompatibilityStatus; className?: string }) {
+  const classes = cn('shrink-0', className);
+  switch (status) {
+    case 'COMPATIBLE':
+      return <CheckCircle className={classes} aria-hidden="true" />;
+    case 'BOTTLENECK_WARNING':
+      return <AlertTriangle className={classes} aria-hidden="true" />;
+    case 'INCOMPATIBLE':
+      return <XCircle className={classes} aria-hidden="true" />;
+    default:
+      return <Info className={classes} aria-hidden="true" />;
+  }
+}
+
 export function HardwareCompatibilityBadge({ data, isLoading, reviewSlug }: HardwareCompatibilityBadgeProps) {
   const [showFpsDetails, setShowFpsDetails] = useState(false);
 
@@ -62,14 +76,13 @@ export function HardwareCompatibilityBadge({ data, isLoading, reviewSlug }: Hard
   }
 
   const badgeColor = getBadgeColorClass(status);
-  const badgeIcon = getBadgeIcon(status);
 
   return (
     <TooltipProvider>
       <div className="w-full">
         {/* Main Badge */}
         <div className={cn('flex items-center gap-3 p-4 rounded-xl border transition-all', badgeColor)}>
-          <span className="text-2xl" aria-hidden="true">{badgeIcon}</span>
+          <StatusIcon status={status} className="size-6" />
           <div className="flex-1 min-w-0">
             <div className="font-semibold truncate">{badgeLabel}</div>
             <div className="text-sm text-muted-foreground truncate">{badgeDetails}</div>
@@ -140,7 +153,7 @@ export function HardwareCompatibilityBadge({ data, isLoading, reviewSlug }: Hard
                   </span>
                 </div>
                 <p className="text-xs text-warning-foreground/80 dark:text-warning-foreground/80 mb-4">
-                  ⚠ Schätzung! Reale Werte hängen von Spiel, Settings, Treibern, Kühlung und weiteren Faktoren ab.
+                  Schätzung! Reale Werte hängen von Spiel, Settings, Treibern, Kühlung und weiteren Faktoren ab.
                   CPU-Flaschenhals-Faktor und RAM-Geschwindigkeit wurden berücksichtigt.
                 </p>
                 <ScrollArea className="rounded-border -mx-4 px-4">
@@ -202,14 +215,13 @@ export function HardwareCompatibilityCompactBadge({ data }: { data: Compatibilit
   if (!data || data.status === 'NOT_HARDWARE_REVIEW') return null;
 
   const badgeColor = getBadgeColorClass(data.status);
-  const badgeIcon = getBadgeIcon(data.status);
 
   return (
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
           <Badge className={cn('gap-1.5 px-2 py-1', badgeColor)} variant="outline">
-            <span aria-hidden="true">{badgeIcon}</span>
+            <StatusIcon status={data.status} className="size-3.5" />
             <span className="text-xs font-medium">{data.badgeLabel}</span>
           </Badge>
         </TooltipTrigger>

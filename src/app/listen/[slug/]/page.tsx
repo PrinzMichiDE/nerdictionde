@@ -5,7 +5,6 @@ import { getFollowStatus } from "@/lib/collection-follow";
 import { isCollectionFollowEnabled } from "@/lib/schemas/collection-follow-schema";
 import { CollectionItems } from "@/components/collections/CollectionItems";
 import { CollectionFollowButton } from "@/components/collections/CollectionFollowButton";
-import { getCategoryColor } from "@/lib/utils";
 import { generateCollectionMetadata } from "@/lib/share-meta";
 import { ShareButtons } from "@/components/ui/ShareButtons";
 import { EmbedModal } from "@/components/embed/EmbedModal";

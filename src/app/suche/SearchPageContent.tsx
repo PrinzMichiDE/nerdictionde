@@ -3,7 +3,7 @@ import prisma from "@/lib/prisma";
 import { SearchResults } from "@/components/search/SearchResults";
 import { SearchFilters } from "@/components/search/SearchFilters";
 import { SearchSkeleton } from "@/components/search/SearchSkeleton";
-import { SearchIcon, Loader2 } from "lucide-react";
+import { SearchIcon, Loader2, X } from "lucide-react";
 import Link from "next/link";
 
 interface SearchPageContentProps {
@@ -190,8 +190,8 @@ export async function SearchPageContent({ searchParams }: SearchPageContentProps
               value={query}
               placeholder="Was suchst du? z. B. „Cyberpunk“, „RTX 4090“, „Dune“…"
               className="w-full h-12 lg:h-14 pl-12 pr-4 text-lg lg:text-xl rounded-lg border border-input bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              autoFocus
               aria-autocomplete="list"
+              aria-label="Suchbegriff"
             />
             {query && (
               <Link
@@ -199,7 +199,7 @@ export async function SearchPageContent({ searchParams }: SearchPageContentProps
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm p-1"
                 aria-label="Suche leeren"
               >
-                <SearchIcon className="size-5" />
+                <X className="size-5" aria-hidden="true" />
               </Link>
             )}
           </div>

@@ -16,12 +16,12 @@ export function Hero({ latest, stats }: HeroProps) {
 
   return (
     <section className="magazine-hero magazine-section relative" aria-labelledby="hero-title">
-      <div className="magazine-hero-content" id="hero-title">
+      <div className="magazine-hero-content">
         <span className="magazine-hero-badge">
           <span className="kicker-line" aria-hidden="true"></span>
           Editorial
         </span>
-        <h1 className="magazine-hero-title text-balance">
+        <h1 id="hero-title" className="magazine-hero-title text-balance">
           Ehrliche Produkttests.<br className="hidden md:block" />
           <span className="block md:inline">Ohne bezahlte Platzierungen.</span>
         </h1>
@@ -47,7 +47,7 @@ export function Hero({ latest, stats }: HeroProps) {
         </div>
 
         {stats.length > 0 && (
-          <dl className="magazine-hero-stats" role="list" aria-label="Statistiken">
+          <dl className="magazine-hero-stats" aria-label="Statistiken">
             {stats.map((stat) => (
               <div key={stat.label} className="magazine-stat">
                 <dd className="magazine-stat-value">{stat.value}</dd>

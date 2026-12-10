@@ -5,7 +5,7 @@ import { ForumHeader } from "@/components/forum/ForumHeader";
 import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/seo";
 import { getServerSession } from "@/lib/session";
-import { Search, MessageSquare, Eye } from "lucide-react";
+import { Search, MessageSquare, Eye, ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 export const metadata: Metadata = {
@@ -133,17 +133,26 @@ export default async function ForumPage({
             aria-label="Threads durchsuchen"
           />
         </div>
-        <select
-          name="sort"
-          defaultValue={sort}
-          className="h-10 px-3 rounded-sm border border-border bg-card text-sm text-muted-foreground appearance-none pr-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-          aria-label="Sortierung"
+        <div className="relative">
+          <select
+            name="sort"
+            defaultValue={sort}
+            className="h-10 pl-3 pr-9 rounded-sm border border-border bg-card text-sm text-muted-foreground appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            aria-label="Sortierung"
+          >
+            <option value="">Aktuellste</option>
+            <option value="trending">Beliebtste</option>
+            <option value="comments">Meiste Antworten</option>
+            <option value="views">Meiste Aufrufe</option>
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" aria-hidden="true" />
+        </div>
+        <button
+          type="submit"
+          className="inline-flex h-10 items-center rounded-sm bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          <option value="">Aktuellste</option>
-          <option value="trending">Beliebtste</option>
-          <option value="comments">Meiste Antworten</option>
-          <option value="views">Meiste Aufrufe</option>
-        </select>
+          Suchen
+        </button>
       </form>
 
       <ForumCategoryFilter activeCategory={validCategory} />
