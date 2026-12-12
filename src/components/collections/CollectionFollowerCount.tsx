@@ -34,7 +34,7 @@ export const getFollowerCountCached = unstable_cache(
  */
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Heart } from 'lucide-react';
 
 interface CollectionFollowerCountProps {
@@ -51,18 +51,22 @@ export function CollectionFollowerCount({
   showLabel = true,
 }: CollectionFollowerCountProps) {
   const [count, setCount] = useState(initialCount);
+  const mountedRef = useRef(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    mountedRef.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Hydration-safe initialization, must run after SSR
     setMounted(true);
   }, []);
 
   // Update count from parent (via useCollectionFollow onChange)
   useEffect(() => {
-    if (mounted) {
+    if (mountedRef.current) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Syncing with parent prop after hydration
       setCount(initialCount);
     }
-  }, [initialCount, mounted]);
+  }, [initialCount]);
 
   if (!mounted) {
     return (

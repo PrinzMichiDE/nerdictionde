@@ -126,7 +126,7 @@ export default function DatenschutzPage() {
               <h3 className="text-xl font-semibold mb-2">3.2 Google Analytics</h3>
               <p className="text-muted-foreground leading-relaxed">
                 Diese Website nutzt Google Analytics, einen Webanalysedienst der Google Ireland Limited, 
-                Gordon House, Barrow Street, Dublin 4, Irland ("Google"). Google Analytics verwendet Cookies, 
+                Gordon House, Barrow Street, Dublin 4, Irland (&ldquo;Google&rdquo;). Google Analytics verwendet Cookies, 
                 die eine Analyse der Benutzung der Website durch Sie ermöglichen. 
               </p>
               <p className="text-muted-foreground leading-relaxed mt-2">

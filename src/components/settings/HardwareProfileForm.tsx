@@ -37,7 +37,9 @@ function Autocomplete({ label, name, value, onChange, options, placeholder, requ
     const filtered = options
       .filter(opt => opt.toLowerCase().includes(value.toLowerCase()))
       .slice(0, 10);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Derived state from props, synchronous update needed
     setFilteredOptions(filtered);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Derived state from props, synchronous update needed
     setHighlightedIndex(-1);
   }, [value, options]);
 
@@ -147,33 +149,42 @@ export function HardwareProfileForm() {
     enabled: boolean;
   }
 
-  const [formData, setFormData] = useState<FormData>({
-    cpu: '',
-    gpu: '',
-    ram: '',
-    monitor: '',
-    psu: '',
-    resolution: '',
-    refreshRate: '',
-    enabled: false,
-  });
+  // Initialize form data from profileData if available, otherwise use defaults
+  const getInitialFormData = (): FormData => {
+    if (profileData?.profile) {
+      return {
+        cpu: profileData.profile.cpu || '',
+        gpu: profileData.profile.gpu || '',
+        ram: profileData.profile.ram || '',
+        monitor: profileData.profile.monitor || '',
+        psu: profileData.profile.psu || '',
+        resolution: profileData.profile.resolution || '',
+        refreshRate: profileData.profile.refreshRate?.toString() || '',
+        enabled: profileData.enabled,
+      };
+    }
+    return {
+      cpu: '',
+      gpu: '',
+      ram: '',
+      monitor: '',
+      psu: '',
+      resolution: '',
+      refreshRate: '',
+      enabled: false,
+    };
+  };
+
+  const [formData, setFormData] = useState<FormData>(getInitialFormData);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const initializedRef = useRef(false);
 
   useEffect(() => {
-    if (profileData?.profile) {
-      setFormData(prev => ({
-        ...prev,
-        cpu: profileData.profile?.cpu || '',
-        gpu: profileData.profile?.gpu || '',
-        ram: profileData.profile?.ram || '',
-        monitor: profileData.profile?.monitor || '',
-        psu: profileData.profile?.psu || '',
-        resolution: profileData.profile?.resolution || '',
-        refreshRate: profileData.profile?.refreshRate?.toString() || '',
-        enabled: profileData.enabled,
-      }));
+    if (!initializedRef.current && profileData?.profile) {
+      initializedRef.current = true;
+      setFormData(getInitialFormData());
     }
   }, [profileData]);
 
@@ -287,7 +298,7 @@ export function HardwareProfileForm() {
               aria-describedby="ram-help"
             />
             <p id="ram-help" className="mt-1 text-xs text-muted-foreground">
-              Format: "32GB DDR4-3200" oder "16GB DDR5-5600"
+              Format: &ldquo;32GB DDR4-3200&rdquo; oder &ldquo;16GB DDR5-5600&rdquo;
             </p>
           </div>
         </CardContent>

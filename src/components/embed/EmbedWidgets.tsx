@@ -538,7 +538,6 @@ function ReviewWidgetInner({ data, compact }: ReviewWidgetInnerProps) {
 
 export function ReviewEmbedWidget({ data, theme, compact }: { data: EmbedReviewData; theme: EmbedTheme; compact: boolean }) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -551,7 +550,6 @@ export function ReviewEmbedWidget({ data, theme, compact }: { data: EmbedReviewD
 
     const root = createRoot(container);
     root.render(<ReviewWidgetInner data={data} compact={compact} />);
-    setMounted(true);
 
     return () => {
       root.unmount();
@@ -651,7 +649,6 @@ function CollectionWidgetInner({ data, compact }: CollectionWidgetInnerProps) {
 
 export function CollectionEmbedWidget({ data, theme, compact }: { data: EmbedCollectionData; theme: EmbedTheme; compact: boolean }) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -664,7 +661,6 @@ export function CollectionEmbedWidget({ data, theme, compact }: { data: EmbedCol
 
     const root = createRoot(container);
     root.render(<CollectionWidgetInner data={data} compact={compact} />);
-    setMounted(true);
 
     return () => {
       root.unmount();
@@ -748,7 +744,6 @@ function SeriesWidgetInner({ data, compact }: SeriesWidgetInnerProps) {
 
 export function SeriesEmbedWidget({ data, theme, compact }: { data: EmbedSeriesData; theme: EmbedTheme; compact: boolean }) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -761,7 +756,6 @@ export function SeriesEmbedWidget({ data, theme, compact }: { data: EmbedSeriesD
 
     const root = createRoot(container);
     root.render(<SeriesWidgetInner data={data} compact={compact} />);
-    setMounted(true);
 
     return () => {
       root.unmount();

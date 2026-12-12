@@ -22,18 +22,19 @@ interface CompareButtonProps {
   className?: string;
 }
 
+function getInitialCart(): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
+}
+
 export function CompareButton({ slug, className }: CompareButtonProps) {
   const router = useRouter();
-  const [cart, setCart] = useState<string[]>([]);
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) setCart(JSON.parse(stored));
-    } catch {
-      // localStorage nicht verfügbar
-    }
-  }, []);
+  const [cart, setCart] = useState<string[]>(getInitialCart);
 
   const inCart = cart.includes(slug);
   const full = cart.length >= MAX_COMPARE && !inCart;

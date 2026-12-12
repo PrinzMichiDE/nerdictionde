@@ -18,16 +18,17 @@ export function getConsentStatus(): ConsentStatus {
 }
 
 export function CookieConsent() {
-  const [status, setStatus] = useState<ConsentStatus>(null);
+  const [status, setStatus] = useState<ConsentStatus>(() => getConsentStatus());
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const current = getConsentStatus();
-    setStatus(current);
     if (current === null) {
       // Small delay to avoid layout shift on initial load
-      setTimeout(() => setVisible(true), 500);
+      const timer = setTimeout(() => setVisible(true), 500);
+      return () => clearTimeout(timer);
     }
+    // status is already initialized via lazy initialization
   }, []);
 
   const handleAccept = () => {

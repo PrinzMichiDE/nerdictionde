@@ -7,14 +7,7 @@ import { getConsentStatus } from "./CookieConsent";
 const GA_ID = "G-G2MC0LJ614";
 
 export function GoogleAnalytics() {
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    const consent = getConsentStatus();
-    if (consent === "granted") {
-      setShouldLoad(true);
-    }
-  }, []);
+  const [shouldLoad] = useState(() => getConsentStatus() === "granted");
 
   if (!shouldLoad) {
     return null;

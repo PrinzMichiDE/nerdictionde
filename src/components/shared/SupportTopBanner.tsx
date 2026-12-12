@@ -5,16 +5,18 @@ import { X, Heart, Coffee } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
+function getInitialVisible(): boolean {
+  if (typeof window === 'undefined') return false;
+  return !localStorage.getItem("support-top-banner-dismissed");
+}
+
 export function SupportTopBanner() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(getInitialVisible);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Hydration-safe initialization, must run after SSR
     setHydrated(true);
-    const dismissed = localStorage.getItem("support-top-banner-dismissed");
-    if (!dismissed) {
-      setVisible(true);
-    }
   }, []);
 
   if (!hydrated || !visible) return null;
