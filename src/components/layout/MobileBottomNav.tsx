@@ -38,7 +38,7 @@ export function MobileBottomNav() {
                 )}
                 aria-current={isActive ? "page" : undefined}
               >
-                <Icon className={cn("size-5", isActive && "drop-shadow-[0_0_6px_hsl(var(--primary)/0.5)]")} />
+                <Icon className="size-5" />
                 {label}
               </Link>
             </li>

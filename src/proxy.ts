@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import type { NextFetchEvent, NextRequest } from 'next/server';
 import { jwtVerify } from 'jose';
+import { detectAiCrawler } from '@/lib/ai-crawlers';
+import prisma from '@/lib/prisma';
 
 const JWT_SECRET = new TextEncoder().encode(
   process.env.JWT_SECRET || "your-secret-key-change-in-production-min-32-chars"
@@ -21,8 +23,33 @@ async function verifySessionEdge(request: NextRequest): Promise<{ userId: string
   }
 }
 
-export async function proxy(request: NextRequest) {
+/**
+ * Counts one request per day, crawler and path. Hydration must never break a
+ * page, so every failure is swallowed here.
+ */
+async function recordAiCrawler(request: NextRequest): Promise<void> {
+  try {
+    const crawler = detectAiCrawler(request.headers.get('user-agent'));
+    if (!crawler) return;
+
+    const day = new Date().toISOString().slice(0, 10);
+    const path = request.nextUrl.pathname.slice(0, 512);
+
+    await prisma.$executeRaw`
+      INSERT INTO "AiCrawlerHit" ("id", "day", "bot", "path", "hits", "lastSeen")
+      VALUES (${crypto.randomUUID()}, ${day}::date, ${crawler.id}, ${path}, 1, now())
+      ON CONFLICT ("day", "bot", "path")
+      DO UPDATE SET "hits" = "AiCrawlerHit"."hits" + 1, "lastSeen" = now()
+    `;
+  } catch {
+    // Intentionally ignored: measurement is best effort.
+  }
+}
+
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname, searchParams } = request.nextUrl;
+
+  event.waitUntil?.(recordAiCrawler(request));
 
   // Protect /admin routes with token auth
   if (pathname.startsWith('/admin')) {
@@ -81,6 +108,8 @@ export const config = {
   matcher: [
     '/admin/:path*',
     '/tools/:path*',
+    // Page requests only: skip Next internals, API routes and static files.
+    '/((?!_next/|api/|.*\\.(?:png|jpe?g|gif|webp|avif|svg|ico|css|js|map|woff2?|ttf|otf)$).*)',
   ],
 };
 

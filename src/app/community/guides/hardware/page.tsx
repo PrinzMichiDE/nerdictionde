@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Monitor, ArrowRight } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { generateBreadcrumbSchema, getSiteUrl } from "@/lib/seo";
+import { ArrowLeft, ArrowRight, Monitor } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { generateBreadcrumbSchema, getSiteUrl, SITE_NAME } from "@/lib/seo";
+import prisma from "@/lib/prisma";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `Hardware Guides | Nerdiction`,
+    absolute: `Hardware Guides | ${SITE_NAME}`,
   },
   description: "PC-Builds, Kaufberatung, Komponenten und Troubleshooting.",
   alternates: {
@@ -14,66 +15,113 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HardwareGuidesPage() {
+export const dynamic = "force-dynamic";
+
+export default async function HardwareGuidesPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Startseite", url: `${getSiteUrl()}/` },
     { name: "Community", url: `${getSiteUrl()}/forum` },
     { name: "Guides & Wiki", url: `${getSiteUrl()}/community/guides` },
-    { name: "Hardware Guides", url: `${getSiteUrl()}/community/guides/hardware` },
+    {
+      name: "Hardware Guides",
+      url: `${getSiteUrl()}/community/guides/hardware`,
+    },
   ]);
 
-  const guides = [
-    { title: "Gaming-PC kaufen 2025: Der ultimative Guide", description: "So findest du den perfekten Gaming-PC für dein Budget", href: "#" },
-    { title: "Monitor kaufen: IPS, OLED oder Mini-LED?", description: "Welcher Display-Typ passt zu dir?", href: "#" },
-    { title: "Grafikkarte kaufen: AMD vs NVIDIA 2025", description: "Aktueller Vergleich für jeden Geldbeutel", href: "#" },
-  ];
+  const guides = await prisma.guide.findMany({
+    where: { type: "guide", category: "hardware", status: "published" },
+    orderBy: [{ featured: "desc" }, { publishedAt: "desc" }],
+  });
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <div className="magazine-bg" aria-hidden="true" />
-      <div className="max-w-6xl mx-auto pb-16">
-        <header className="mb-10">
-          <nav aria-label="Brotkrumen-Navigation" className="mb-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <div className="mx-auto max-w-5xl pb-16">
+        <header className="mb-10 space-y-4">
+          <nav aria-label="Brotkrumen-Navigation">
             <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-              <li><Link href="/" className="hover:text-primary">Startseite</Link></li>
+              <li>
+                <Link href="/" className="hover:text-primary">
+                  Startseite
+                </Link>
+              </li>
               <li aria-hidden="true">/</li>
-              <li><Link href="/community/guides" className="hover:text-primary">Guides & Wiki</Link></li>
+              <li>
+                <Link href="/community/guides" className="hover:text-primary">
+                  Guides & Wiki
+                </Link>
+              </li>
               <li aria-hidden="true">/</li>
               <li className="text-foreground/80">Hardware Guides</li>
             </ol>
           </nav>
-          <div className="flex items-center gap-4 mb-4">
-            <div className="size-12 rounded-xl bg-chart-1/15 flex items-center justify-center">
-              <Monitor className="size-6 text-chart-1" />
+
+          <div className="flex items-center gap-4">
+            <div className="grid size-12 place-items-center rounded-md bg-chart-1/15">
+              <Monitor className="size-6 text-chart-1" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="font-serif text-3xl md:text-4xl font-semibold tracking-tight">Hardware Guides</h1>
-              <p className="text-muted-foreground mt-1">PC-Builds, Kaufberatung & Troubleshooting</p>
+              <h1 className="font-serif text-3xl font-semibold tracking-tight md:text-4xl">
+                Hardware Guides
+              </h1>
+              <p className="mt-1 text-muted-foreground">
+                PC-Builds, Kaufberatung und Fehlersuche
+              </p>
             </div>
           </div>
-          <Link href="/community/guides" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-4" /> Zurück zu allen Guides
+
+          <Link
+            href="/community/guides"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Zurück zu allen Guides
           </Link>
         </header>
-        <div className="grid gap-4">
-          {guides.map((guide) => (
-            <Card key={guide.title} className="transition-colors hover:border-primary/40">
-              <CardContent className="p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h2 className="font-serif text-lg font-semibold mb-2">{guide.title}</h2>
-                    <p className="text-sm text-muted-foreground">{guide.description}</p>
-                  </div>
-                  <ArrowRight className="size-5 text-muted-foreground shrink-0" />
+
+        {guides.length === 0 ? (
+          <p className="rounded-lg border border-dashed border-border py-12 text-center text-muted-foreground">
+            Noch keine Hardware-Guides vorhanden.
+          </p>
+        ) : (
+          <div className="divide-y divide-border border-y border-border">
+            {guides.map((guide) => (
+              <Link
+                key={guide.id}
+                href={`/community/guides/${guide.slug}`}
+                className="group flex items-start justify-between gap-4 py-5"
+              >
+                <div>
+                  <h2 className="font-serif text-lg font-semibold text-foreground group-hover:text-primary">
+                    {guide.title}
+                  </h2>
+                  {guide.excerpt && (
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {guide.excerpt}
+                    </p>
+                  )}
                 </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-        <div className="mt-8 text-center py-12 border border-dashed border-border rounded-lg">
-          <p className="text-muted-foreground">Weitere Guides werden in Kürze hinzugefügt.</p>
-        </div>
+                <ArrowRight
+                  className="mt-1 size-5 shrink-0 text-muted-foreground"
+                  aria-hidden="true"
+                />
+              </Link>
+            ))}
+          </div>
+        )}
+
+        <Card className="mt-10 p-6">
+          <p className="text-muted-foreground">
+            Ein Thema fehlt? Stellen Sie die Frage im{" "}
+            <Link href="/forum" className="text-primary hover:underline">
+              Forum
+            </Link>
+            .
+          </p>
+        </Card>
       </div>
     </>
   );

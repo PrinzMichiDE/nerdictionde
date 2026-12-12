@@ -109,9 +109,6 @@ export function AdaptiveSummary({ review, className }: AdaptiveSummaryProps) {
         <span className="text-xs text-muted-foreground">
           Modus: {mode === "tldr" ? "Kurz" : mode === "beginner" ? "Einfach" : "Technisch"}
         </span>
-        <a href="#" className="text-xs text-primary underline-offset-4 hover:underline">
-          Vollständiger Testbericht
-        </a>
       </CardFooter>
     </Card>
   );

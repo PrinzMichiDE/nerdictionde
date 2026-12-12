@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { getSiteUrl } from "@/lib/seo";
 import prisma from "@/lib/prisma";
-import { Gamepad2, ExternalLink, Copy, Sparkles } from "lucide-react";
+import { ExternalLink, Sparkles } from "lucide-react";
 import { GameOverlayCard } from "@/components/streaming/GameOverlayCard";
 
 export const dynamic = "force-dynamic";
@@ -41,8 +40,8 @@ export default async function GameOverlaysPage() {
           Game-Overlays für OBS
         </h1>
         <p className="max-w-2xl text-muted-foreground">
-          Vollständig self-contained HTML-Overlays – keine externen Requests, keine
-          Lizenzen. Einfach als Browser-Quelle in OBS einbinden. Perfekt für
+          Die Overlays sind eigenständiges HTML, laden nichts nach und stehen
+          unter CC0. Einbinden als Browser-Quelle in OBS. Gedacht für
           &quot;Be Right Back&quot;-Szenen oder Stream-Duelle.
         </p>
       </section>

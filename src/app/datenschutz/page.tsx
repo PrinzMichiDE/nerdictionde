@@ -81,6 +81,15 @@ export default function DatenschutzPage() {
                 Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. 
                 Die Speicherung erfolgt für die Dauer von maximal 7 Tagen.
               </p>
+              <p className="text-muted-foreground leading-relaxed mt-2">
+                Für die Auswertung, wie oft KI-Assistenten und Suchcrawler die
+                Website abrufen, speichern wir zusätzlich den vom Crawler
+                übermittelten User-Agent, den angefragten Pfad und das Datum.
+                Diese Angaben werden ohne IP-Adresse und ohne Cookie zu
+                Tageswerten zusammengefasst. Rechtsgrundlage ist unser
+                berechtigtes Interesse an der Messung der Reichweite (Art. 6
+                Abs. 1 lit. f DSGVO).
+              </p>
             </div>
 
             <div>

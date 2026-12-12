@@ -110,6 +110,24 @@ Aktualisieren: `npx skills update` (Versionen stehen in `skills-lock.json`).
 - Accessibility-, UX- und Performance-Befunde aus diesen Skills nicht
   stillschweigend ignorieren; Abweichungen kurz begründen.
 
+## Regel 10 — Antislop ist Pflicht (Anti-AI-Slop)
+
+- Bei jeder Aufgabe, die UI, Webseiten, nutzer sichtbare Texte oder
+  Code-Kommentare erzeugt, ändert oder prüft, ist der Skill `antislop` (Kern)
+  verpflichtend zu laden. Nicht bei reinem Backend, Daten, Infrastruktur oder
+  reinen Tests.
+- Passende Sub-Skills mitladen: `antislop-ui` bei Interfaces/visuellem Design,
+  `antislop-copywriting` bei Prosa/Copy (zusätzlich zu `humanizer`),
+  `antislop-human` bei Accessibility/Interaktion, `antislop-layoutmobile` bei
+  Layouts, die über Breakpoints reflowen, `antislop-code` bei Code-Kommentaren,
+  `antislop-pixel` nur bei 1:1-Reproduktion oder Design-System-Extraktion.
+- `Design.md` gibt die gestalterische Richtung vor; Antislop filtert generische
+  KI-Muster, entfernt sie aber nicht die projektspezifische Absicht.
+- Vor dem Abschluss prüfen: keine generischen KI-Floskeln in UI/Copy, keine
+  dekorativen Muster ohne Informationswert, keine überflüssigen
+  Code-Kommentare, keine erfundenen Inhalte. Befunde beheben, nicht nur nennen.
+- Deutsche UI-/Inhaltstexte folgen zusätzlich Regel 2 (`humanizer`).
+
 ## Regel 5 — Scrapling nur für echte Scraping-Aufgaben
 
 - Dieses Repo ist TypeScript; Scrapling braucht Python 3.10+ und

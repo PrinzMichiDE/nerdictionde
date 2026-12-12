@@ -37,16 +37,13 @@ export function buildArticleTags(tags: string[] = [], section?: string): string[
   return articleTags.slice(0, 6);
 }
 
-function createCacheTags(params: ShareMetadataParams): string[] {
-  return [`share-meta:${params.contentType}:${params.contentId}`];
-}
-
 export const getCachedShareMetadata = unstable_cache(
   async (params: ShareMetadataParams): Promise<Metadata> => {
     return generateShareMetadata(params);
   },
   ["share-meta"],
   {
+    tags: ["share-meta"],
     revalidate: 300,
   }
 );

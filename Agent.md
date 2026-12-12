@@ -30,6 +30,7 @@ Bei **jeder** Aufgabe mit UI/UX-Bezug müssen diese Skills verwendet werden:
 - **UI bauen/ändern** (Seiten, Komponenten, Layout, States, Navigation, Formulare, Charts, Responsive, Dark Mode): `frontend-design` + `vercel-composition-patterns` + `vercel-react-best-practices`; bei Designentscheidungen zusätzlich `ui-ux-pro-max`.
 - **UI prüfen/reviewen/auditieren** (Accessibility, Usability, visuelle Qualität, Performance im Frontend): `web-design-guidelines` + `ui-ux-pro-max`; bei React/Next.js-Code zusätzlich `vercel-react-best-practices`.
 - **Neue eigenständige Marketing-/Sonderseiten**: zusätzlich `hallmark` gemäß `AGENTS.md` Regel 3. Innerhalb der App bleibt das bestehende Designsystem führend.
+- **Anti-AI-Slop (Pflicht, AGENTS.md Regel 10):** `antislop`-Kern immer laden; dazu passend `antislop-ui`, `antislop-human`, `antislop-layoutmobile`, `antislop-copywriting` und/oder `antislop-code`. `Design.md` gibt die Richtung vor, Antislop filtert generische Muster.
 
 ## Projektspezifische Leitplanken
 

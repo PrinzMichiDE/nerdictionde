@@ -2200,3 +2200,18 @@ model ShareEvent {
   @@index([createdAt])
   @@map("share_events")
 }
+
+// ============================================================================
+
+// AI crawler measurement (/mediadaten)
+model AiCrawlerHit {
+  id       String   @id @default(cuid())
+  day      DateTime @db.Date
+  bot      String
+  path     String
+  hits     Int      @default(1)
+  lastSeen DateTime @updatedAt
+
+  @@unique([day, bot, path])
+  @@index([day])
+}
