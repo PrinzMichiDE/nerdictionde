@@ -40,8 +40,8 @@ export default async function UnsubscribePage({
         Du wurdest abgemeldet
       </h1>
       <p className="mt-3 text-muted-foreground">
-        Du erhaeltst keine Newsletter-E-Mails mehr von Nerdiction.
-        Wenn du dich wieder anmelden moechtest, kannst du das jederzeit
+        Du erhältst keine Newsletter-E-Mails mehr von Nerdiction.
+        Wenn du dich wieder anmelden möchtest, kannst du das jederzeit
         auf der Startseite tun.
       </p>
       <Link

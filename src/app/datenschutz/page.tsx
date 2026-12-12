@@ -18,7 +18,7 @@ export default function DatenschutzPage() {
             <ArrowLeft className="size-4" />
           </Link>
         </Button>
-        <h1 className="text-3xl font-bold tracking-tight" style={{ overflowWrap: "break-word", minWidth: 0 }}>Datenschutzerklärung</h1>
+        <h1 className="font-serif text-3xl font-semibold tracking-tight" style={{ overflowWrap: "break-word", minWidth: 0 }}>Datenschutzerklärung</h1>
       </div>
 
       <div className="prose prose-slate dark:prose-invert max-w-none space-y-8">
