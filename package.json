@@ -31,7 +31,8 @@
     "guides:sync": "tsx scripts/generate-guides.ts",
     "test:e2e": "e2e run",
     "verify": "bash scripts/verify.sh",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:a11y": "e2e run tests/accessibility.e2e.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

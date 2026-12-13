@@ -17,6 +17,7 @@ import { ReviewProgress } from "@/components/reviews/ReviewProgress";
 import { ReviewActions } from "@/components/reviews/ReviewActions";
 import { ReviewReactions } from "@/components/reviews/ReviewReactions";
 import { AdaptiveSummary } from "@/components/reviews/adaptive-summary";
+import { QuickVerdictCard } from "@/components/reviews/QuickVerdictCard";
 import { DecisionAssistant } from "@/components/tools/decision-assistant";
 import { ProductMatcher } from "@/components/tools/product-matcher";
 import { ReadingHistoryBadge } from "@/components/reading-history/ReadingHistoryBadge";
@@ -629,6 +630,19 @@ export default async function ReviewDetailPage({
           </div>
         </div>
       </section>
+
+      {/* Quick Verdict Card (TL;DR) */}
+      <QuickVerdictCard
+        score={review.score}
+        pros={pros}
+        cons={cons}
+        verdict={
+          isEn
+            ? `${title} is ${verdictPhrase} and receives ${review.score} out of 100 points.`
+            : `${title} ist ${verdictPhrase} und erhält ${review.score} von 100 Punkten.`
+        }
+        isEn={isEn}
+      />
 
       {/* Editorial Verdict */}
       <section className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8 mt-8">

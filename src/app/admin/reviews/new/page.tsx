@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, Suspense } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -580,7 +581,7 @@ function NewReviewPageContent() {
                     <div className="grid grid-cols-3 gap-2">
                       {formData.images.map((url, i) => (
                         <div key={i} className="group relative aspect-video overflow-hidden rounded-md border">
-                          <img src={url} alt={`Bild ${i}`} className="w-full h-full object-cover" />
+                          <Image src={url} alt={`Bild ${i}`} fill className="object-cover" unoptimized />
                           <button
                             onClick={() => handleFormChange("images", formData.images.filter((_, idx) => idx !== i))}
                             className="absolute right-1 top-1 rounded-full bg-destructive p-1 text-destructive-foreground opacity-0 transition-opacity group-hover:opacity-100"
