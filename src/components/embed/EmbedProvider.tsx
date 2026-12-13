@@ -4,10 +4,7 @@
 
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { createRoot } from 'react-dom/client';
-import { ReviewEmbedWidget, CollectionEmbedWidget, SeriesEmbedWidget, EmbedSkeleton, EmbedError } from './EmbedWidgets';
-import type { EmbedWidgetProps } from '@/types/embed';
+import type { EmbedReviewData, EmbedCollectionData, EmbedSeriesData } from '@/types/embed';
 
 interface EmbedElement extends HTMLElement {
   dataset: {
@@ -18,6 +15,10 @@ interface EmbedElement extends HTMLElement {
     compact?: string;
   };
 }
+
+type EmbedData = EmbedReviewData | EmbedCollectionData | EmbedSeriesData;
+
+const initializedElements = new WeakMap<HTMLElement, true>();
 
 function getTheme(themeAttr?: string): 'auto' | 'light' | 'dark' {
   if (!themeAttr) return 'auto';
@@ -175,8 +176,8 @@ class EmbedWidget {
   private processEmbeds() {
     const elements = document.querySelectorAll('[data-nerdiction-embed]') as NodeListOf<HTMLElement>;
     elements.forEach((element) => {
-      if (!(element as any)._nerdictionInitialized) {
-        (element as any)._nerdictionInitialized = true;
+      if (!initializedElements.has(element)) {
+        initializedElements.set(element, true);
         this.renderEmbed(element);
       }
     });
@@ -255,7 +256,7 @@ class EmbedWidget {
     }
   }
 
-  private renderWidgetContent(shadow: ShadowRoot, type: string, data: any, theme: string, compact: boolean) {
+  private renderWidgetContent(shadow: ShadowRoot, type: string, data: EmbedData, theme: string, compact: boolean) {
     const container = shadow.getElementById('nerdiction-embed-root');
     if (!container) return;
 
@@ -265,22 +266,22 @@ class EmbedWidget {
     container.innerHTML = this.renderWidgetHTML(type, data, theme, compact);
   }
 
-  private renderWidgetHTML(type: string, data: any, theme: string, compact: boolean): string {
+  private renderWidgetHTML(type: string, data: EmbedData, theme: string, compact: boolean): string {
     // Simplified HTML rendering for the script bundle
     // The actual React components are in EmbedWidgets.tsx
     switch (type) {
       case 'review':
-        return this.renderReviewHTML(data, theme, compact);
+        return this.renderReviewHTML(data as EmbedReviewData, theme, compact);
       case 'collection':
-        return this.renderCollectionHTML(data, theme, compact);
+        return this.renderCollectionHTML(data as EmbedCollectionData, theme, compact);
       case 'series':
-        return this.renderSeriesHTML(data, theme, compact);
+        return this.renderSeriesHTML(data as EmbedSeriesData, theme, compact);
       default:
         return '';
     }
   }
 
-  private renderReviewHTML(data: any, theme: string, compact: boolean): string {
+  private renderReviewHTML(data: EmbedReviewData, theme: string, compact: boolean): string {
     const isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     return `
       <article class="nerdiction-embed" data-type="review">
@@ -329,7 +330,7 @@ class EmbedWidget {
     `;
   }
 
-  private renderCollectionHTML(data: any, theme: string, compact: boolean): string {
+  private renderCollectionHTML(data: EmbedCollectionData, theme: string, compact: boolean): string {
     return `
       <article class="nerdiction-embed" data-type="collection">
         ${data.coverImage ? `<img class="nerdiction-embed__cover" src="${data.coverImage}" alt="${this.escapeHtml(data.title)}" loading="lazy" />` : ''}
@@ -371,7 +372,7 @@ class EmbedWidget {
     `;
   }
 
-  private renderSeriesHTML(data: any, theme: string, compact: boolean): string {
+  private renderSeriesHTML(data: EmbedSeriesData, theme: string, compact: boolean): string {
     return `
       <article class="nerdiction-embed" data-type="series">
         ${data.coverImage ? `<img class="nerdiction-embed__cover" src="${data.coverImage}" alt="${this.escapeHtml(data.title)}" loading="lazy" />` : ''}
@@ -449,16 +450,17 @@ class EmbedWidget {
         for (const node of mutation.addedNodes) {
           if (node.nodeType === Node.ELEMENT_NODE) {
             const element = node as HTMLElement;
-            if (element.matches('[data-nerdiction-embed]') && !(element as any)._nerdictionInitialized) {
-              (element as any)._nerdictionInitialized = true;
+            if (element.matches('[data-nerdiction-embed]') && !initializedElements.has(element)) {
+              initializedElements.set(element, true);
               this.renderEmbed(element);
             }
             // Also check descendants
             const descendants = element.querySelectorAll('[data-nerdiction-embed]');
             descendants.forEach((descendant) => {
-              if (!(descendant as any)._nerdictionInitialized) {
-                (descendant as any)._nerdictionInitialized = true;
-                this.renderEmbed(descendant as HTMLElement);
+              const el = descendant as HTMLElement;
+              if (!initializedElements.has(el)) {
+                initializedElements.set(el, true);
+                this.renderEmbed(el);
               }
             });
           }
@@ -478,6 +480,12 @@ embedWidget.init();
 export { EmbedWidget };
 
 // Make globally available for debugging
+declare global {
+  interface Window {
+    NerdictionEmbed?: EmbedWidget;
+  }
+}
+
 if (typeof window !== 'undefined') {
-  (window as any).NerdictionEmbed = embedWidget;
+  window.NerdictionEmbed = embedWidget;
 }

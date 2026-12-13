@@ -7,6 +7,20 @@ const MAX_QUESTIONS = 8;
 const MIN_ANSWERS_PER_QUESTION = 2;
 const MAX_ANSWERS_PER_QUESTION = 5;
 
+interface QAGeneratedAnswer {
+  body: string;
+}
+
+interface QAGeneratedQuestion {
+  title: string;
+  body?: string;
+  answers?: QAGeneratedAnswer[];
+}
+
+interface QAGeneratedResponse {
+  questions: QAGeneratedQuestion[];
+}
+
 function randomInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
 }
@@ -137,7 +151,7 @@ export async function generateAndSaveQAForReview(
     const match = cleaned.match(/\{[\s\S]*\}/);
     const str = match ? match[0] : cleaned;
     
-    let parsed: any;
+    let parsed: QAGeneratedResponse;
     try {
       parsed = JSON.parse(str);
     } catch (error) {
@@ -152,7 +166,7 @@ export async function generateAndSaveQAForReview(
 
     // Need bot users for authors
     const totalAnswers = parsed.questions.reduce(
-      (sum: number, q: any) => sum + (Array.isArray(q.answers) ? q.answers.length : 0),
+      (sum: number, q: QAGeneratedQuestion) => sum + (Array.isArray(q.answers) ? q.answers.length : 0),
       0
     );
     const botUsers = await ensureBotUsers(Math.max(parsed.questions.length, Math.ceil(totalAnswers / 2)) + 5);

@@ -495,7 +495,7 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
             <div className="rounded-lg border border-border bg-card p-4">
               <p className="text-sm text-muted-foreground mb-4">
                 Alternative Ansicht: Globale Frequenz pro Kanal einstellen.
-                Die Einstellungen hier überschreiben die individuellen Frequenzen in Tab "Typen & Kanäle".
+                Die Einstellungen hier überschreiben die individuellen Frequenzen in Tab &quot;Typen &amp; Kanäle&quot;.
               </p>
 
               <div className="grid gap-4 md:grid-cols-3">
@@ -633,7 +633,7 @@ export function NotificationPreferencesClient({ userId, pushEnabled }: Notificat
                   <h3 className="font-medium text-lg mb-1">Keine Stummschaltungen</h3>
                   <p className="text-sm text-muted-foreground">
                     Du hast noch keine Objekte stummgeschaltet.
-                    Nutze den "Stummschalten"-Button auf Reviews, Listen, Serien oder Profilen.
+                    Nutze den &quot;Stummschalten&quot;-Button auf Reviews, Listen, Serien oder Profilen.
                   </p>
                 </div>
               ) : (

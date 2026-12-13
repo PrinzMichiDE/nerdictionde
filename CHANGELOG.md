@@ -63,6 +63,7 @@ und dieses Projekt hält sich an [Semantische Versionierung](https://semver.org/
 - **Accessibility**: `NotificationCard` in `NotificationsPage.tsx` - article mit onClick durch semantisch korrekte Link/Button-Struktur ersetzt (WCAG 2.1 AA)
 - **Newsletter Test**: Umlaut-Erwartung im Test korrigiert (`bestaetige` → `bestätige`)
 - **TypeScript no-explicit-any Bereinigung**: 7 Source-Files bereinigt (`src/app/api/share/track/route.ts`, `src/components/charts/benchmark-chart.tsx`, `src/components/profiles/PublicProfile.tsx`, `src/components/reviews/adaptive-summary.tsx`, `src/lib/forum-generation.ts`, `src/lib/image-generation.ts`, `src/lib/share-meta.ts`, `src/lib/tavily.ts`) – alle `any`-Typen durch konkrete Interfaces/Types ersetzt; `tsc --noEmit` grün
+- **TypeScript no-explicit-any Bereinigung (Batch 2)**: 6 weitere Source-Files bereinigt – `src/components/embed/EmbedModal.tsx`, `src/components/embed/EmbedProvider.tsx`, `src/components/ui/ShareButtons.tsx`, `src/lib/content-pipeline.ts`, `src/lib/qa-generation.ts`, `src/app/einstellungen/benachrichtigungen/NotificationPreferencesClient.tsx` – alle `any`-Typen durch konkrete Types/Interfaces ersetzt; `react-hooks/set-state-in-effect` Lint-Fehler in `content-pipeline.ts` durch `const` statt `let` behoben; `unstable_cache` Tags in `content-pipeline.ts` auf `Prisma.DbNull` statt `null` umgestellt
 
 ### Hinzugefügt
 

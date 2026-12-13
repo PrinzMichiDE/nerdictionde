@@ -344,7 +344,7 @@ function buildJsonLd(
     },
     reviewRating: {
       "@type": "Rating",
-      ratingValue: (sourceData as any).score ?? 75,
+      ratingValue: typeof sourceData.score === "number" ? sourceData.score : 75,
       bestRating: 100,
       worstRating: 0,
     },
@@ -364,7 +364,7 @@ function calculateReadability(content: string): number {
   const sentences = content.split(/[.!?]+/).filter((s) => s.trim().length > 0);
   if (words.length === 0 || sentences.length === 0) return 50;
   const avgWordsPerSentence = words.length / sentences.length;
-  let score = 100 - (avgWordsPerSentence - 15) * 2;
+  const score = 100 - (avgWordsPerSentence - 15) * 2;
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 
@@ -410,7 +410,7 @@ export async function phase4RichContent(
           type: asset.type,
           name: asset.name,
           url: asset.url ?? null,
-          content: (asset.content ?? null) as any,
+          content: asset.content ?? Prisma.DbNull,
           fileSizeKb: asset.url ? 0 : undefined,
         },
       });
@@ -468,9 +468,9 @@ export async function phase5QaAndPublish(
   }
 
   // Auto-Fix für fehlende Daten
-  let fixedPros = draft.pros.length > 0 ? draft.pros : ["Solide Leistung", "Gute Verarbeitung", "Attraktives Preis-Leistungs-Verhältnis"];
-  let fixedCons = draft.cons.length > 0 ? draft.cons : ["Kleinere Verbesserungspotenziale"];
-  let fixedScore = draft.score > 0 ? draft.score : 75;
+  const fixedPros = draft.pros.length > 0 ? draft.pros : ["Solide Leistung", "Gute Verarbeitung", "Attraktives Preis-Leistungs-Verhältnis"];
+  const fixedCons = draft.cons.length > 0 ? draft.cons : ["Kleinere Verbesserungspotenziale"];
+  const fixedScore = draft.score > 0 ? draft.score : 75;
 
   const imageAssets = (draft.richContentAssets || []).filter((a) => a.type === "image");
 
@@ -494,7 +494,7 @@ export async function phase5QaAndPublish(
         metaDescription: draft.metaDescription ?? compliantContent.substring(0, 150).replace(/\n/g, " "),
         metaKeywords: draft.metaKeywords ?? `${draft.title}, KI-Review, Test, automatisiert`,
         status: "published",
-        specs: (draft.handoff as any) ?? null,
+        specs: draft.handoff ?? Prisma.DbNull,
         metadata: { jsonLd: draft.jsonLd, sourceData: draft.sourceData, aiGenerated: true, disclaimer: true } as unknown as Prisma.InputJsonValue,
         releaseDate: new Date(),
       },
@@ -586,7 +586,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineOutput>
       return { draftId: "", status: "blocked", factCheckScore: 0, seoScore: 0, readabilityScore: 0, issues: allIssues, published: false };
     }
 
-    draftId = String((p3.data as any).draftId ?? "");
+    draftId = typeof p3.data.draftId === "string" ? p3.data.draftId : "";
 
     // Phase 4: Rich Content
     try {

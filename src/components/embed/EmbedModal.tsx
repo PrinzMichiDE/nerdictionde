@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Copy, Check, ExternalLink, Code2, Palette, Shield, Minimize2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import type { EmbedType, EmbedTheme } from '@/types/embed';
+import type { EmbedType, EmbedTheme, EmbedData } from '@/types/embed';
 
 interface EmbedModalProps {
   type: EmbedType;
@@ -202,7 +202,7 @@ function EmbedPreview({
   compact: boolean;
   coverImage?: string | null;
 }) {
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<EmbedData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -280,12 +280,18 @@ function EmbedPreview({
     containerStyle.maxWidth = '100%';
   }
 
+  const isReview = data.type === 'review';
+  const isCollection = data.type === 'collection';
+  const isSeries = data.type === 'series';
+
+  const coverAlt = isReview && data.coverAlt ? data.coverAlt : data.title;
+
   return (
     <div style={containerStyle} data-theme={theme} data-compact={compact ? 'true' : 'false'}>
       {data.coverImage && (
         <img
           src={data.coverImage}
-          alt={data.coverAlt || data.title}
+          alt={coverAlt}
           style={{
             width: '100%',
             aspectRatio: '16/9',
@@ -300,27 +306,41 @@ function EmbedPreview({
             {data.title}
           </h1>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', fontSize: '12px', color: isDark ? '#94a3b8' : '#64748b' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '9999px', fontWeight: 600, fontSize: '12px', background: '#3b82f6', color: 'white' }}>
-              {data.score?.toFixed(1) ?? data.score?.toFixed(1)}
-            </span>
+            {isReview && (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '9999px', fontWeight: 600, fontSize: '12px', background: '#3b82f6', color: 'white' }}>
+                {data.score?.toFixed(1)}
+              </span>
+            )}
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 500, background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#94a3b8' : '#64748b', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}` }}>
-              {data.categoryLabel ?? data.type === 'collection' ? `${data.itemCount} Einträge` : data.type === 'series' ? `${data.partCount} Teile` : ''}
+              {isReview
+                ? data.categoryLabel
+                : isCollection
+                ? `${data.itemCount} Einträge`
+                : isSeries
+                ? `${data.partCount} Teile`
+                : ''}
             </span>
           </div>
         </div>
-        {data.excerpt && (
+        {isReview && data.excerpt && (
           <p style={{ fontSize: '14px', lineHeight: 1.5, color: isDark ? '#94a3b8' : '#64748b', margin: 0, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
             {data.excerpt}
           </p>
         )}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '12px', borderTop: `1px solid ${isDark ? '#334155' : '#e2e8f0'}` }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: isDark ? '#94a3b8' : '#64748b' }}>
-            {data.owner?.avatar && (
+            {(isCollection || isSeries) && data.owner?.avatar && (
               <img src={data.owner.avatar} alt="" aria-hidden="true" style={{ width: '24px', height: '24px', borderRadius: '50%', objectFit: 'cover', background: isDark ? '#1e293b' : '#f8fafc' }} />
             )}
             <span>
-              {data.type === 'collection' ? 'Kuratiert von ' : 'Von '}
-              <strong>{data.owner?.displayName || data.owner?.username || data.author?.displayName || data.author?.username || 'Nerdiction'}</strong>
+              {isCollection ? 'Kuratiert von ' : 'Von '}
+              <strong>
+                {(isCollection || isSeries) && data.owner
+                  ? data.owner.displayName || data.owner.username
+                  : isReview && data.author
+                  ? data.author.displayName || data.author.username
+                  : 'Nerdiction'}
+              </strong>
             </span>
           </div>
           <a
@@ -341,7 +361,7 @@ function EmbedPreview({
               textDecoration: 'none',
             }}
           >
-            {data.type === 'collection' ? 'Liste ansehen' : data.type === 'series' ? 'Serie ansehen' : 'Auf nerdiction.de lesen'}
+            {isCollection ? 'Liste ansehen' : isSeries ? 'Serie ansehen' : 'Auf nerdiction.de lesen'}
             <svg style={{ width: '14px', height: '14px' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
               <polyline points="15 3 21 3 21 9"></polyline>

@@ -30,8 +30,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/toast";
-import { buildShareUrls, getPlatformDisplayName, getPlatformIcon } from "@/lib/share-urls";
-import type { SharePlatform } from "@prisma/client";
+import { buildShareUrls, getPlatformDisplayName, getPlatformIcon, type ShareUrlParams } from "@/lib/share-urls";
+import type { SharePlatform, ShareContentType } from "@prisma/client";
 import { cn } from "@/lib/utils";
 import { FEATURE_SOCIAL_SHARING, FEATURE_SHARE_TRACKING } from "@/lib/feature-flags";
 
@@ -133,8 +133,17 @@ export function ShareButtons({
     setLoadingPlatform(platform);
 
     try {
-      const params = { contentType, contentId, title, description, url: fullUrl, image, author, tags: [] };
-      const urls = buildShareUrls(params as any);
+      const params: ShareUrlParams = {
+        contentType: contentType.toUpperCase() as ShareContentType,
+        contentId,
+        title,
+        description,
+        url: fullUrl,
+        image,
+        author,
+        tags: [],
+      };
+      const urls = buildShareUrls(params);
 
       let shareUrl = urls[platform.toLowerCase() as keyof typeof urls];
 
@@ -173,8 +182,17 @@ export function ShareButtons({
   };
 
   const handleMastodonOpen = () => {
-    const params = { contentType, contentId, title, description, url: fullUrl, image, author, tags: [] };
-    const urls = buildShareUrls(params as any);
+    const params: ShareUrlParams = {
+      contentType: contentType.toUpperCase() as ShareContentType,
+      contentId,
+      title,
+      description,
+      url: fullUrl,
+      image,
+      author,
+      tags: [],
+    };
+    const urls = buildShareUrls(params);
     const mastodonUrl = `https://${mastodonInstance}/share?text=${encodeURIComponent(urls.mastodon)}`;
     setPendingMastodonUrl(mastodonUrl);
     setShowMastodonDialog(true);
