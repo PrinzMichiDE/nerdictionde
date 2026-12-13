@@ -1,10 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateForumThreads, generateForumCommentsForThread, bumpViewCounts } from "@/lib/forum-generation";
 import prisma from "@/lib/prisma";
+import { isForumAutoGenerationEnabled } from "@/lib/feature-flags";
 
 const CRON_SECRET = process.env.CRON_SECRET;
 
+// Configurable via env vars
+const THREADS_PER_CATEGORY = parseInt(process.env.FORUM_THREADS_PER_DAY || "5", 10);
+const COMMENTS_PER_LOW_ACTIVITY_THREAD = parseInt(process.env.FORUM_COMMENTS_PER_THREAD || "5", 10);
+const LOW_ACTIVITY_THRESHOLD = parseInt(process.env.FORUM_LOW_ACTIVITY_THRESHOLD || "10", 10);
+const LOW_ACTIVITY_THREADS_TO_BOOST = parseInt(process.env.FORUM_BOOST_THREADS || "3", 10);
+
 export async function POST(req: NextRequest) {
+  if (!isForumAutoGenerationEnabled()) {
+    return NextResponse.json({ message: "Forum auto-generation disabled via feature flag" }, { status: 200 });
+  }
+
   if (CRON_SECRET) {
     const authHeader = req.headers.get("authorization");
     if (authHeader !== `Bearer ${CRON_SECRET}`) {
@@ -21,19 +32,21 @@ export async function POST(req: NextRequest) {
     let commentsAdded = 0;
 
     try {
-      const gen = await generateForumThreads(category, 3);
+      // Generate new threads
+      const gen = await generateForumThreads(category, THREADS_PER_CATEGORY);
       created = gen.created;
       errors.push(...gen.errors);
 
+      // Boost low-activity threads with new comments
       const lowActivityThreads = await prisma.forumThread.findMany({
-        where: { category, commentCount: { lt: 15 } },
+        where: { category, commentCount: { lt: LOW_ACTIVITY_THRESHOLD } },
         orderBy: { lastActivityAt: "desc" },
-        take: 3,
+        take: LOW_ACTIVITY_THREADS_TO_BOOST,
       });
 
       for (const thread of lowActivityThreads) {
         try {
-          const needed = Math.max(3, 12 - thread.commentCount);
+          const needed = Math.max(COMMENTS_PER_LOW_ACTIVITY_THREAD, LOW_ACTIVITY_THRESHOLD - thread.commentCount);
           const res = await generateForumCommentsForThread(thread.id, needed);
           commentsAdded += res.created;
         } catch (e) {
@@ -55,5 +68,6 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({
     message: `${totalCreated} neue Threads, ${totalComments} neue Kommentare, ${viewsUpdated} Views aktualisiert`,
     results,
+    config: { THREADS_PER_CATEGORY, COMMENTS_PER_LOW_ACTIVITY_THREAD, LOW_ACTIVITY_THRESHOLD, LOW_ACTIVITY_THREADS_TO_BOOST },
   });
 }

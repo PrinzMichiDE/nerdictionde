@@ -17,6 +17,7 @@ export const FEATURE_SOCIAL_SHARING = process.env.FEATURE_SOCIAL_SHARING !== 'fa
 export const FEATURE_SHARE_TRACKING = process.env.FEATURE_SHARE_TRACKING !== 'false';
 export const FEATURE_USER_SERIES = process.env.FEATURE_USER_SERIES !== 'false';
 export const FEATURE_REVIEW_EMBED = process.env.FEATURE_REVIEW_EMBED !== 'false';
+export const FEATURE_FORUM_AUTO_GENERATION = process.env.FEATURE_FORUM_AUTO_GENERATION !== 'false';
 export const FEATURE_ENHANCED_NOTIFICATION_PREFS = process.env.FEATURE_ENHANCED_NOTIFICATION_PREFS !== 'false';
 export const FEATURE_NOTIFICATION_DIGEST = process.env.FEATURE_NOTIFICATION_DIGEST !== 'false';
 export const FEATURE_PUSH_NOTIFICATIONS = process.env.FEATURE_PUSH_NOTIFICATIONS === 'true';
@@ -39,6 +40,7 @@ export const featureFlags = {
   get shareTracking() { return FEATURE_SHARE_TRACKING; },
   get userSeries() { return FEATURE_USER_SERIES; },
   get reviewEmbed() { return FEATURE_REVIEW_EMBED; },
+  get forumAutoGeneration() { return FEATURE_FORUM_AUTO_GENERATION; },
   get enhancedNotificationPrefs() { return FEATURE_ENHANCED_NOTIFICATION_PREFS; },
   get notificationDigest() { return FEATURE_NOTIFICATION_DIGEST; },
   get pushNotifications() { return FEATURE_PUSH_NOTIFICATIONS; },
@@ -64,4 +66,8 @@ export function isNotificationMutesEnabled() {
 
 export function isReviewEmbedEnabled() {
   return FEATURE_REVIEW_EMBED;
+}
+
+export function isForumAutoGenerationEnabled() {
+  return FEATURE_FORUM_AUTO_GENERATION;
 }
