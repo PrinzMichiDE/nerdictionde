@@ -7,6 +7,7 @@ import { ThemeInitScript } from "@/app/theme-init-script";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { GoogleAnalytics } from "@/components/consent/GoogleAnalytics";
+import { OnboardingProvider } from "@/components/onboarding/OnboardingProvider";
 import {
   generateOrganizationSchema,
   generateWebsiteSchema,
@@ -128,6 +129,7 @@ export default function RootLayout({
         <ServiceWorkerRegister />
         <GoogleAnalytics />
         <CookieConsent />
+        <OnboardingProvider />
       </body>
     </html>
   );
