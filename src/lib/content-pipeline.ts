@@ -161,12 +161,14 @@ export async function phase3Generation(
       factChecks,
     });
     handoffs.push(a1);
+    issues.push(...a1.issues);
 
     const a2 = await runAgent("A2 Analyst", {
       task: "Bewerte Produkt, ziehe Vergleiche zu Konkurrenten, definiere Zielgruppen und Preis-Leistungs-Einstufung",
       input: a1.output,
     });
     handoffs.push(a2);
+    issues.push(...a2.issues);
 
     const a3 = await runAgent("A3 Redaktion", {
       task: "Schreibe deutschen Fließtext, Einsteiger- und Profi-Zusammenfassung, automatisches TL;DR, Pros/Cons, Gesamt-Score (0-100)",
@@ -174,6 +176,7 @@ export async function phase3Generation(
       language: "de-DE",
     });
     handoffs.push(a3);
+    issues.push(...a3.issues);
 
     const title = String(a3.output.title ?? inputProductName(sourceData));
     const slug = generateSlug(title);
@@ -213,6 +216,13 @@ export async function phase3Generation(
       input: a3.output,
     });
     handoffs.push(a5);
+    issues.push(...a5.issues);
+
+    // Wenn kritische Issues von A3 (Content-Agent) vorliegen, blockieren
+    const criticalA3Issues = a3.issues.filter(i => 
+      i.includes("Content zu kurz") || i.includes("Generischer Platzhalter") || i.includes("Titel fehlt") || i.includes("Ungültiger Score")
+    );
+    const status = criticalA3Issues.length > 0 ? "blocked" : "ok";
 
     const draft = await prisma.articleDraft.create({
       data: {
@@ -229,7 +239,7 @@ export async function phase3Generation(
         factCheckScore: 100,
         readabilityScore: 65,
         seoScore: 85,
-        status: "fact_checked",
+        status: status === "blocked" ? "needs_revision" : "fact_checked",
         handoff: { agents: handoffs } as unknown as Prisma.InputJsonValue,
         sourceData: sourceData as Prisma.InputJsonValue,
       },
@@ -237,7 +247,7 @@ export async function phase3Generation(
 
     return {
       phase: "generation",
-      status: "ok",
+      status,
       data: { draftId: draft.id, title, slug, handoffs },
       issues,
       retryCount: 0,
@@ -260,13 +270,14 @@ export async function phase3Generation(
           factCheckScore: 100,
           readabilityScore: 65,
           seoScore: 85,
-          status: "fact_checked",
+          status: "needs_revision",
           sourceData: sourceData as Prisma.InputJsonValue,
         },
       });
+      issues.push(`Generations-Fehler (Fallback genutzt): ${error instanceof Error ? error.message : String(error)}`);
       return {
         phase: "generation",
-        status: "ok",
+        status: "blocked",
         data: { draftId: draft.id, title, slug },
         issues,
         retryCount: 0,
@@ -310,13 +321,14 @@ Input-Daten: ${JSON.stringify(params.input)}
 ${params.factChecks ? `\nFact-Check-Ergebnisse: ${JSON.stringify(params.factChecks)}\n` : ""}
 
 Antworte NUR mit einem JSON-Objekt. Keine Erklärung, kein Markdown-Codeblock.
+Struktur für "issues": string[] - liste Probleme, die du im Input oder deiner Ausgabe erkennst (leer wenn alles ok).
 `;
 
     const response = await openai.chat.completions.create({
       model: OPENAI_MODEL,
       messages: [{ role: "user", content: prompt }],
       response_format: { type: "json_object" },
-      max_tokens: 1500,
+      max_tokens: 2000,
       temperature: 0.3,
     });
 
@@ -324,10 +336,89 @@ Antworte NUR mit einem JSON-Objekt. Keine Erklärung, kein Markdown-Codeblock.
     const cleaned = raw.replace(/^```json\s*/i, "").replace(/\s*```$/i, "");
     const output = JSON.parse(cleaned);
 
+    // Validierung: Prüfe auf leere/platzhalterhafte Ausgaben
+    const validationIssues = validateAgentOutput(name, output, params.input);
+    issues.push(...validationIssues);
+
+    // Falls der Agent selbst issues zurückgibt, übernehme sie
+    if (Array.isArray(output.issues)) {
+      issues.push(...output.issues.map((i: unknown) => String(i)));
+    }
+
     return { agent: name, output, issues };
   } catch (error) {
+    issues.push(`${name}-Fehler: ${error instanceof Error ? error.message : String(error)}`);
     return { agent: name, output: {}, issues };
   }
+}
+
+function validateAgentOutput(agentName: string, output: Record<string, unknown>, input: Record<string, unknown>): string[] {
+  const issues: string[] = [];
+
+  if (!output || Object.keys(output).length === 0) {
+    issues.push(`${agentName}: Leere Ausgabe erhalten`);
+    return issues;
+  }
+
+  switch (agentName) {
+    case "A1 Data Extraction":
+      // A1 sollte specs, price, benchmarks, pros, cons extrahieren
+      if (!output.specs || Object.keys(output.specs as object).length === 0) {
+        issues.push("A1: Keine Specs extrahiert");
+      }
+      if (!output.price && input.category !== "game") {
+        issues.push("A1: Kein Preis gefunden");
+      }
+      break;
+
+    case "A2 Analyst":
+      // A2 sollte Bewertung, Vergleiche, Zielgruppe, Preis-Leistung liefern
+      if (!output.analysis || String(output.analysis).length < 50) {
+        issues.push("A2: Analyse zu kurz oder fehlend");
+      }
+      if (!output.targetAudience) {
+        issues.push("A2: Zielgruppe nicht definiert");
+      }
+      if (typeof output.valueRating !== "number" || output.valueRating < 0 || output.valueRating > 100) {
+        issues.push("A2: Ungültige oder fehlende Preis-Leistungs-Bewertung");
+      }
+      break;
+
+    case "A3 Redaktion":
+      // A3 sollte title, content, pros, cons, score liefern
+      if (!output.title || String(output.title).length < 5) {
+        issues.push("A3: Titel fehlt oder zu kurz");
+      }
+      if (!output.content || String(output.content).length < 200) {
+        issues.push("A3: Content zu kurz (< 200 Zeichen)");
+      }
+      if (!Array.isArray(output.pros) || output.pros.length === 0) {
+        issues.push("A3: Keine Pros geliefert");
+      }
+      if (!Array.isArray(output.cons) || output.cons.length === 0) {
+        issues.push("A3: Keine Cons geliefert");
+      }
+      if (typeof output.score !== "number" || output.score < 0 || output.score > 100) {
+        issues.push("A3: Ungültiger Score (0-100 erwartet)");
+      }
+      // Prüfe auf generische Platzhalter-Texte
+      const contentStr = String(output.content ?? "");
+      if (contentStr.includes("lässt sich im direkten Praxistest gut einordnen") ||
+          contentStr.includes("solides Fundament") ||
+          contentStr.includes("Kleine Feinheiten fallen erst nach längerer Nutzung")) {
+        issues.push("A3: Generischer Platzhalter-Text erkannt (Fallback-Content)");
+      }
+      break;
+
+    case "A5 Design/Layout":
+      // A5 sollte Infografik-Pläne, Alt-Texte, Bildplatzierungen liefern
+      if (!output.visuals || !Array.isArray(output.visuals) || output.visuals.length === 0) {
+        issues.push("A5: Keine visuellen Elemente geplant");
+      }
+      break;
+  }
+
+  return issues;
 }
 
 function buildJsonLd(
