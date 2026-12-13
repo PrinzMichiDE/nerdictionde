@@ -545,10 +545,6 @@ function ReviewCardPreview({
               </span>
             </div>
           )}
-          <div
-            className="cat-bar"
-            style={{ "--cat": style.color } as React.CSSProperties}
-          />
           <span
             className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary text-primary-foreground text-xs font-semibold"
             style={{ background: style.color }}

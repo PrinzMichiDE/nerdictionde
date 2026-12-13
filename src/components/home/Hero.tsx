@@ -17,10 +17,6 @@ export function Hero({ latest, stats }: HeroProps) {
   return (
     <section className="magazine-hero magazine-section relative" aria-labelledby="hero-title">
       <div className="magazine-hero-content">
-        <span className="magazine-hero-badge">
-          <span className="kicker-line" aria-hidden="true"></span>
-          Editorial
-        </span>
         <h1 id="hero-title" className="magazine-hero-title text-balance">
           Ehrliche Produkttests.<br className="hidden md:block" />
           <span className="block md:inline">Ohne bezahlte Platzierungen.</span>

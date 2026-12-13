@@ -26,7 +26,6 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
           <ReadingProgressBar />
           <SupportTopBanner />
           <Header />
-          <div className="page-noise noise" aria-hidden="true" />
         </>
       )}
       <main
