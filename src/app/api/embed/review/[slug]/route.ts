@@ -23,7 +23,14 @@ export async function GET(
     return errorResponse('Invalid slug', 400);
   }
 
-  const data = await getEmbedReviewData(slug);
+  let data;
+  try {
+    data = await getEmbedReviewData(slug);
+  } catch (error) {
+    console.error('Embed review data fetch error:', error);
+    return errorResponse('Failed to fetch review data', 500);
+  }
+
   if (!data) {
     return errorResponse('Review not found', 404);
   }

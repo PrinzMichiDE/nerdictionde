@@ -23,7 +23,14 @@ export async function GET(
     return errorResponse('Invalid slug', 400);
   }
 
-  const data = await getEmbedSeriesData(slug);
+  let data;
+  try {
+    data = await getEmbedSeriesData(slug);
+  } catch (error) {
+    console.error('Embed series data fetch error:', error);
+    return errorResponse('Failed to fetch series data', 500);
+  }
+
   if (!data) {
     return errorResponse('Series not found', 404);
   }

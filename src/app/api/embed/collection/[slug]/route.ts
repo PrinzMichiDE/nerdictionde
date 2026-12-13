@@ -23,7 +23,14 @@ export async function GET(
     return errorResponse('Invalid slug', 400);
   }
 
-  const data = await getEmbedCollectionData(slug);
+  let data;
+  try {
+    data = await getEmbedCollectionData(slug);
+  } catch (error) {
+    console.error('Embed collection data fetch error:', error);
+    return errorResponse('Failed to fetch collection data', 500);
+  }
+
   if (!data) {
     return errorResponse('Collection not found', 404);
   }

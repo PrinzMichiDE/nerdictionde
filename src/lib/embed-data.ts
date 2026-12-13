@@ -99,7 +99,7 @@ const getCachedReviewEmbedData = unstable_cache(
     };
   },
   ['embed-review'],
-  { revalidate: EMBED_CACHE_TTL, tags: ['embed-review'] }
+  { revalidate: EMBED_CACHE_TTL }
 );
 
 export async function getEmbedReviewData(slug: string): Promise<EmbedReviewData | null> {
@@ -173,7 +173,7 @@ const getCachedCollectionEmbedData = unstable_cache(
     };
   },
   ['embed-collection'],
-  { revalidate: EMBED_CACHE_TTL, tags: ['embed-collection'] }
+  { revalidate: EMBED_CACHE_TTL }
 );
 
 export async function getEmbedCollectionData(slug: string): Promise<EmbedCollectionData | null> {
@@ -243,7 +243,7 @@ const getCachedSeriesEmbedData = unstable_cache(
     };
   },
   ['embed-series'],
-  { revalidate: EMBED_CACHE_TTL, tags: ['embed-series'] }
+  { revalidate: EMBED_CACHE_TTL }
 );
 
 export async function getEmbedSeriesData(slug: string): Promise<EmbedSeriesData | null> {

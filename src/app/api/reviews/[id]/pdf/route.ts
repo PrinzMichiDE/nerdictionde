@@ -25,7 +25,20 @@ export async function GET(
     }
 
     const siteUrl = getSiteUrl();
-    const pdfBuffer = await renderReviewPdfToBuffer(review, isEn, siteUrl);
+    let pdfBuffer: Buffer;
+    try {
+      pdfBuffer = await renderReviewPdfToBuffer(review, isEn, siteUrl);
+    } catch (pdfError) {
+      console.error("PDF render error (review:", review.slug, "):", pdfError);
+      // Try fallback without images
+      const reviewWithoutImages = { ...review, images: [] };
+      try {
+        pdfBuffer = await renderReviewPdfToBuffer(reviewWithoutImages, isEn, siteUrl);
+      } catch (fallbackError) {
+        console.error("PDF fallback render error:", fallbackError);
+        throw pdfError; // Throw original error
+      }
+    }
 
     const filename = `${sanitizeFilename(review.slug)}-review.pdf`;
 

@@ -12,15 +12,15 @@ describe("initiateTwitchOAuth redirect_uri", () => {
     delete process.env.TWITCH_REDIRECT_URI;
   });
 
-  it("nutzt die Origin des lokalen Aufrufs, auch wenn die Prod-URI gesetzt ist", () => {
+  it("bevorzugt TWITCH_REDIRECT_URI wenn gesetzt, auch bei lokalem Request", () => {
     process.env.TWITCH_REDIRECT_URI = "https://www.nerdiction.de/api/auth/twitch/callback";
     const request = new NextRequest("http://localhost:3000/api/auth/twitch/login");
     expect(redirectUriOf(initiateTwitchOAuth(request))).toBe(
-      "http://localhost:3000/api/auth/twitch/callback"
+      "https://www.nerdiction.de/api/auth/twitch/callback"
     );
   });
 
-  it("nutzt die Origin des Prod-Aufrufs", () => {
+  it("fällt auf Request-Origin zurück, wenn TWITCH_REDIRECT_URI nicht gesetzt ist", () => {
     const request = new NextRequest("https://www.nerdiction.de/api/auth/twitch/login");
     expect(redirectUriOf(initiateTwitchOAuth(request))).toBe(
       "https://www.nerdiction.de/api/auth/twitch/callback"
@@ -32,5 +32,13 @@ describe("initiateTwitchOAuth redirect_uri", () => {
     expect(redirectUriOf(initiateTwitchOAuth())).toBe(
       "https://www.nerdiction.de/api/auth/twitch/callback"
     );
+  });
+
+  it("nutzt Base-URL-Fallback ohne Request und ohne TWITCH_REDIRECT_URI", () => {
+    process.env.NEXT_PUBLIC_BASE_URL = "http://localhost:3000";
+    expect(redirectUriOf(initiateTwitchOAuth())).toBe(
+      "http://localhost:3000/api/auth/twitch/callback"
+    );
+    delete process.env.NEXT_PUBLIC_BASE_URL;
   });
 });

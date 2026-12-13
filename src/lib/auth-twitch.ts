@@ -104,14 +104,17 @@ export async function requireTwitchAuth(
   return { userId: session.userId };
 }
 
-// Redirect URI von der aufgerufenen Domain ableiten, sonst schickt ein lokaler
-// Aufruf die Prod-URI (oder umgekehrt) und Twitch antwortet mit redirect_mismatch.
+// Redirect URI: TWITCH_REDIRECT_URI hat Vorrang (Source of Truth).
+// Nur wenn nicht gesetzt, fällt man auf die Request-Origin zurück (lokaler Dev-Fallback).
 function getRedirectUri(request?: NextRequest): string {
+  if (process.env.TWITCH_REDIRECT_URI) {
+    return process.env.TWITCH_REDIRECT_URI;
+  }
   if (request) {
     return `${new URL(request.url).origin}/api/auth/twitch/callback`;
   }
   const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
-  return process.env.TWITCH_REDIRECT_URI || `${baseUrl}/api/auth/twitch/callback`;
+  return `${baseUrl}/api/auth/twitch/callback`;
 }
 
 /**
