@@ -353,14 +353,22 @@ export function CommentSection({ reviewId, initialComments }: CommentSectionProp
 
             {replyingTo === comment.id && (
               <div className="mt-3 space-y-2 pl-6 border-l-2 border-primary/20">
+                <label htmlFor={`reply-text-${comment.id}`} className="sr-only">
+                  Deine Antwort
+                </label>
                 <Textarea
+                  id={`reply-text-${comment.id}`}
                   placeholder="Schreibe deine Antwort..."
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   className="rounded-sm h-20"
                   disabled={isReplying}
                 />
+                <label htmlFor={`reply-author-${comment.id}`} className="sr-only">
+                  Name (optional)
+                </label>
                 <Input
+                  id={`reply-author-${comment.id}`}
                   placeholder="Name (optional)"
                   value={replyAuthor}
                   onChange={(e) => setReplyAuthor(e.target.value)}
@@ -437,14 +445,22 @@ export function CommentSection({ reviewId, initialComments }: CommentSectionProp
       </div>
 
       <div className="space-y-4 bg-card border border-border p-6 rounded-md">
+        <label htmlFor="comment-text" className="sr-only">
+          Dein Kommentar
+        </label>
         <Textarea
+          id="comment-text"
           placeholder="Teile deine Meinung zu diesem Test..."
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           className="rounded-sm h-24"
           disabled={isSubmitting}
         />
+        <label htmlFor="comment-author" className="sr-only">
+          Name (optional)
+        </label>
         <Input
+          id="comment-author"
           placeholder="Name (optional)"
           value={authorName}
           onChange={(e) => setAuthorName(e.target.value)}

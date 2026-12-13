@@ -54,7 +54,7 @@ export function Footer() {
 
           {/* Navigation */}
           <nav className="magazine-footer-column" aria-label="Navigation">
-            <h3 className="magazine-footer-column-title">Navigation</h3>
+            <h2 className="magazine-footer-column-title">Navigation</h2>
             {navigationLinks.map((link) => (
               <Link key={link.href} href={link.href} className="magazine-footer-link">
                 {link.label}
@@ -64,7 +64,7 @@ export function Footer() {
 
           {/* Kategorien */}
           <nav className="magazine-footer-column" aria-label="Kategorien">
-            <h3 className="magazine-footer-column-title">Kategorien</h3>
+            <h2 className="magazine-footer-column-title">Kategorien</h2>
             {categoryLinks.map((link) => (
               <Link key={link.href} href={link.href} className="magazine-footer-link">
                 {link.label}
@@ -74,7 +74,7 @@ export function Footer() {
 
           {/* Community & Mehr */}
           <nav className="magazine-footer-column" aria-label="Community & Mehr">
-            <h3 className="magazine-footer-column-title">Community</h3>
+            <h2 className="magazine-footer-column-title">Community</h2>
             <Link href="/forum" className="magazine-footer-link">Forum</Link>
             <Link href="/community/guides" className="magazine-footer-link">Guides & Wiki</Link>
             <Link href="/listen" className="magazine-footer-link">Listen</Link>
@@ -83,7 +83,7 @@ export function Footer() {
 
           {/* Business & Rechtliches */}
           <nav className="magazine-footer-column" aria-label="Business & Rechtliches">
-            <h3 className="magazine-footer-column-title">Business & Rechtliches</h3>
+            <h2 className="magazine-footer-column-title">Business & Rechtliches</h2>
             {businessLinks.map((link) => (
               <Link key={link.href} href={link.href} className="magazine-footer-link">
                 {link.label}

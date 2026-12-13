@@ -1,6 +1,6 @@
 export default function SeriesLoading() {
   return (
-    <main className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8">
       <div className="max-w-2xl mx-auto">
         <div className="h-8 w-1/3 bg-muted animate-pulse rounded mb-2" />
         <div className="h-4 w-1/2 bg-muted animate-pulse rounded mb-8" />
@@ -18,6 +18,6 @@ export default function SeriesLoading() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

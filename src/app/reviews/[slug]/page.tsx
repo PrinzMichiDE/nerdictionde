@@ -488,6 +488,11 @@ export default async function ReviewDetailPage({
         {children}
       </td>
     ),
+    h1: ({ children, ...rest }: { children?: React.ReactNode } & Record<string, unknown>) => (
+      <h2 className="font-serif text-2xl md:text-3xl font-semibold tracking-tight mt-14 mb-6 scroll-mt-24" {...rest}>
+        {children}
+      </h2>
+    ),
     h2: ({ children, ...rest }: { children?: React.ReactNode } & Record<string, unknown>) => (
       <h2 className="font-serif text-2xl md:text-3xl font-semibold tracking-tight mt-14 mb-6 scroll-mt-24" {...rest}>
         {children}

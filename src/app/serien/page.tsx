@@ -9,7 +9,7 @@ import { FEATURE_USER_SERIES } from "@/lib/feature-flags";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Review-Serien | Nerdiction",
+  title: "Review-Serien",
   description: "Entdecke kuratierte Review-Serien zu Spielen, DLCs, Staffeln und Franchises. Alle Teile auf einen Blick mit Scores, Release-Daten und Navigation.",
 };
 
@@ -44,9 +44,9 @@ export default async function SeriesPage({
   const showUserSeriesFilter = FEATURE_USER_SERIES;
 
   return (
-    <main className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">Review-Serien</h1>
+        <h1 className="font-serif text-3xl font-semibold tracking-tight">Review-Serien</h1>
         <p className="mt-2 text-muted-foreground">
           Kuratierte Zusammenstellungen zu Franchises, DLC-Reihen und Staffeln.
           {series.length === 0 && " Noch keine Serien vorhanden."}
@@ -106,6 +106,6 @@ export default async function SeriesPage({
         nextCursor={nextCursor}
         currentParams={{ q, sort, order, type }}
       />
-    </main>
+    </div>
   );
 }

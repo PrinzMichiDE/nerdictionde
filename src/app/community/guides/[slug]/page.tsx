@@ -152,6 +152,9 @@ export default async function GuideDetailPage({
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           rehypePlugins={[[rehypeSlugCustomId, { enableCustomId: true }]]}
+          components={{
+            h1: ({ children, ...rest }) => <h2 {...rest}>{children}</h2>,
+          }}
         >
           {content}
         </ReactMarkdown>
