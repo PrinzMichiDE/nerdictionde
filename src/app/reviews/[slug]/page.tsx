@@ -891,7 +891,7 @@ export default async function ReviewDetailPage({
             </div>
           )}
 
-          <DealsWidget deals={deals} priceHistory={priceHistory} />
+          <DealsWidget deals={deals} priceHistory={priceHistory} reviewId={review.id} />
 
           <UserRatingSection
             reviewId={review.id}
