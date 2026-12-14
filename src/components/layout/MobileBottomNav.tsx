@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Star, Wrench, MessageSquare, User } from "lucide-react";
+import { Home, Star, Trophy, Wrench, MessageSquare, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/", label: "Home", icon: Home },
   { href: "/reviews", label: "Reviews", icon: Star },
+  { href: "/best-of", label: "Besten", icon: Trophy },
   { href: "/tools", label: "Tools", icon: Wrench },
   { href: "/forum", label: "Forum", icon: MessageSquare },
   { href: "/profil", label: "Profil", icon: User },
