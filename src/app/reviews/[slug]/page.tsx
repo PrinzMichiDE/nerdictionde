@@ -629,7 +629,7 @@ export default async function ReviewDetailPage({
         </div>
       </section>
 
-      {/* Quick Verdict Card (TL;DR) */}
+      {/* Quick Verdict Card (TL;DR) - sticky on mobile for always-visible TL;DR */}
       <QuickVerdictCard
         score={review.score}
         pros={pros}
@@ -640,6 +640,7 @@ export default async function ReviewDetailPage({
             : `${title} ist ${verdictPhrase} und erhält ${review.score} von 100 Punkten.`
         }
         isEn={isEn}
+        stickyOnMobile
       />
 
       {/* Editorial Verdict */}

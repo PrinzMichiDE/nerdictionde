@@ -76,12 +76,17 @@ function getRecommendationIcon(key: string) {
   }
 }
 
-export const QuickVerdictCard: FC<QuickVerdictData> = ({
+interface QuickVerdictCardProps extends QuickVerdictData {
+  stickyOnMobile?: boolean;
+}
+
+export const QuickVerdictCard: FC<QuickVerdictCardProps> = ({
   score,
   pros,
   cons,
   verdict,
   isEn,
+  stickyOnMobile = false,
 }) => {
   const labels = isEn ? VERDICT_LABELS.en : VERDICT_LABELS.de;
   const verdictKey = getVerdictKey(score);
@@ -90,12 +95,16 @@ export const QuickVerdictCard: FC<QuickVerdictData> = ({
   const topPro = pros[0];
   const topCon = cons[0];
 
+  const stickyClasses = stickyOnMobile
+    ? "sticky top-16 z-40 md:static md:sticky md:top-4 md:z-50"
+    : "";
+
   return (
     <section
-      className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8 mt-6"
+      className={`mx-auto max-w-6xl px-4 md:px-6 lg:px-8 mt-6 ${stickyClasses}`}
       aria-labelledby="quick-verdict-heading"
     >
-      <div className="rounded-xl border border-border bg-card">
+      <div className="rounded-xl border border-border bg-card shadow-sm md:shadow-none">
         <div className="p-4 md:p-6">
           {/* Header */}
           <div className="flex items-center justify-between gap-4 mb-4">
