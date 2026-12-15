@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Search, Home, FileText, Gamepad2, Monitor, Film } from "lucide-react";
+import { Search, Home, FileText, Gamepad2, Monitor, Film, MessageSquare } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Seite nicht gefunden",
@@ -36,7 +36,7 @@ export default function NotFound() {
       {/* Search Form */}
       <div className="max-w-md mx-auto">
         <form action="/suche" method="get" className="space-y-3">
-          <label htmlFor="404-search" className="sr-only">
+          <label htmlFor="404-search" className="block text-left text-sm font-medium text-foreground">
             Suche auf Nerdiction
           </label>
           <div className="relative">
@@ -48,7 +48,6 @@ export default function NotFound() {
               placeholder="Suche nach Games, Hardware, Filmen, Serien…"
               className="w-full h-12 rounded-xl border border-border bg-background pl-10 pr-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               autoComplete="off"
-              autoFocus
             />
           </div>
           <p className="text-xs text-muted-foreground">
@@ -87,19 +86,19 @@ export default function NotFound() {
       <div className="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-border">
         <Button asChild size="lg">
           <Link href="/" className="flex items-center gap-2">
-            <Home className="size-4" />
+            <Home className="size-4" aria-hidden="true" />
             Zur Startseite
           </Link>
         </Button>
         <Button asChild size="lg" variant="outline">
           <Link href="/reviews" className="flex items-center gap-2">
-            <FileText className="size-4" />
+            <FileText className="size-4" aria-hidden="true" />
             Alle Reviews
           </Link>
         </Button>
         <Button asChild size="lg" variant="outline">
           <Link href="/forum" className="flex items-center gap-2">
-            <MessageSquare className="size-4" />
+            <MessageSquare className="size-4" aria-hidden="true" />
             Forum
           </Link>
         </Button>
@@ -107,6 +106,3 @@ export default function NotFound() {
     </div>
   );
 }
-
-// Need to import MessageSquare
-import { MessageSquare } from "lucide-react";

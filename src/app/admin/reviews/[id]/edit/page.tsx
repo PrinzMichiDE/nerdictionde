@@ -1,9 +1,9 @@
-import prisma from "@/lib/prisma";
+import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ReviewEditor } from "@/app/admin/components/ReviewEditor";
 import { Review } from "@/types/review";
+import { EditReviewPageClient } from "./EditReviewPageClient";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Review bearbeiten",
 };
 
@@ -12,6 +12,7 @@ export default async function EditReviewPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const prisma = (await import("@/lib/prisma")).default;
   const { id } = await params;
   const review = await prisma.review.findUnique({
     where: { id },
@@ -19,5 +20,5 @@ export default async function EditReviewPage({
 
   if (!review) notFound();
 
-  return <ReviewEditor review={review as Review} />;
+  return <EditReviewPageClient review={review as Review} />;
 }

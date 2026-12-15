@@ -68,11 +68,11 @@ function getScoreColor(score: number): string {
 function getRecommendationIcon(key: string) {
   switch (key) {
     case "buyRecommendation":
-      return <Check className="size-4 text-green-600 dark:text-green-400" />;
+      return <Check className="size-4 text-success" aria-hidden="true" />;
     case "conditionalRecommendation":
-      return <Target className="size-4 text-amber-600 dark:text-amber-400" />;
+      return <Target className="size-4 text-warning" aria-hidden="true" />;
     default:
-      return <X className="size-4 text-red-600 dark:text-red-400" />;
+      return <X className="size-4 text-destructive" aria-hidden="true" />;
   }
 }
 
@@ -107,11 +107,10 @@ export const QuickVerdictCard: FC<QuickVerdictData> = ({
                 className="relative flex h-10 w-10 items-center justify-center rounded-full"
                 style={{
                   backgroundColor: `${scoreColor}20`,
-                  color: scoreColor,
                 }}
               >
-                <span className="font-bold text-lg tabular-nums">{score}</span>
-                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-[10px] font-medium whitespace-nowrap">
+                <span className="font-bold text-lg tabular-nums text-foreground">{score}</span>
+                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-xs font-medium whitespace-nowrap text-muted-foreground">
                   /100
                 </span>
               </div>
@@ -121,7 +120,7 @@ export const QuickVerdictCard: FC<QuickVerdictData> = ({
           {/* Main Verdict */}
           <div className="flex items-start gap-4">
             <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl" style={{ backgroundColor: `${scoreColor}15` }}>
-              <span className="text-2xl font-bold" style={{ color: scoreColor }}>
+              <span className="text-2xl font-bold text-foreground">
                 {score}
               </span>
             </div>
@@ -133,9 +132,8 @@ export const QuickVerdictCard: FC<QuickVerdictData> = ({
                 {labels[verdictKey]}
               </p>
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium" style={{
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium text-foreground" style={{
                   backgroundColor: `${scoreColor}15`,
-                  color: scoreColor,
                 }}>
                   {getRecommendationIcon(recommendationKey)}
                   {labels[recommendationKey]}
@@ -155,7 +153,7 @@ export const QuickVerdictCard: FC<QuickVerdictData> = ({
                 }}
               />
             </div>
-            <div className="flex justify-between text-[10px] text-muted-foreground/60 mt-1">
+            <div className="flex justify-between text-xs text-muted-foreground mt-1">
               <span>0</span>
               <span>25</span>
               <span>50</span>
@@ -170,10 +168,10 @@ export const QuickVerdictCard: FC<QuickVerdictData> = ({
               {topPro && (
                 <div className="flex items-start gap-3">
                   <div className="flex-shrink-0 mt-0.5">
-                    <Star className="size-4 text-amber-500" aria-hidden="true" />
+                    <Star className="size-4 text-success" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="kicker text-xs font-medium text-amber-600 dark:text-amber-400 mb-1">
+                    <p className="kicker text-xs font-semibold text-success mb-1">
                       {labels.topPro}
                     </p>
                     <p className="text-sm text-foreground/90 leading-relaxed">{topPro}</p>
@@ -183,10 +181,10 @@ export const QuickVerdictCard: FC<QuickVerdictData> = ({
               {topCon && (
                 <div className="flex items-start gap-3">
                   <div className="flex-shrink-0 mt-0.5">
-                    <Zap className="size-4 text-red-500" aria-hidden="true" />
+                    <Zap className="size-4 text-destructive" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="kicker text-xs font-medium text-red-600 dark:text-red-400 mb-1">
+                    <p className="kicker text-xs font-semibold text-destructive mb-1">
                       {labels.topCon}
                     </p>
                     <p className="text-sm text-foreground/90 leading-relaxed">{topCon}</p>

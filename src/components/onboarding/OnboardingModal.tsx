@@ -2,15 +2,22 @@
 
 import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
-import { Check, ArrowRight, Sparkles } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { Check, ArrowRight, Sparkles, Gamepad2, Clapperboard, Tv, Keyboard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ReviewCategory } from "@prisma/client";
+import type { LucideIcon } from "lucide-react";
 
-const CATEGORIES: { value: ReviewCategory; label: string; description: string; icon: string }[] = [
-  { value: "GAMES" as ReviewCategory, label: "Games", description: "PC & Konsolen-Spiele", icon: "🎮" },
-  { value: "MOVIES" as ReviewCategory, label: "Filme", description: "Kino & Streaming", icon: "🎬" },
-  { value: "SERIES" as ReviewCategory, label: "Serien", description: "TV & Streaming-Serien", icon: "📺" },
-  { value: "HARDWARE" as ReviewCategory, label: "Hardware", description: "GPU, CPU, Peripherie", icon: "⌨️" },
+const CATEGORIES: { value: ReviewCategory; label: string; description: string; icon: LucideIcon }[] = [
+  { value: "GAMES" as ReviewCategory, label: "Games", description: "PC & Konsolen-Spiele", icon: Gamepad2 },
+  { value: "MOVIES" as ReviewCategory, label: "Filme", description: "Kino & Streaming", icon: Clapperboard },
+  { value: "SERIES" as ReviewCategory, label: "Serien", description: "TV & Streaming-Serien", icon: Tv },
+  { value: "HARDWARE" as ReviewCategory, label: "Hardware", description: "GPU, CPU, Peripherie", icon: Keyboard },
 ];
 
 const ONBOARDING_KEY = "nerdiction-onboarding-complete";
@@ -75,40 +82,31 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
     }
   };
 
-  const handleSkip = () => {
+  const handleSkip = useCallback(() => {
     localStorage.setItem(ONBOARDING_KEY, "true");
     onClose();
+  }, [onClose]);
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      handleSkip();
+    }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
-        onClick={handleSkip}
-        aria-hidden="true"
-      />
-
-      {/* Modal */}
-      <div className="relative w-full max-w-md rounded-2xl border border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 shadow-2xl overflow-hidden animate-in fade-in-0 zoom-in-95 duration-200">
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+      <DialogContent className="max-w-md gap-0 overflow-hidden p-0 shadow-2xl">
         {/* Header */}
-        <div className="relative overflow-hidden p-6">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10" />
-          <div className="relative flex flex-col items-center text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary">
-              <Sparkles className="size-8" />
-            </div>
-            <div>
-              <h1 id="onboarding-title" className="font-serif text-2xl font-semibold tracking-tight">
-                Willkommen bei Nerdiction!
-              </h1>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                Wähle bis zu 3 Kategorien, die dich interessieren. Wir kuratieren deinen Feed und senden dir passende Reviews.
-              </p>
-            </div>
+        <div className="flex flex-col items-center space-y-4 p-6 pb-2 text-center">
+          <div className="inline-flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <Sparkles className="size-8" aria-hidden="true" />
           </div>
+          <DialogTitle className="font-serif text-2xl font-semibold tracking-tight">
+            Willkommen bei Nerdiction!
+          </DialogTitle>
+          <DialogDescription className="leading-relaxed">
+            Wähle bis zu 3 Kategorien, die dich interessieren. Wir kuratieren deinen Feed und senden dir passende Reviews.
+          </DialogDescription>
         </div>
 
         {/* Category Selection */}
@@ -117,6 +115,7 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategories.includes(cat.value);
               const isDisabled = !isSelected && selectedCategories.length >= 3;
+              const Icon = cat.icon;
 
               return (
                 <button
@@ -125,47 +124,46 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
                   onClick={() => toggleCategory(cat.value)}
                   disabled={isDisabled}
                   className={cn(
-                    "relative group flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 active:scale-[0.98]",
+                    "group relative flex items-center gap-4 rounded-xl border-2 p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                     isSelected
                       ? "border-primary bg-primary/5"
                       : "border-border bg-card hover:border-primary/50 hover:bg-accent/30",
-                    isDisabled && "opacity-50 cursor-not-allowed"
+                    isDisabled && "cursor-not-allowed opacity-50"
                   )}
                   aria-pressed={isSelected}
-                  aria-disabled={isDisabled}
                 >
-                  <span className="text-3xl" aria-hidden="true">{cat.icon}</span>
-                  <div className="flex-1 text-left min-w-0">
-                    <p className="font-medium text-foreground truncate">{cat.label}</p>
-                    <p className="text-xs text-muted-foreground truncate">{cat.description}</p>
-                  </div>
-                  <div className="flex-shrink-0">
+                  <Icon className="size-6 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="min-w-0 flex-1 text-left">
+                    <span className="block truncate font-medium text-foreground">{cat.label}</span>
+                    <span className="block truncate text-xs text-muted-foreground">{cat.description}</span>
+                  </span>
+                  <span className="flex-shrink-0">
                     {isSelected ? (
                       <Check className="size-5 text-primary" aria-hidden="true" />
                     ) : (
-                      <div className="size-5 rounded-full border-2 border-border group-hover:border-primary/50 transition-colors" />
+                      <span className="block size-5 rounded-full border-2 border-border transition-colors group-hover:border-primary/50" />
                     )}
-                  </div>
+                  </span>
                 </button>
               );
             })}
           </div>
 
           {selectedCategories.length > 0 && (
-            <p className="mt-4 text-center text-sm text-muted-foreground">
+            <p className="mt-4 text-center text-sm text-muted-foreground" aria-live="polite">
               {selectedCategories.length} von 3 gewählt
             </p>
           )}
 
           {error && (
-            <div className="mt-4 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-sm text-destructive">
+            <div role="alert" className="mt-4 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">
               {error}
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="border-t border-border p-4 space-y-3">
+        <div className="space-y-3 border-t border-border p-4">
           <Button
             onClick={handleSubmit}
             disabled={selectedCategories.length === 0 || isSubmitting}
@@ -174,7 +172,7 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
           >
             {isSubmitting ? (
               <>
-                <svg className="mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24">
+                <svg className="mr-2 h-4 w-4 animate-spin" viewBox="0 0 24 24" aria-hidden="true">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                   <path className="opacity-75" d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="4" fill="none" />
                 </svg>
@@ -183,7 +181,7 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
             ) : (
               <>
                 Feed personalisieren
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-2 size-4" aria-hidden="true" />
               </>
             )}
           </Button>
@@ -197,7 +195,7 @@ export function OnboardingModal({ isOpen, onClose }: OnboardingModalProps) {
             Überspringen
           </Button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

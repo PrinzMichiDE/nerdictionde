@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, Suspense } from "react";
+import { useState, useCallback, useEffect, Suspense, lazy } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -14,11 +14,13 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle, Loader2, Save, CheckCircle, ArrowLeft, FileText, ImagePlus, Youtube } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ReviewTemplate, TemplateData } from "@/lib/review-templates-schema";
-import { ReviewTemplateSelector } from "@/components/admin/ReviewTemplateSelector";
-import { ReviewTemplateEditor } from "@/components/admin/ReviewTemplateEditor";
 import { useToast } from "@/hooks/use-toast";
 import axios from "axios";
 import { featureFlags } from "@/lib/feature-flags";
+
+// Heavy admin components - dynamically imported
+const ReviewTemplateSelector = lazy(() => import("@/components/admin/ReviewTemplateSelector").then((mod) => ({ default: mod.ReviewTemplateSelector })));
+const ReviewTemplateEditor = lazy(() => import("@/components/admin/ReviewTemplateEditor").then((mod) => ({ default: mod.ReviewTemplateEditor })));
 
 const CATEGORIES = [
   { value: "game", label: "Game" },
