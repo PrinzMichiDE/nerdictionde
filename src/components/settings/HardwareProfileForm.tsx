@@ -7,7 +7,7 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { useUpdateHardwareProfile, useDeleteHardwareProfile, useHardwareProfile } from '@/hooks/useHardwareProfile';
-import { getAllCpuNames, getAllGpuNames } from '@/lib/hardware-db';
+import { useHardwareDb } from '@/lib/hardware-db-async';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -137,6 +137,7 @@ export function HardwareProfileForm() {
   const { data: profileData, isLoading } = useHardwareProfile();
   const updateProfile = useUpdateHardwareProfile();
   const deleteProfile = useDeleteHardwareProfile();
+  const hardwareDb = useHardwareDb();
 
   interface FormData {
     cpu: string;
@@ -188,8 +189,20 @@ export function HardwareProfileForm() {
     }
   }, [profileData]);
 
-  const cpuOptions = getAllCpuNames();
-  const gpuOptions = getAllGpuNames();
+  // Show loading state while hardware database loads
+  if (!hardwareDb) {
+    return (
+      <Card className="w-full">
+        <CardContent className="py-12 text-center">
+          <Loader2 className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
+          <p className="mt-4 text-sm text-muted-foreground">Lade Hardware-Datenbank…</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  const cpuOptions = hardwareDb.getAllCpuNames();
+  const gpuOptions = hardwareDb.getAllGpuNames();
 
   const handleChange = useCallback((field: keyof FormData, value: FormData[keyof FormData]) => {
     setFormData(prev => ({ ...prev, [field]: value }));
