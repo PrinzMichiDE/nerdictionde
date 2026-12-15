@@ -16,9 +16,17 @@ import {
   Euro,
   Code,
   Building2,
+  Filter,
+  Check,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CANONICAL_PLATFORMS } from "@/lib/platform-utils";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface SearchFiltersProps {
   category: string;
@@ -95,6 +103,7 @@ export function SearchFilters({
   const [showDate, setShowDate] = useState(false);
   const [showPrice, setShowPrice] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const categoryRef = useRef<HTMLDivElement>(null);
   const sortRef = useRef<HTMLDivElement>(null);
@@ -310,12 +319,52 @@ export function SearchFilters({
   const today = new Date().toISOString().split("T")[0];
 
   return (
-    <div
-      ref={categoryRef}
-      className="filters-bar sticky top-16 z-30 -mx-4 px-4 md:-mx-6 md:px-6 lg:-mx-8 lg:px-8"
-    >
-      <span className="filter-progress" aria-hidden="true" />
-      <div className="py-4 space-y-4">
+    <>
+      {/* Mobile Filter Trigger Button */}
+      <div className="md:hidden sticky top-16 z-30 -mx-4 px-4 pb-2 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+        <Button
+          variant="outline"
+          className={cn(
+            "w-full justify-between gap-2",
+            hasActiveFilters && "border-primary bg-primary/5 text-primary"
+          )}
+          onClick={() => setShowMobileFilters(true)}
+        >
+          <Filter className="h-4 w-4" aria-hidden="true" />
+          <span className="font-medium">Filter</span>
+          {hasActiveFilters && (
+            <span className="flex items-center gap-1 rounded-full bg-primary text-primary-foreground px-2 py-0.5 text-xs font-medium">
+              {(() => {
+                let count = 0;
+                if (category !== "all") count++;
+                if (minScore) count++;
+                if (maxScore) count++;
+                if (tags.length > 0) count++;
+                if (sort !== "relevance") count++;
+                if (releaseDateFrom) count++;
+                if (releaseDateTo) count++;
+                if (minPrice) count++;
+                if (maxPrice) count++;
+                if (platforms.length > 0) count++;
+                if (hasVideo) count++;
+                if (hasDeal) count++;
+                if (developer) count++;
+                if (publisher) count++;
+                return count;
+              })()}
+            </span>
+          )}
+          <ChevronDown className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+        </Button>
+      </div>
+
+      {/* Desktop Filter Bar */}
+      <div
+        ref={categoryRef}
+        className="filters-bar sticky top-16 z-30 -mx-4 px-4 md:-mx-6 md:px-6 lg:-mx-8 lg:px-8 hidden md:block"
+      >
+        <span className="filter-progress" aria-hidden="true" />
+        <div className="py-4 space-y-4">
         {/* Row 1: Category + Sort + Score + Release + Price */}
         <div className="flex flex-wrap items-center gap-2 overflow-x-auto pb-2 md:pb-0">
           {/* Category Dropdown */}
@@ -901,5 +950,255 @@ export function SearchFilters({
         )}
       </div>
     </div>
+
+      {/* Mobile Bottom Sheet for Filters */}
+      <BottomSheet
+        open={showMobileFilters}
+        onClose={() => setShowMobileFilters(false)}
+        title="Filter"
+        description="Passe deine Suchfilter an"
+      >
+        <div className="space-y-6 max-h-[70vh] overflow-y-auto">
+          {/* Category */}
+          <fieldset className="space-y-3">
+            <legend className="font-medium">Kategorie</legend>
+            <div className="flex flex-wrap gap-2">
+              {initialCategories.map((cat) => (
+                <Button
+                  key={cat.value}
+                  variant={localCategory === cat.value ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => handleCategoryChange(cat.value)}
+                  className="whitespace-nowrap"
+                >
+                  {cat.label}
+                </Button>
+              ))}
+            </div>
+          </fieldset>
+
+          {/* Sort */}
+          <fieldset className="space-y-3">
+            <legend className="font-medium">Sortierung</legend>
+            <Select value={localSort} onValueChange={handleSortChange}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Sortierung" />
+              </SelectTrigger>
+              <SelectContent>
+                {initialSortOptions.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </fieldset>
+
+          {/* Score Range */}
+          <fieldset className="space-y-3">
+            <legend className="font-medium">Score</legend>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <Label htmlFor="mobileMinScore" className="text-xs text-muted-foreground">
+                  Min
+                </Label>
+                <Select value={localMinScore} onValueChange={handleMinScoreChange}>
+                  <SelectTrigger id="mobileMinScore">
+                    <SelectValue placeholder="Min" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SCORE_OPTIONS.map((opt) => (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="mobileMaxScore" className="text-xs text-muted-foreground">
+                  Max
+                </Label>
+                <Select value={localMaxScore} onValueChange={handleMaxScoreChange}>
+                  <SelectTrigger id="mobileMaxScore">
+                    <SelectValue placeholder="Max" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SCORE_OPTIONS.map((opt) => (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </fieldset>
+
+          {/* Advanced Filters - only show if enabled */}
+          {ADVANCED_ENABLED && (
+            <>
+              {/* Release Date */}
+              <fieldset className="space-y-3">
+                <legend className="font-medium">Release-Datum</legend>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <Label htmlFor="mobileReleaseFrom" className="text-xs text-muted-foreground">
+                      Von
+                    </Label>
+                    <Input
+                      id="mobileReleaseFrom"
+                      type="date"
+                      value={localReleaseFrom}
+                      onChange={(e) => handleReleaseFromChange(e.target.value)}
+                      max={today}
+                      className="h-10"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="mobileReleaseTo" className="text-xs text-muted-foreground">
+                      Bis
+                    </Label>
+                    <Input
+                      id="mobileReleaseTo"
+                      type="date"
+                      value={localReleaseTo}
+                      onChange={(e) => handleReleaseToChange(e.target.value)}
+                      max={today}
+                      className="h-10"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              {/* Price */}
+              <fieldset className="space-y-3">
+                <legend className="font-medium">Preis (EUR)</legend>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <Label htmlFor="mobileMinPrice" className="text-xs text-muted-foreground">
+                      Min
+                    </Label>
+                    <Input
+                      id="mobileMinPrice"
+                      type="number"
+                      value={localMinPrice}
+                      onChange={(e) => handleMinPriceChange(e.target.value)}
+                      min={0}
+                      step={0.01}
+                      placeholder="z. B. 10"
+                      className="h-10"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="mobileMaxPrice" className="text-xs text-muted-foreground">
+                      Max
+                    </Label>
+                    <Input
+                      id="mobileMaxPrice"
+                      type="number"
+                      value={localMaxPrice}
+                      onChange={(e) => handleMaxPriceChange(e.target.value)}
+                      min={0}
+                      step={0.01}
+                      placeholder="z. B. 50"
+                      className="h-10"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              {/* Platforms */}
+              <fieldset className="space-y-3">
+                <legend className="font-medium">Plattformen</legend>
+                <div className="flex flex-wrap gap-2">
+                  {CANONICAL_PLATFORMS.slice(0, 12).map((platform) => (
+                    <label
+                      key={platform}
+                      className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm cursor-pointer transition-colors hover:bg-accent/50"
+                    >
+                      <Switch
+                        checked={localPlatforms.includes(platform)}
+                        onCheckedChange={(checked) => handlePlatformToggle(platform)}
+                        className="h-4 w-4"
+                      />
+                      <span className="capitalize">{platform}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              {/* Video & Deal Toggles */}
+              <div className="grid grid-cols-2 gap-3">
+                <label className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm cursor-pointer transition-colors hover:bg-accent/50">
+                  <Switch
+                    checked={localHasVideo}
+                    onCheckedChange={handleHasVideoChange}
+                    className="h-4 w-4"
+                  />
+                  <Film className="h-4 w-4 text-muted-foreground" />
+                  <span>Mit Video</span>
+                </label>
+                <label className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm cursor-pointer transition-colors hover:bg-accent/50">
+                  <Switch
+                    checked={localHasDeal}
+                    onCheckedChange={handleHasDealChange}
+                    className="h-4 w-4"
+                  />
+                  <TicketPercent className="h-4 w-4 text-muted-foreground" />
+                  <span>Mit Deal</span>
+                </label>
+              </div>
+
+              {/* Developer & Publisher */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <Label htmlFor="mobileDeveloper" className="text-xs text-muted-foreground">
+                    Entwickler
+                  </Label>
+                  <Input
+                    id="mobileDeveloper"
+                    value={localDeveloper}
+                    onChange={(e) => handleDeveloperChange(e.target.value)}
+                    placeholder="Entwickler"
+                    className="h-10"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="mobilePublisher" className="text-xs text-muted-foreground">
+                    Publisher
+                  </Label>
+                  <Input
+                    id="mobilePublisher"
+                    value={localPublisher}
+                    onChange={(e) => handlePublisherChange(e.target.value)}
+                    placeholder="Publisher"
+                    className="h-10"
+                  />
+                </div>
+              </div>
+
+              {/* Clear Filters */}
+              {hasActiveFilters && (
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={clearAllFilters}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Alle Filter zurücksetzen
+                </Button>
+              )}
+            </>
+          )}
+
+          {/* Apply Button */}
+          <Button className="w-full" onClick={() => setShowMobileFilters(false)}>
+            <Check className="h-4 w-4 mr-2" />
+            Anwenden
+          </Button>
+        </div>
+      </BottomSheet>
+    </>
   );
 }
