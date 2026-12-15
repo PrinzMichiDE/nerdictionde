@@ -18,8 +18,6 @@ import { ReviewActions } from "@/components/reviews/ReviewActions";
 import { ReviewReactions } from "@/components/reviews/ReviewReactions";
 import { AdaptiveSummary } from "@/components/reviews/adaptive-summary";
 import { QuickVerdictCard } from "@/components/reviews/QuickVerdictCard";
-import { DecisionAssistant } from "@/components/tools/decision-assistant";
-import { ProductMatcher } from "@/components/tools/product-matcher";
 import { ReadingHistoryBadge } from "@/components/reading-history/ReadingHistoryBadge";
 import { ReadingHistoryTrackerWrapper } from "@/components/reading-history/ReadingHistoryTrackerWrapper";
 import { getReadingHistoryForReview } from "@/lib/reading-history";
