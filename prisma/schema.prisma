@@ -22,7 +22,7 @@ model Review {
   cons_en         String[]
   images          String[] // Vercel Blob URLs
   youtubeVideos   String[] // YouTube video IDs or URLs (e.g., "dQw4w9WgXcQ" or "https://youtube.com/watch?v=dQw4w9WgXcQ")
-  status          String          @default("draft") // "draft" | "published"
+  status          String          @default("draft") // "draft" | "in_review" | "approved" | "published"
   igdbId          Int?
   tmdbId          Int? // TMDB ID for movies and series
   steamAppId      String?
@@ -62,6 +62,9 @@ model Review {
   recommendationDismisses RecommendationDismiss[]
   factCheckLogs           FactCheckLog[]
   articleDrafts           ArticleDraft[]
+  assignments           ReviewAssignment[]
+  editorialComments     ReviewEditorialComment[]
+  versions              ReviewVersion[]
   templateId      String?         @map("template_id")
   templateData    Json?           @map("template_data")
   templateVersion Int?            @default(1) @map("template_version")
@@ -75,6 +78,62 @@ model Review {
   @@index([releaseDate])
   @@index([category, releaseDate])
   @@index([seriesId])
+}
+
+// Editorial Workflow Models
+model ReviewAssignment {
+  id        String     @id @default(cuid())
+  reviewId  String
+  review    Review     @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  userId    String
+  user      TwitchUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String     // "author" | "editor" | "reviewer"
+  assignedAt DateTime  @default(now())
+  assignedBy String?
+
+  @@unique([reviewId, userId, role])
+  @@index([reviewId])
+  @@index([userId])
+}
+
+model ReviewEditorialComment {
+  id        String     @id @default(cuid())
+  reviewId  String
+  review    Review     @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  userId    String
+  user      TwitchUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String
+  resolved  Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([reviewId])
+  @@index([userId])
+}
+
+model ReviewVersion {
+  id          String     @id @default(cuid())
+  reviewId    String
+  review      Review     @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  version     Int
+  title       String
+  content     String
+  contentEn   String?    @map("content_en")
+  score       Int
+  pros        String[]
+  prosEn      String[]   @map("pros_en")
+  cons        String[]
+  consEn      String[]   @map("cons_en")
+  specs       Json?
+  metadata    Json?
+  status      String     // snapshot of status at this version
+  createdBy   String
+  creator     TwitchUser @relation("ReviewVersionCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+  createdAt   DateTime   @default(now())
+
+  @@unique([reviewId, version])
+  @@index([reviewId])
+  @@map("review_versions")
 }
 
 model Comment {
@@ -463,6 +522,9 @@ model TwitchUser {
   qaAnswers            QAAnswer[]           @relation("QAAnswerAuthor")
   qaVotes              QAVote[]
   recommendationDismisses RecommendationDismiss[]
+  reviewAssignments       ReviewAssignment[]
+  editorialComments       ReviewEditorialComment[]
+  reviewVersions          ReviewVersion[]      @relation("ReviewVersionCreator")
 
    userSeries            ReviewSeries[]       @relation("UserSeriesOwner")
    userSeriesFollows     UserSeriesFollow[]

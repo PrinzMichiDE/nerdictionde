@@ -25,7 +25,7 @@ export const updateReviewSchema = z.object({
   cons_en: z.array(z.string()).max(20).optional().nullable(),
   images: z.array(z.string()).max(20).optional(),
   youtubeVideos: z.array(z.string()).max(20).optional(),
-  status: z.enum(["draft", "published"]).optional(),
+  status: z.enum(["draft", "in_review", "approved", "published"]).optional(),
   steamAppId: z.string().optional().nullable(),
   epicId: z.string().optional().nullable(),
   gogId: z.string().optional().nullable(),

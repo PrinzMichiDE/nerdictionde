@@ -1,5 +1,5 @@
 export type ReviewCategory = "game" | "movie" | "series" | "hardware";
-export type ReviewStatus = "draft" | "published";
+export type ReviewStatus = "draft" | "in_review" | "approved" | "published";
 
 export interface GameSpecs {
   minimum?: Record<string, string | undefined>;
@@ -94,6 +94,9 @@ export interface Review {
   youtubeVideos: string[];
   videoChapters?: VideoChapter[];
   status: ReviewStatus;
+  assignments?: ReviewAssignment[];
+  editorialComments?: ReviewEditorialComment[];
+  versions?: ReviewVersion[];
   igdbId?: number | null;
   tmdbId?: number | null;
   steamAppId?: string | null;
@@ -107,4 +110,42 @@ export interface Review {
   createdAt: Date;
   updatedAt: Date;
   bookmarkCount?: number;
+}
+
+export interface ReviewAssignment {
+  id: string;
+  reviewId: string;
+  userId: string;
+  role: "author" | "editor" | "reviewer";
+  assignedAt: Date;
+  assignedBy?: string | null;
+}
+
+export interface ReviewEditorialComment {
+  id: string;
+  reviewId: string;
+  userId: string;
+  content: string;
+  resolved: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface ReviewVersion {
+  id: string;
+  reviewId: string;
+  version: number;
+  title: string;
+  content: string;
+  contentEn?: string | null;
+  score: number;
+  pros: string[];
+  prosEn: string[];
+  cons: string[];
+  consEn: string[];
+  specs?: Record<string, unknown> | null;
+  metadata?: Record<string, unknown> | null;
+  status: ReviewStatus;
+  createdBy: string;
+  createdAt: Date;
 }
