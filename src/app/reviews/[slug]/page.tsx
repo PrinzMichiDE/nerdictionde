@@ -41,6 +41,7 @@ import { FEATURE_COMMUNITY_QA } from "@/lib/qa-schema";
 import { HardwareCompatibilityBadge } from "@/components/reviews/HardwareCompatibilityBadge";
 import { FEATURE_HARDWARE_COMPATIBILITY } from "@/lib/feature-flags";
 import { checkCompatibility, estimateFps } from "@/lib/hardware-compatibility";
+import { BenchmarkChartWrapper } from "@/components/reviews/BenchmarkChartWrapper";
 import { ScoreBlock } from "@/components/shared/ScoreBlock";
 import { ProsCons } from "@/components/shared/ProsCons";
 import { ReviewBadgeGenerator } from "@/components/reviews/ReviewBadgeGenerator";
@@ -264,6 +265,7 @@ export default async function ReviewDetailPage({
     : null;
 
   let hardwareCompatibility = null;
+  let hardwareBenchmarks: Array<{ label: string; value: number; max: number; unit?: string }> = [];
   if (FEATURE_HARDWARE_COMPATIBILITY && review.category === "hardware" && session?.userId) {
     try {
       const user = await prisma.twitchUser.findUnique({
@@ -279,6 +281,37 @@ export default async function ReviewDetailPage({
       }
     } catch (error) {
       console.warn("[Review Detail] Failed to compute hardware compatibility:", error);
+    }
+  }
+
+  // Extract benchmark data for hardware reviews
+  if (review.category === "hardware" && review.specs) {
+    const specs = review.specs as Record<string, unknown>;
+    const { CPU_DB, GPU_DB } = await import("@/lib/hardware-db");
+
+    const cpuName = (specs.cpu || specs.prozessor || specs.processor) as string | undefined;
+    const gpuName = (specs.gpu || specs.grafikkarte || specs.graphics) as string | undefined;
+
+    if (cpuName) {
+      const cpuMatch = CPU_DB.find((c) => c.name.toLowerCase().includes(cpuName.toLowerCase()));
+      if (cpuMatch) {
+        hardwareBenchmarks.push({ label: "CPU Leistung", value: cpuMatch.benchmarkIndex, max: 100, unit: "" });
+      }
+    }
+    if (gpuName) {
+      const gpuMatch = GPU_DB.find((g) => g.name.toLowerCase().includes(gpuName.toLowerCase()));
+      if (gpuMatch) {
+        hardwareBenchmarks.push({ label: "GPU Leistung", value: gpuMatch.benchmarkIndex, max: 100, unit: "" });
+      }
+    }
+    // Add generic benchmarks if we have spec data
+    if (specs.benchmarks && typeof specs.benchmarks === "object") {
+      const extra = specs.benchmarks as Record<string, number>;
+      for (const [key, value] of Object.entries(extra)) {
+        if (typeof value === "number" && value > 0) {
+          hardwareBenchmarks.push({ label: key, value, max: 100, unit: "" });
+        }
+      }
     }
   }
 
@@ -729,6 +762,16 @@ export default async function ReviewDetailPage({
       {review.category === "hardware" && (
         <section className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8 mt-12">
           <HardwareMetadata metadata={review.metadata as Record<string, unknown> | null} specs={review.specs as Record<string, unknown> | null} isEn={isEn} />
+        </section>
+      )}
+
+      {review.category === "hardware" && hardwareBenchmarks.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8 mt-12">
+          <BenchmarkChartWrapper
+            productName={title}
+            benchmarks={hardwareBenchmarks}
+            categoryAvg={75}
+          />
         </section>
       )}
 

@@ -64,6 +64,9 @@ jobs:
           NEXT_PUBLIC_BASE_URL: http://localhost:3000
           NEXT_PUBLIC_SITE_URL: http://localhost:3000
 
+      - name: Check Bundle Size Budgets
+        run: node scripts/check-bundle-size.mjs
+
       - name: Upload Bundle Analysis Report
         uses: actions/upload-artifact@v4
         with:

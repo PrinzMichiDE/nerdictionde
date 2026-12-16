@@ -14,6 +14,7 @@ import {
 } from "@/lib/review-compare";
 import type { ReviewShape } from "@/lib/review-compare-types";
 import { ReviewCompareView } from "@/components/reviews/compare/ReviewCompareView";
+import { ComparisonMatrixWrapper } from "@/components/reviews/compare/ComparisonMatrixWrapper";
 
 export const metadata: Metadata = {
   title: "Reviews vergleichen",
@@ -42,6 +43,7 @@ const fetchReviewBySlugCached = unstable_cache(
         metadata: true,
         youtubeVideos: true,
         status: true,
+        affiliateLink: true,
         priceHistory: {
           orderBy: { recordedAt: "desc" },
           take: 5,
@@ -91,6 +93,7 @@ const fetchReviewBySlugCached = unstable_cache(
       youtubeVideos: review.youtubeVideos,
       priceHistory: review.priceHistory,
       deals: review.deals,
+      affiliateLink: review.affiliateLink,
     };
   },
   ["review-compare"],
@@ -159,6 +162,20 @@ export default async function ComparePage({
     videos: youtubeVideos[index] ?? [],
   }));
 
+  // Transform reviews to ComparisonProduct format for ComparisonMatrix
+  const comparisonProducts = reviews.map((review) => ({
+    id: review.id,
+    name: review.title,
+    manufacturer: review.metadata && typeof review.metadata === "object" ? (review.metadata as Record<string, unknown>).manufacturer as string | undefined : undefined,
+    model: review.metadata && typeof review.metadata === "object" ? (review.metadata as Record<string, unknown>).model as string | undefined : undefined,
+    price: review.deals?.[0]?.price,
+    currency: review.deals?.[0]?.currency ?? "EUR",
+    score: review.score,
+    specs: review.specs as Record<string, string | number | boolean | undefined> | undefined,
+    images: review.images,
+    affiliateLink: review.affiliateLink ?? undefined,
+  }));
+
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8">
       <ReviewCompareView
@@ -170,6 +187,14 @@ export default async function ComparePage({
         shareDescription={shareDescription}
         shareImage={reviews.find((r) => r.images?.[0])?.images?.[0]}
       />
+
+      <section className="mt-10" aria-labelledby="comparison-matrix">
+        <h2 id="comparison-matrix" className="font-serif text-2xl font-semibold tracking-tight mb-6">
+          KI-Vergleichs-Matrix
+        </h2>
+        <ComparisonMatrixWrapper products={comparisonProducts} />
+      </section>
+
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Zum Test lesen:{" "}
         {reviews.map((r, i) => (

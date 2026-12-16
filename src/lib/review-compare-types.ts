@@ -17,6 +17,7 @@ export interface ReviewShape {
   priceHistory: PriceHistoryItem[];
   deals: DealItem[];
   youtubeVideos: string[];
+  affiliateLink: string | null;
 }
 
 export interface PriceHistoryItem {

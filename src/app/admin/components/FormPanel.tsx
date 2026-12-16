@@ -3,14 +3,16 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Review, ReviewCategory } from "@/types/review";
+import { Review, ReviewCategory, VideoChapter } from "@/types/review";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
 import { upload } from "@vercel/blob/client";
-import { Loader2, Upload, X, Plus, Youtube } from "lucide-react";
+import { Loader2, Upload, X, Plus, Youtube, ListVideo, Trash2, Edit2 } from "lucide-react";
 import Image from "next/image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 
 interface FormPanelProps {
   review: Review;
@@ -20,9 +22,126 @@ interface FormPanelProps {
 export function FormPanel({ review, setReview }: FormPanelProps) {
   const [uploading, setUploading] = useState(false);
   const [newVideoUrl, setNewVideoUrl] = useState("");
+  const [videoChapters, setVideoChapters] = useState<VideoChapter[]>(review.videoChapters || []);
+  const [chapterDialogOpen, setChapterDialogOpen] = useState(false);
+  const [editingChapter, setEditingChapter] = useState<VideoChapter | null>(null);
+  const [newChapter, setNewChapter] = useState({ videoId: "", title: "", timestamp: 0, description: "" });
+  const [savingChapter, setSavingChapter] = useState(false);
+  const { toast } = useToast();
 
   const handleChange = <K extends keyof Review>(field: K, value: Review[K]) => {
     setReview({ ...review, [field]: value });
+  };
+
+  // Video Chapters Management
+  const fetchVideoChapters = async () => {
+    try {
+      const res = await fetch(`/api/reviews/${review.id}/video-chapters`);
+      if (res.ok) {
+        const data = await res.json();
+        setVideoChapters(data);
+      }
+    } catch (error) {
+      console.error("Failed to fetch video chapters:", error);
+    }
+  };
+
+  const handleCreateChapter = async () => {
+    if (!newChapter.videoId || !newChapter.title.trim() || newChapter.timestamp < 0) {
+      toast({ title: "Fehler", description: "Video-ID, Titel und Timestamp sind erforderlich.", variant: "destructive" });
+      return;
+    }
+    setSavingChapter(true);
+    try {
+      const res = await fetch(`/api/reviews/${review.id}/video-chapters`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          videoId: newChapter.videoId.trim(),
+          title: newChapter.title.trim(),
+          timestamp: newChapter.timestamp,
+          description: newChapter.description.trim() || null,
+        }),
+      });
+      if (res.ok) {
+        toast({ title: "Erstellt", description: "Video-Kapitel wurde hinzugefügt." });
+        setNewChapter({ videoId: "", title: "", timestamp: 0, description: "" });
+        setChapterDialogOpen(false);
+        await fetchVideoChapters();
+      } else {
+        const err = await res.json();
+        toast({ title: "Fehler", description: err.error || "Erstellen fehlgeschlagen.", variant: "destructive" });
+      }
+    } catch (error) {
+      toast({ title: "Fehler", description: "Netzwerkfehler beim Erstellen.", variant: "destructive" });
+    } finally {
+      setSavingChapter(false);
+    }
+  };
+
+  const handleUpdateChapter = async () => {
+    if (!editingChapter) return;
+    if (!editingChapter.title.trim() || editingChapter.timestamp < 0) {
+      toast({ title: "Fehler", description: "Titel und Timestamp sind erforderlich.", variant: "destructive" });
+      return;
+    }
+    setSavingChapter(true);
+    try {
+      const res = await fetch(`/api/reviews/${review.id}/video-chapters`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chapterId: editingChapter.id,
+          videoId: editingChapter.videoId,
+          title: editingChapter.title.trim(),
+          timestamp: editingChapter.timestamp,
+          description: editingChapter.description?.trim() || null,
+        }),
+      });
+      if (res.ok) {
+        toast({ title: "Gespeichert", description: "Video-Kapitel wurde aktualisiert." });
+        setEditingChapter(null);
+        await fetchVideoChapters();
+      } else {
+        const err = await res.json();
+        toast({ title: "Fehler", description: err.error || "Aktualisieren fehlgeschlagen.", variant: "destructive" });
+      }
+    } catch (error) {
+      toast({ title: "Fehler", description: "Netzwerkfehler beim Speichern.", variant: "destructive" });
+    } finally {
+      setSavingChapter(false);
+    }
+  };
+
+  const handleDeleteChapter = async (chapterId: string) => {
+    if (!confirm("Diesen Video-Kapitel wirklich löschen?")) return;
+    try {
+      const res = await fetch(`/api/reviews/${review.id}/video-chapters?chapterId=${chapterId}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        toast({ title: "Gelöscht", description: "Video-Kapitel wurde entfernt." });
+        await fetchVideoChapters();
+      } else {
+        const err = await res.json();
+        toast({ title: "Fehler", description: err.error || "Löschen fehlgeschlagen.", variant: "destructive" });
+      }
+    } catch (error) {
+      toast({ title: "Fehler", description: "Netzwerkfehler beim Löschen.", variant: "destructive" });
+    }
+  };
+
+  const openEditDialog = (chapter: VideoChapter) => {
+    setEditingChapter(chapter);
+    setChapterDialogOpen(true);
+  };
+
+  const openCreateDialog = () => {
+    // Pre-fill with first YouTube video if available
+    const firstVideo = review.youtubeVideos?.[0] || "";
+    setNewChapter({ videoId: firstVideo, title: "", timestamp: 0, description: "" });
+    setEditingChapter(null);
+    setChapterDialogOpen(true);
   };
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -318,7 +437,175 @@ export function FormPanel({ review, setReview }: FormPanelProps) {
           </p>
         )}
       </div>
-      
+
+      {/* Video Chapters Management */}
+      {(review.youtubeVideos || []).length > 0 && (
+        <div className="space-y-4 border-t pt-4">
+          <Label className="flex items-center gap-2">
+            <ListVideo className="h-4 w-4" />
+            Video-Kapitel (Timestamps)
+          </Label>
+          <p className="text-xs text-muted-foreground">
+            Füge Kapitel mit Timestamps zu YouTube-Videos hinzu. Nutzer können im Frontend direkt zu Kapiteln springen.
+          </p>
+
+          {videoChapters.length > 0 && (
+            <div className="space-y-2 max-h-60 overflow-y-auto">
+              {videoChapters.map((chapter) => (
+                <div key={chapter.id} className="flex items-center gap-3 rounded-md border bg-muted/30 p-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-sm truncate">{chapter.title}</p>
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <span className="font-mono tabular-nums">
+                        {Math.floor(chapter.timestamp / 60)}:{String(chapter.timestamp % 60).padStart(2, "0")}
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs font-mono">
+                        {chapter.videoId}
+                      </span>
+                      {chapter.description && (
+                        <span className="truncate max-w-[200px]">{chapter.description}</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => openEditDialog(chapter)}
+                      aria-label={`Kapitel "${chapter.title}" bearbeiten`}
+                      className="text-muted-foreground hover:text-foreground"
+                    >
+                      <Edit2 className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleDeleteChapter(chapter.id)}
+                      aria-label={`Kapitel "${chapter.title}" löschen`}
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={openCreateDialog}
+            className="w-full justify-start gap-2"
+            disabled={savingChapter}
+          >
+            <Plus className="h-4 w-4" />
+            Kapitel hinzufügen
+          </Button>
+
+          {/* Chapter Dialog */}
+          <Dialog open={chapterDialogOpen} onOpenChange={setChapterDialogOpen}>
+            <DialogContent className="max-w-md">
+              <DialogHeader>
+                <DialogTitle>{editingChapter ? "Kapitel bearbeiten" : "Neues Kapitel"}</DialogTitle>
+                <DialogDescription>
+                  {editingChapter
+                    ? "Bearbeite die Details dieses Video-Kapitels."
+                    : "Füge ein neues Kapitel zu einem YouTube-Video hinzu."}
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4 py-2">
+                <div className="space-y-2">
+                  <Label htmlFor="chapter-video-id">Video-ID</Label>
+                  <Select
+                    value={editingChapter ? editingChapter.videoId : newChapter.videoId}
+                    onValueChange={(v) => editingChapter
+                      ? setEditingChapter({ ...editingChapter, videoId: v })
+                      : setNewChapter({ ...newChapter, videoId: v })}
+                    disabled={!!editingChapter}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Video auswählen" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {(review.youtubeVideos || []).map((vid, idx) => (
+                        <SelectItem key={vid} value={vid}>
+                          Video {idx + 1} ({vid})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="chapter-title">Titel</Label>
+                  <Input
+                    id="chapter-title"
+                    placeholder="z.B. Gameplay, Fazit, Benchmark"
+                    value={editingChapter ? editingChapter.title : newChapter.title}
+                    onChange={(e) => editingChapter
+                      ? setEditingChapter({ ...editingChapter, title: e.target.value })
+                      : setNewChapter({ ...newChapter, title: e.target.value })}
+                    maxLength={200}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="chapter-timestamp">Timestamp (Sekunden)</Label>
+                  <div className="flex items-center gap-3">
+                    <Input
+                      id="chapter-timestamp"
+                      type="number"
+                      min="0"
+                      value={editingChapter ? editingChapter.timestamp : newChapter.timestamp}
+                      onChange={(e) => editingChapter
+                        ? setEditingChapter({ ...editingChapter, timestamp: parseInt(e.target.value) || 0 })
+                        : setNewChapter({ ...newChapter, timestamp: parseInt(e.target.value) || 0 })}
+                      className="w-24"
+                    />
+                    <Input
+                      type="text"
+                      value={editingChapter
+                        ? `${Math.floor(editingChapter.timestamp / 60)}:${String(editingChapter.timestamp % 60).padStart(2, "0")}`
+                        : `${Math.floor(newChapter.timestamp / 60)}:${String(newChapter.timestamp % 60).padStart(2, "0")}`}
+                      readOnly
+                      className="w-20 text-center text-muted-foreground font-mono"
+                      aria-label="Formatierte Zeit MM:SS"
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground">Format: Sekunden (z.B. 125 = 2:05)</p>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="chapter-description">Beschreibung (optional)</Label>
+                  <Textarea
+                    id="chapter-description"
+                    placeholder="Kurze Beschreibung des Kapitels..."
+                    value={editingChapter ? (editingChapter.description || "") : newChapter.description}
+                    onChange={(e) => editingChapter
+                      ? setEditingChapter({ ...editingChapter, description: e.target.value })
+                      : setNewChapter({ ...newChapter, description: e.target.value })}
+                    rows={3}
+                    maxLength={1000}
+                  />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => { setChapterDialogOpen(false); setEditingChapter(null); }}>
+                  Abbrechen
+                </Button>
+                <Button onClick={editingChapter ? handleUpdateChapter : handleCreateChapter} disabled={savingChapter}>
+                  {savingChapter ? "Speichert…" : (editingChapter ? "Speichern" : "Erstellen")}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </div>
+      )}
+
       {review.category === "game" && (
         <div className="space-y-2 border-t pt-4">
             <Label htmlFor="specs">Systemanforderungen (JSON)</Label>

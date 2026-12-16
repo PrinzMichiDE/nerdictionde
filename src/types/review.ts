@@ -64,6 +64,17 @@ export interface HardwareMetadata {
   [key: string]: unknown;
 }
 
+export interface VideoChapter {
+  id: string;
+  reviewId: string;
+  videoId: string;
+  title: string;
+  timestamp: number; // seconds
+  description?: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export type ReviewMetadata = GameMetadata | MovieSeriesMetadata | HardwareMetadata | Record<string, unknown>;
 
 export interface Review {
@@ -81,6 +92,7 @@ export interface Review {
   cons_en: string[];
   images: string[];
   youtubeVideos: string[];
+  videoChapters?: VideoChapter[];
   status: ReviewStatus;
   igdbId?: number | null;
   tmdbId?: number | null;

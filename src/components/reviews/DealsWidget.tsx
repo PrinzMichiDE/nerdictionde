@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,11 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Bell, BellOff, Loader2, X, Check, ChevronDown, ChevronUp, AlertTriangle } from "lucide-react";
 import { usePriceAlerts, PriceAlert } from "@/hooks/usePriceAlerts";
 import { toast } from "@/hooks/use-toast";
+
+const PriceHistoryChart = dynamic(
+  () => import("@/components/charts/price-history-chart").then((mod) => mod.PriceHistoryChart),
+  { loading: () => <div className="h-80 w-full animate-pulse bg-muted rounded-lg" /> }
+);
 
 interface Deal {
   id: string;
@@ -250,28 +256,19 @@ export function DealsWidget({ deals, priceHistory, reviewId }: DealsWidgetProps)
               <h3 className="text-sm font-semibold text-muted-foreground mb-3">
                 Preisverlauf
               </h3>
-              <div className="space-y-2">
-                {priceHistory
-                  .slice()
-                  .reverse()
-                  .slice(0, 6)
-                  .map((entry) => (
-                    <div
-                      key={`${entry.recordedAt}-${entry.price}`}
-                      className="flex items-center justify-between text-sm p-1.5 rounded-sm bg-muted/50"
-                    >
-                      <span className="text-muted-foreground">
-                        {new Date(entry.recordedAt).toLocaleDateString("de-DE", {
-                          day: "numeric",
-                          month: "short",
-                        })}
-                      </span>
-                      <span className="font-mono text-sm font-semibold">
-                        {formatPrice(entry.price, entry.currency)}
-                      </span>
-                    </div>
-                  ))}
-              </div>
+              <Suspense fallback={<div className="h-80 w-full animate-pulse bg-muted rounded-lg" />}>
+                <PriceHistoryChart
+                  prices={priceHistory
+                    .slice()
+                    .reverse()
+                    .map((entry) => ({
+                      date: entry.recordedAt.toString(),
+                      price: entry.price,
+                    }))}
+                  currentPrice={currentPrice}
+                  currency={currency}
+                />
+              </Suspense>
             </section>
           )}
 

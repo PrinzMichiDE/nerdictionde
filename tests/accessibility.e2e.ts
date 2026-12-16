@@ -27,7 +27,7 @@ for (const page of pagesToTest) {
       
       // Run axe accessibility check
       const results = await browser.evaluate(async () => {
-        // @ts-ignore - axeCore is injected globally
+        // @ts-expect-error - axeCore is injected globally
         return await axe.run(document, {
           runOnly: {
             type: 'tag',
